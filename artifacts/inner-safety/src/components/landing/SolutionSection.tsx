@@ -79,11 +79,11 @@ export function SolutionSection() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-[1.2] py-[0.08em] text-gradient-gold mb-4 sm:mb-6">
             KHÁM PHÁ INNER SAFETY METHOD™
           </h2>
-          <p className="max-w-3xl mx-auto mb-4 text-lg sm:text-xl md:text-2xl font-sans text-foreground text-pretty">
-            <strong className="font-bold">Trở Về Gốc Rễ bắt đầu từ một khoảnh khắc bạn muốn lựa chọn khác đi.</strong>
+          <p className="max-w-5xl mx-auto mb-4 text-lg sm:text-xl md:text-2xl font-sans text-foreground text-balance lg:whitespace-nowrap">
+            <strong className="font-bold">Trở Về Gốc Rễ bắt đầu từ một khoảnh khắc bạn muốn <span className="whitespace-nowrap">lựa chọn khác đi.</span></strong>
           </p>
-          <p className="max-w-3xl mx-auto text-lg sm:text-xl md:text-2xl font-sans text-foreground/80">
-            Inner Safety Method™ là phương pháp bạn sẽ thực hành trong 7 ngày của Beyond Fear. Bạn sẽ nhìn rõ những phản ứng từng giúp mình tự bảo vệ, hiểu vì sao chúng vẫn xuất hiện và từng bước xây lại sự vững vàng để có thêm lựa chọn trong những tình huống quen thuộc.
+          <p className="max-w-3xl mx-auto text-base sm:text-lg lg:text-xl leading-relaxed font-sans text-foreground/80 text-balance">
+            Inner Safety Method™ là phương pháp bạn sẽ thực hành trong 7 ngày của Beyond Fear. Bạn sẽ nhìn rõ những phản ứng từng giúp mình tự bảo vệ, hiểu vì sao chúng vẫn xuất hiện và từng bước xây lại sự vững vàng để có thêm lựa chọn trong những tình huống <span className="whitespace-nowrap">quen thuộc.</span>
           </p>
         </motion.div>
 
