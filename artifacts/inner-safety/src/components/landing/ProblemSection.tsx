@@ -194,7 +194,7 @@ export function ProblemSection() {
               Công việc, các mối quan hệ và những lựa chọn mỗi ngày giống như phần thân và lá mà mọi người nhìn thấy. Điều nâng đỡ những gì mọc lên<br />{' '}
               <strong className="text-gradient-gold">là bộ rễ nằm bên dưới.</strong>
             </p>
-            <p className={`${T_QUOTE} text-foreground`}>Những niềm tin và cách tự bảo vệ bạn từng học được cũng có thể âm thầm định hình cách bạn bước đi hôm nay.</p>
+            <p className={`${T_QUOTE} text-foreground`}>Những niềm tin và cách tự bảo vệ bạn từng học được cũng có thể âm thầm định hình cách bạn <span className="whitespace-nowrap">bước đi hôm nay.</span></p>
           </div>
         </motion.div>
 
