@@ -333,17 +333,8 @@ export function Hero() {
               </span>
             </motion.p>
 
-            {/* Method label above the checklist */}
-            <motion.p
-              variants={fadeInUp}
-              className="mt-4 text-xs sm:text-sm font-bold uppercase tracking-[0.12em]"
-              style={{ color: GOLD, fontFamily: "'Be Vietnam Pro', sans-serif" }}
-            >
-              Inner Safety Method™
-            </motion.p>
-
             {/* Reassurance bullets — 3 short lines, plain list */}
-            <motion.ul variants={staggerContainer} className="space-y-1.5 max-w-2x1 mt-2 mb-5">
+            <motion.ul variants={staggerContainer} className="space-y-1.5 max-w-2x1 mt-3 mb-5">
               {checklist.map((item) => (
                 <motion.li variants={fadeInUp} key={item} className="flex items-center gap-2.5">
                   <span className="shrink-0 text-base leading-none" style={{ color: PURPLE }}>
