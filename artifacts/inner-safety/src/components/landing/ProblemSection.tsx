@@ -40,24 +40,24 @@ const LINE_GAP = 'space-y-4 sm:space-y-5';
 
 const fears = [
   {
-    title: 'Sợ mình không đủ.',
-    desc: 'Bạn dễ nhìn thấy điểm mạnh của người khác, nhưng lại khắt khe hơn với chính mình.',
+    title: 'Tự nghi ngờ ngay cả khi mình làm tốt.',
+    desc: 'Bạn dễ nhìn thấy điểm mạnh của người khác, nhưng khi nhìn lại việc mình làm, bạn thường chỉ thấy chỗ còn thiếu.',
   },
   {
-    title: 'Sợ thất bại.',
-    desc: 'Bạn chuẩn bị rất nhiều nhưng vẫn trì hoãn, vì bên trong vẫn có một tiếng nói: "Mình chưa đủ giỏi."',
+    title: 'Chuẩn bị mãi mà vẫn chưa bắt đầu.',
+    desc: 'Bạn đã lên kế hoạch, sửa đi sửa lại và vẫn tự nhủ cần chuẩn bị thêm một chút mới có thể bắt tay vào làm.',
   },
    {
-    title: 'Sợ mất đi điều quan trọng.',
-    desc: 'Bạn có thể cố gắng làm hài lòng, nhẫn nhịn hoặc thay đổi mình chỉ để giữ một mối quan hệ.',
+    title: 'Gật đầu để giữ hòa khí.',
+    desc: 'Bạn nói “được” dù muốn từ chối, hoặc giữ im lặng về điều mình cần vì lo mối quan hệ sẽ thay đổi.',
   },
   {
-    title: 'Sợ bị đánh giá.',
-    desc: 'Bạn nghĩ rất nhiều trước khi nói, trước khi đăng một bài viết hoặc trước khi thể hiện con người thật của mình.',
+    title: 'Cân nhắc từng lời trước khi lên tiếng.',
+    desc: 'Bạn soạn xong một bài viết rồi để trong bản nháp, hoặc giữ lại ý kiến trong cuộc họp vì còn bận đoán người khác sẽ nghĩ gì.',
   },
   {
-    title: 'Sợ bắt đầu lại.',
-    desc: 'Bạn tiếp tục ở lại với một công việc, một mối quan hệ hoặc một lựa chọn không còn phù hợp... chỉ vì điều chưa biết phía trước có vẻ đáng sợ hơn điều quen thuộc hiện tại.',
+    title: 'Ở lại với điều đã quen.',
+    desc: 'Bạn biết một công việc hay mối quan hệ đã không còn phù hợp, nhưng vẫn tiếp tục vì ít nhất bạn biết mình sẽ gặp điều gì ở đó.',
   },
   ];
 
@@ -91,7 +91,7 @@ export function ProblemSection() {
           </h2>
 
           <div className={`max-w-3xl mx-auto ${LINE_GAP} ${T_BODY} text-foreground/80`}>
-            <p>Không phải lúc nào nó cũng trông như một cuộc khủng hoảng.</p>
+            <p>Sinh tồn chạy ngầm có thể hiện diện ngay cả khi ngày của bạn vẫn diễn ra như thường.</p>
             <p>
               <span className="sm:whitespace-nowrap">
                Đôi khi, bạn vẫn đi làm.
@@ -101,10 +101,10 @@ export function ProblemSection() {
               </span>
               <br />
               <strong className="text-foreground">
-                Nhưng trong những khoảng khắc quan trọng, một phần bên trong vẫn có thể khéo bạn về phía an toàn, quen thuộc và dễ kiểm soát hơn.
+                Nhưng trong những khoảnh khắc quan trọng, một phần bên trong vẫn có thể kéo bạn về phía an toàn, quen thuộc và dễ kiểm soát hơn.
               </strong>
             </p>
-            <p className="italic">Có thể nó xuất hiện dưới những hình thức như...</p>
+            <p className="italic">Bạn có thể nhận ra những phản ứng ấy trong những tình huống rất quen.</p>
           </div>
         </motion.div>
 
@@ -141,10 +141,10 @@ export function ProblemSection() {
           className={`max-w-3xl mx-auto ${BLOCK_GAP}`}
         >
           <p className={`${T_QUOTE} text-foreground mb-2`}>
-           Có nỗi sợ không phải là vấn đề.
+           Những phản ứng ấy có thể từng giúp bạn tự bảo vệ mình.
           </p>
           <p className={`${T_QUOTE} text-foreground mb-4`}>
-            Vấn đề là khi nỗi sợ bắt đầu quyết định thay bạn.
+            Qua thời gian, chúng có thể trở thành phản xạ và âm thầm định hướng cách bạn lựa chọn.
           </p>
           <p className={`${T_BODY} italic text-foreground/70 mb-4`}>Và rồi bạn có thể...</p>
           <ul className={`${LINE_GAP} pl-4 sm:pl-6`}>
@@ -177,7 +177,7 @@ export function ProblemSection() {
             Theo thời gian, khoảng cách giữa cuộc sống bạn đang có và cuộc sống bạn thật sự muốn có có thể ngày một lớn hơn.
           </p>
           <p className={`${T_EMPHASIS} mt-3 sm:mt-4 text-gradient-gold`}>
-            Không phải vì bạn không đủ khả năng. Bạn chỉ đang sống trong giới hạn mà nỗi sợ cho phép.
+            Khi một cách tự bảo vệ đã trở nên quen thuộc, bạn có thể khó nhìn thấy những lựa chọn khác đang mở ra trước mình.
           </p>
         </motion.div>
 
@@ -191,10 +191,10 @@ export function ProblemSection() {
           <div className={`text-center max-w-2xl mx-auto ${LINE_GAP}`}>
             <p className={`${T_QUOTE} text-foreground`}>Hãy hình dung cuộc đời bạn như một cái cây.</p>
             <p className={`${T_BODY} text-foreground/80`}>
-              Phần mọi người nhìn thấy: công việc, các mối quan hệ, những lựa chọn và hành động mỗi ngày — giống như phần thân và lá. Nhưng thứ quyết định cái cây đứng vững hay gục ngã...<br />{' '}
-              <strong className="text-gradient-gold"> lại là bộ rễ nằm bên dưới.</strong>
+              Công việc, các mối quan hệ và những lựa chọn mỗi ngày giống như phần thân và lá mà mọi người nhìn thấy. Điều nâng đỡ những gì mọc lên<br />{' '}
+              <strong className="text-gradient-gold">là bộ rễ nằm bên dưới.</strong>
             </p>
-            <p className={`${T_QUOTE} text-foreground`}>Con người cũng vậy.</p>
+            <p className={`${T_QUOTE} text-foreground`}>Những niềm tin và cách tự bảo vệ bạn từng học được cũng có thể âm thầm định hình cách bạn bước đi hôm nay.</p>
           </div>
         </motion.div>
 
@@ -209,24 +209,24 @@ export function ProblemSection() {
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/20 mb-6">
               <img
                 src={rootsCompareImage}
-                alt="Comparison between fear roots and safety roots"
+                alt="Minh họa hai bộ rễ cây, tượng trưng cho Rễ Mới và Rễ Cũ"
                 className="w-full h-auto"
               />
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 mb-6">
               <div className="text-center p-4 rounded-xl bg-primary/10 border border-primary/30">
-                <p className={`${T_LABEL} text-primary`}>Rễ An Toàn</p>
+                <p className={`${T_LABEL} text-primary`}>Rễ Mới</p>
               </div>
               <div className="text-center p-4 rounded-xl bg-destructive/10 border border-destructive/30">
-                <p className={`${T_LABEL} text-destructive`}>Rễ Sợ Hãi</p>
+                <p className={`${T_LABEL} text-destructive`}>Rễ Cũ</p>
               </div>
             </div>
 
             <p className={`text-center ${T_BODY} italic text-muted-foreground`}>
-              "Từ xa nhìn vào, hai cái cây có thể trông giống nhau.
+              Rễ cũ mang theo những cách bạn từng dùng để tự bảo vệ mình.
               <br />
-              Nhưng chỉ một sẽ đứng vững qua giông bão."
+              Rễ mới lớn dần khi bạn xây lại sự vững vàng bên trong.
             </p>
           </div>
         </motion.div>
@@ -263,7 +263,7 @@ export function ProblemSection() {
 
           <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-destructive/20 to-destructive/5 border-2 border-destructive/30">
             <h3 className={`${T_SUBHEAD} text-destructive mb-5`}>
-              Khi lựa chọn từ nỗi sợ
+              Khi phản ứng cũ dẫn lối
             </h3>
             <ul className={LINE_GAP}>
               <li className="flex items-start gap-2">
@@ -294,32 +294,32 @@ export function ProblemSection() {
           className="max-w-2xl mx-auto text-center mt-12 sm:mt-16"
         >
           <p className={`${T_BODY} text-foreground/80 mb-2`}>
-            Nếu bạn nhận ra mình trong một vài điều trên...
+            Nếu bạn nhận ra mình trong một vài điều trên, hãy bắt đầu với một khoảnh khắc cụ thể.
           </p>
           <p className={`${T_QUOTE} text-foreground mb-2`}>
-            Tin vui là bạn không cần ép mình mạnh mẽ hơn.
+            Thử nhớ lại lúc bạn chần chừ, im lặng hoặc gật đầu dù muốn từ chối.
           </p>
           <p className={`${T_QUOTE} text-foreground mb-2`}>
-            Bạn chỉ cần bắt đầu nhìn rõ những “gốc rễ” - những niềm tin và khuôn mẫu cũ - đang ảnh hưởng đến lựa chọn của mình.
+            Lúc đó, bạn đang cố bảo vệ điều gì? Bạn đã quen phải làm gì để giữ điều đó?
           </p>
           <p className={`${T_EMPHASIS} mt-3 sm:mt-4 text-gradient-gold`}>
-            Và những gốc rễ đó có thể được thay đổi từng bước.
+            Đó là điểm bắt đầu để Trở Về Gốc Rễ.
           </p>
 
           <p className={`${T_BODY} text-foreground mt-5 sm:mt-6`}>
-            Đó là nền tảng của <strong className="text-foreground">Inner Safety Method™</strong>.
+            Trong hành trình 7 ngày của Beyond Fear, <strong className="text-foreground">Inner Safety Method™</strong> giúp bạn nhìn lại những phản ứng ấy và từng bước xây lại sự vững vàng bên trong.
           </p>
           <p className={`${T_BODY} text-foreground/80 mt-2`}>
-            Thay vì chỉ cố ép mình hành động khác đi, bạn sẽ học cách:.
+            Bạn sẽ thực hành theo từng bước.
           </p>
           <p className={`${T_BODY} font-medium text-gradient-gold mt-2`}>
-            nhìn rõ nỗi sợ → nhận ra những niềm tin phía sau → thay đổi góc nhìn → củng cố niềm tin vào bản thân → lựa chọn và hành động khác đi.
+            Nhận biết phản ứng cũ → Hiểu điều nằm bên dưới → Nhìn lại luật cũ → Xây lại sự vững vàng → Lựa chọn và hành động khác đi
           </p>
           {/* CTA continues directly off the line above — same container,
               same fade-in, no new background or card boundary. */}
           <InlineCTA
             headline="Bắt đầu khóa học BEYOND FEAR™  — ngay hôm nay."
-            subtext="Chỉ 20 phút mỗi ngày, trong 7 ngày."
+            subtext="Khoảng 30–45 phút mỗi ngày, trong 7 ngày."
           />
         </motion.div>
       </div>
