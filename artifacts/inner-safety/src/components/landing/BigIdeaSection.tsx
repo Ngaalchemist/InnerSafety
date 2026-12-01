@@ -43,7 +43,7 @@ const heroGold: CSSProperties = {
 export function BigIdeaSection() {
   return (
     <section
-      className="relative isolate flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#12061f] text-white lg:[font-size:clamp(9px,min(calc(100svh/55),1.15vw),20px)]"
+      className="relative isolate flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#12061f] text-white lg:[font-size:clamp(9px,min(calc(100svh/57),1.15vw),20px)]"
       style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}
     >
 
@@ -77,30 +77,32 @@ export function BigIdeaSection() {
             </h2>
             <div aria-hidden className="mt-2 h-[2px] w-3/4 lg:mt-[.4em]" style={{ background: goldLine, boxShadow: "0 0 12px rgba(246,196,81,.7)" }} />
 
-            <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base lg:mt-[.8em] lg:text-[1.05em] lg:leading-[1.55]">
+            <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base lg:mt-[1.3em] lg:text-[1.05em] lg:leading-[1.7]">
               Bạn đã đọc. Đã thiền. Đã chữa lành. <br />
               Đã hiểu về tiềm thức, năng lượng, manifestation.
             </p>
 
-            <p className="mt-5 uppercase lg:mt-[1em]">
+            <p className="mt-5 uppercase lg:mt-[1.8em]">
               <span className="block text-2xl font-extrabold leading-snug text-[#ffd36b] lg:text-[1.9em]">
                 Nhưng hiểu rất nhiều
               </span>
-              <span className="mt-1 block text-base font-semibold leading-relaxed text-white lg:mt-[.2em] lg:text-[1.2em] lg:leading-[1.5]">
-                không đồng nghĩa với việc mình có thể làm được điều đó một cách tự nhiên.
+              <span className="mt-1 block text-base font-semibold leading-relaxed text-white lg:mt-[.4em] lg:text-[1.2em] lg:leading-[1.6]">
+                <span className="lg:block">không đồng nghĩa với việc mình có thể </span>
+                <span className="lg:block">làm được điều đó một cách tự nhiên.</span>
               </span>
             </p>
 
-            <p className="mt-5 text-sm leading-relaxed text-white/80 sm:text-base lg:mt-[1em] lg:text-[1em] lg:leading-[1.5]">
-              Bởi vì dưới những gì bạn hiểu bằng lý trí vẫn có thể tồn tại những cách phản ứng cũ:
+            <p className="mt-5 text-sm leading-relaxed text-white/80 sm:text-base lg:mt-[1.8em] lg:text-[1em] lg:leading-[1.6]">
+              <span className="lg:block">Bởi vì dưới những gì bạn hiểu bằng lý trí vẫn có thể tồn tại </span>
+              <span className="lg:block">những cách phản ứng cũ:</span>
             </p>
 
             {/* 6 biểu hiện */}
-            <ul className="mt-4 grid grid-cols-3 gap-2 lg:mt-[.7em] lg:grid-cols-6 lg:gap-[.5em]">
+            <ul className="mt-4 grid grid-cols-3 gap-2 lg:mt-[1em] lg:grid-cols-6 lg:gap-[.5em]">
               {loops.map(({ icon: Icon, label }) => (
                 <li
                   key={label}
-                  className="flex flex-col items-center justify-center gap-1.5 rounded-2xl px-1 py-3 text-center lg:h-[5.8em] lg:gap-[.4em] lg:rounded-[1.1em] lg:py-0"
+                  className="flex flex-col items-center justify-center gap-1.5 rounded-2xl px-1 py-3 text-center lg:h-[5.4em] lg:gap-[.4em] lg:rounded-[1.1em] lg:py-0"
                   style={{
                     border: "1px solid rgba(240,150,170,.45)",
                     background: "linear-gradient(180deg, rgba(120,40,110,.4), rgba(60,18,70,.55))",
@@ -114,9 +116,9 @@ export function BigIdeaSection() {
             </ul>
 
             {/* Cú reveal: điểm sáng nhất */}
-            <div className="mt-6 text-center lg:mt-[1.1em]">
+            <div className="mt-6 text-center lg:mt-[1.8em]">
               <p className="text-sm sm:text-base lg:text-[1.1em]">Tôi gọi đó là</p>
-              <div className="mt-2 rounded-full px-3 py-2 lg:mt-[.4em] lg:py-[.3em]" style={revealFrame}>
+              <div className="mt-2 rounded-full px-3 py-2 lg:mt-[.6em] lg:py-[.3em]" style={revealFrame}>
                 <p
                   className="text-[clamp(1.4rem,6.5vw,2.6rem)] font-extrabold leading-[1.35] text-[#fff3c9] [text-shadow:0_0_10px_rgba(255,214,110,1),0_0_32px_rgba(246,196,81,.9)] lg:whitespace-nowrap lg:text-[3.4em]"
                 >
@@ -126,7 +128,7 @@ export function BigIdeaSection() {
             </div>
 
             {/* Câu chốt: không khung */}
-            <blockquote className="mt-6 flex justify-center gap-2 text-center lg:mt-[1.2em] lg:gap-[.8em]">
+            <blockquote className="mt-6 flex justify-center gap-2 text-center lg:mt-[1.7em] lg:gap-[.8em]">
               <span aria-hidden className="self-start text-4xl leading-none text-[#f6c451]/80 lg:text-[2.6em]">“</span>
               <p className="text-sm italic leading-relaxed text-white/90 sm:text-base lg:text-[1.1em] lg:leading-[1.6]">
                 <span className="block">Có thể vấn đề không phải bạn cần học thêm.</span>
