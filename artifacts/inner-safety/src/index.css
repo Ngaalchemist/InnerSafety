@@ -455,3 +455,14 @@
     z-index: 1;
   }
 }
+/* Một font cho toàn trang */
+body,
+body * {
+  font-family: "Be Vietnam Pro", sans-serif !important;
+}
+
+/* Chừa chỗ cho dấu và chân chữ tiếng Việt ở tiêu đề */
+h1,
+h2 {
+  padding-bottom: 0.12em;
+}
