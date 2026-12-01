@@ -120,9 +120,8 @@ export function BigIdeaSection() {
               <p className="text-sm sm:text-base lg:text-[1.1em]">Tôi gọi đó là</p>
               <div className="mt-2 rounded-full px-3 py-2 lg:mt-[.4em] lg:py-[.3em]" style={revealFrame}>
                 <p
-                  className="text-[clamp(1.4rem,6.5vw,2.6rem)] font-extrabold leading-[1.35] lg:whitespace-nowrap lg:text-[3.4em]"
-                
-                  style={{ ...heroGold, filter: "drop-shadow(0 0 14px rgba(247,183,49,.75))" }}>
+                  className="text-[clamp(1.4rem,6.5vw,2.6rem)] font-extrabold leading-[1.35] text-[#fff3c9] [text-shadow:0_0_10px_rgba(255,214,110,1),0_0_32px_rgba(246,196,81,.9)] lg:whitespace-nowrap lg:text-[3.4em]"
+                >
                   SINH TỒN CHẠY NGẦM
                 </p>
               </div>
