@@ -207,7 +207,7 @@ export function Hero() {
                        </motion.div>
           
             {/* Headline — matches the approved mockup:
-                BEYOND FEAR™ + line / 7 NGÀY / BƯỚC RA KHỎI / VÒNG LẶP SINH TỒN / glow line */}
+                BEYOND FEAR™ + line / 7 NGÀY BƯỚC RA KHỎI / VÒNG LẶP SINH TỒN / glow line */}
             <motion.h1
               variants={fadeInUp}
               className="mb-5"
@@ -232,22 +232,21 @@ export function Hero() {
                 />
               </span>
 
-              {/* Line 2 — 7 NGÀY (light purple) */}
+              {/* Line 2 — 7 NGÀY (light purple) + BƯỚC RA KHỎI (cream → gold), same line, same size */}
+              <span className="flex flex-wrap items-baseline gap-x-[0.3em] sm:flex-nowrap sm:whitespace-nowrap" style={{ fontSize: 'clamp(2rem, 4.8vw, 3.3rem)' }}>
               <span
-                className="block uppercase font-bold mb-1"
+                className="uppercase font-bold"
                 style={{
                   color: '#D8B4FE',
-                  letterSpacing: '0.2em',
-                  fontSize: 'clamp(1rem, 2vw, 1.5rem)',
-                  lineHeight: 1.2,
+                  fontSize: 'clamp(2rem, 4.8vw, 3.3rem)',
+                  lineHeight: 1.1,
                 }}
               >
                 7 NGÀY
               </span>
 
-              {/* Line 3 — BƯỚC RA KHỎI (cream → gold) */}
               <span
-                className="block uppercase font-bold"
+                className="uppercase font-bold"
                 style={{
                   fontSize: 'clamp(2rem, 4.8vw, 3.3rem)',
                   lineHeight: 1.1,
@@ -266,8 +265,9 @@ export function Hero() {
               >
                 BƯỚC RA KHỎI
               </span>
+              </span>
 
-              {/* Line 4 — VÒNG LẶP SINH TỒN (largest, gold glow) */}
+              {/* Line 3 — VÒNG LẶP SINH TỒN (largest, gold glow) */}
               <span
                 className="block uppercase font-bold lg:whitespace-nowrap"
                 style={{
