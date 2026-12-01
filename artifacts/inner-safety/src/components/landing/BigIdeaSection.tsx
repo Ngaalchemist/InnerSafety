@@ -87,14 +87,12 @@ export function BigIdeaSection() {
                 Nhưng hiểu rất nhiều
               </span>
               <span className="mt-1 block text-base font-semibold leading-relaxed text-white lg:mt-[.2em] lg:text-[1.2em] lg:leading-[1.5]">
-                không đồng nghĩa với việc mình có thể <br className="hidden lg:block" />
-                làm được điều đó một cách tự nhiên.
+                không đồng nghĩa với việc mình có thể làm được điều đó một cách tự nhiên.
               </span>
             </p>
 
             <p className="mt-5 text-sm leading-relaxed text-white/80 sm:text-base lg:mt-[1em] lg:text-[1em] lg:leading-[1.5]">
-              Bởi vì dưới những gì bạn hiểu bằng lý trí vẫn có thể tồn tại <br className="hidden lg:block" />
-              những cách phản ứng cũ:
+              Bởi vì dưới những gì bạn hiểu bằng lý trí vẫn có thể tồn tại những cách phản ứng cũ:
             </p>
 
             {/* 6 biểu hiện */}
