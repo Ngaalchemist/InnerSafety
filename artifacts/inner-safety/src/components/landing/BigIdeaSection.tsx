@@ -32,6 +32,14 @@ const revealFrame: CSSProperties = {
   boxShadow: "0 0 18px rgba(255,210,100,.8), 0 0 55px rgba(246,196,81,.45), inset 0 0 26px rgba(255,210,100,.35)",
 };
 
+/** Màu vàng chuyển sắc giống tiêu đề Hero */
+const heroGold: CSSProperties = {
+  background: "linear-gradient(180deg, #ffe5a0 0%, #fdcf58 50%, #f9b51c 100%)",
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  WebkitTextFillColor: "transparent",
+};
+
 export function BigIdeaSection() {
   return (
     <section
@@ -61,8 +69,9 @@ export function BigIdeaSection() {
           <div className="lg:w-[58%]">
             {/* Tiêu đề: câu lớn nhất, rõ nhất */}
             <h2
-              className="text-[clamp(2.1rem,9.5vw,3.6rem)] font-extrabold leading-[1.25] text-white [text-shadow:0_0_28px_rgba(255,196,120,.55)] lg:text-[4.3em] lg:leading-[1.15]"
-            >
+              className="text-[clamp(2.1rem,9.5vw,3.6rem)] pt-[.15em] font-extrabold leading-[1.25] lg:text-[4.3em] lg:leading-[1.2]"
+            
+              style={{ ...heroGold, filter: "drop-shadow(0 0 16px rgba(247,183,49,.35))" }}>
               BẠN KHÔNG THIẾU <br className="hidden lg:block" />
               KIẾN THỨC.
             </h2>
@@ -111,8 +120,9 @@ export function BigIdeaSection() {
               <p className="text-sm sm:text-base lg:text-[1.1em]">Tôi gọi đó là</p>
               <div className="mt-2 rounded-full px-3 py-2 lg:mt-[.4em] lg:py-[.3em]" style={revealFrame}>
                 <p
-                  className="text-[clamp(1.4rem,6.5vw,2.6rem)] font-extrabold leading-[1.35] text-[#fff3c9] [text-shadow:0_0_10px_rgba(255,214,110,1),0_0_32px_rgba(246,196,81,.9)] lg:whitespace-nowrap lg:text-[3.4em]"
-                >
+                  className="text-[clamp(1.4rem,6.5vw,2.6rem)] font-extrabold leading-[1.35] lg:whitespace-nowrap lg:text-[3.4em]"
+                
+                  style={{ ...heroGold, filter: "drop-shadow(0 0 14px rgba(247,183,49,.75))" }}>
                   SINH TỒN CHẠY NGẦM
                 </p>
               </div>
