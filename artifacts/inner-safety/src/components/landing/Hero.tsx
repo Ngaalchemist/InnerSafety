@@ -329,7 +329,7 @@ export function Hero() {
                 Bạn có thể đã hiểu rất nhiều về bản thân — nhưng vẫn trì hoãn, tự nghi ngờ, muốn kiểm soát hoặc quay về điều quen thuộc mỗi khi đứng trước một bước đi mới.
               </span>
               <span className="block mt-3">
-                Beyond Fear là hành trình 7 ngày giúp bạn nhận ra những vòng lặp sinh tồn đang chạy ngầm, Trở Về Nền và xây lại sự vững vàng bên trong — để bạn có thể lựa chọn và bước tới theo một cách khác.
+                Beyond Fear là hành trình 7 ngày giúp bạn nhận ra những vòng lặp sinh tồn đang chạy ngầm, Trở về Gốc rễ và xây lại sự vững vàng bên trong — để bạn có thể lựa chọn và bước tới theo một cách khác.
               </span>
             </motion.p>
 
