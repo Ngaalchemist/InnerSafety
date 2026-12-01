@@ -300,7 +300,9 @@ export function ProblemSection() {
             Thử nhớ lại lúc bạn chần chừ, im lặng hoặc gật đầu dù muốn từ chối.
           </p>
           <p className={`${T_QUOTE} text-foreground mb-2`}>
-            Lúc đó, bạn đang cố bảo vệ điều gì? Bạn đã quen phải làm gì để giữ điều đó?
+            Lúc đó, bạn đang cố bảo vệ điều gì?
+            <b /> 
+            Bạn đã quen phải làm gì để giữ điều đó?
           </p>
           <p className={`${T_EMPHASIS} mt-3 sm:mt-4 text-gradient-gold`}>
             Đó là điểm bắt đầu để Trở Về Gốc Rễ.
