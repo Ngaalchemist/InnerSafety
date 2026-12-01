@@ -291,38 +291,42 @@ export function ProblemSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.7 }}
-          className="max-w-2xl mx-auto text-center mt-12 sm:mt-16"
+          className="max-w-4xl mx-auto text-center mt-12 sm:mt-16"
         >
-          <p className={`${T_BODY} text-foreground/80 mb-2`}>
+          <p className={`${T_BODY} text-foreground/80 mb-2 lg:whitespace-nowrap`}>
             Nếu bạn nhận ra mình trong một vài điều trên, hãy bắt đầu với một khoảnh khắc cụ thể.
           </p>
-          <p className={`${T_QUOTE} text-foreground mb-2`}>
-            Thử nhớ lại lúc bạn chần chừ, im lặng hoặc gật đầu dù muốn từ chối.
+          <p className={`${T_QUOTE} text-foreground mb-2 lg:whitespace-nowrap`}>
+            <strong className="font-bold">Thử nhớ lại lúc bạn chần chừ, im lặng hoặc gật đầu dù muốn từ chối.</strong>
           </p>
-          <p className={`${T_QUOTE} text-foreground mb-2`}>
-            Lúc đó, bạn đang cố bảo vệ điều gì?
-            <b /> 
-            Bạn đã quen phải làm gì để giữ điều đó?
+          <p className={`${T_QUOTE} text-foreground mb-2 lg:whitespace-nowrap`}>
+            <strong className="font-bold">
+              Lúc đó, bạn đang cố bảo vệ điều gì?
+              <br />
+              Bạn đã quen phải làm gì để giữ điều đó?
+            </strong>
           </p>
-          <p className={`${T_EMPHASIS} mt-3 sm:mt-4 text-gradient-gold`}>
-            Đó là điểm bắt đầu để Trở Về Gốc Rễ.
-          </p>
+          <div className="max-w-2xl mx-auto">
+            <p className={`${T_EMPHASIS} mt-3 sm:mt-4 text-gradient-gold`}>
+              Đó là điểm bắt đầu để Trở Về Gốc Rễ.
+            </p>
 
-          <p className={`${T_BODY} text-foreground mt-5 sm:mt-6`}>
-            Trong hành trình 7 ngày của Beyond Fear, <strong className="text-foreground">Inner Safety Method™</strong> giúp bạn nhìn lại những phản ứng ấy và từng bước xây lại sự vững vàng bên trong.
-          </p>
-          <p className={`${T_BODY} text-foreground/80 mt-2`}>
-            Bạn sẽ thực hành theo từng bước.
-          </p>
-          <p className={`${T_BODY} font-medium text-gradient-gold mt-2`}>
-            Nhận biết phản ứng cũ → Hiểu điều nằm bên dưới → Nhìn lại luật cũ → Xây lại sự vững vàng → Lựa chọn và hành động khác đi
-          </p>
-          {/* CTA continues directly off the line above — same container,
-              same fade-in, no new background or card boundary. */}
-          <InlineCTA
-            headline="Bắt đầu khóa học BEYOND FEAR™  — ngay hôm nay."
-            subtext="Khoảng 30–45 phút mỗi ngày, trong 7 ngày."
-          />
+            <p className={`${T_BODY} text-foreground mt-5 sm:mt-6`}>
+              Trong hành trình 7 ngày của Beyond Fear, <strong className="text-foreground">Inner Safety Method™</strong> giúp bạn nhìn lại những phản ứng ấy và từng bước xây lại sự vững vàng bên trong.
+            </p>
+            <p className={`${T_BODY} text-foreground/80 mt-2`}>
+              Bạn sẽ thực hành theo từng bước.
+            </p>
+            <p className={`${T_BODY} font-medium text-gradient-gold mt-2`}>
+              Nhận biết phản ứng cũ → Hiểu điều nằm bên dưới → Nhìn lại luật cũ → Xây lại sự vững vàng → Lựa chọn và hành động khác đi
+            </p>
+            {/* CTA continues directly off the line above — same container,
+                same fade-in, no new background or card boundary. */}
+            <InlineCTA
+              headline="Bắt đầu khóa học BEYOND FEAR™  — ngay hôm nay."
+              subtext="Khoảng 30–45 phút mỗi ngày, trong 7 ngày."
+            />
+          </div>
         </motion.div>
       </div>
     </section>
