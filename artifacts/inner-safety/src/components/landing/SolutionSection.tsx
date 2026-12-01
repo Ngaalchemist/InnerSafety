@@ -1,55 +1,63 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Check, X, AlertCircle, Waves, Flame, BrainCircuit, Compass, Sunrise } from 'lucide-react';
+import { Check, AlertCircle, Waves, Flame, BrainCircuit, Compass, Sunrise } from 'lucide-react';
 import goldenRootsImage from '@assets/b7c36e0667cc4b981650a080f50a5cc8_1785305788815.jpg';
 
 const layers = [
   {
     icon: Waves,
     stage: 'NHẬN BIẾT',
-    title: 'NHÌN RÕ NỖI SỢ',
-    text: 'Nhận ra điều gì thường khiến bạn chùn bước, tự nghi ngờ hoặc quay về lựa chọn quen thuộc.'
+    title: 'Nhận biết phản ứng cũ',
+    text: 'Để ý điều vừa xảy ra và cách bạn phản ứng. Bạn có thể gật đầu ngay, im lặng, trì hoãn hoặc quay về một lựa chọn quen thuộc.'
   },
   {
     icon: Flame,
     stage: 'THẤU HIỂU',
-    title: 'Hiểu điều nằm phía sau',
-    text: 'Nhìn lại những cảm xúc, trải nghiệm và góc nhìn cũ vẫn đang ảnh hưởng đến lựa chọn hiện tại.'
+    title: 'Hiểu điều nằm bên dưới',
+    text: 'Nhìn lại cảm xúc và trải nghiệm gắn với phản ứng ấy. Lúc đó, bạn đang cố giữ điều gì, chẳng hạn như sự hòa thuận, cảm giác thuộc về hay sự yên ổn?'
   },
   {
     icon: BrainCircuit,
-    stage: 'THAY ĐỔI',
-    title: 'Viết lại niềm tin giới hạn',
-    text: 'Nhận ra những niềm tin không còn phù hợp và xây dựng một cách nhìn mới về chính mình.'
+    stage: 'NHÌN LẠI',
+    title: 'Nhìn lại luật cũ',
+    text: 'Gọi tên điều bạn đã quen tin là mình phải làm để giữ điều quan trọng. Xem luật ấy còn phù hợp với tình huống hiện tại đến đâu.'
   },
   {
     icon: Compass,
-    stage: 'KẾT NỐI',
-    title: 'Trở về với chính mình',
-    text: 'Kết nối lại với điều bạn thật sự muốn, giá trị của bạn và tiếng nói bên trong của chính mình.'
+    stage: 'XÂY LẠI',
+    title: 'Xây lại sự vững vàng',
+    text: 'Tập tạo một khoảng dừng khi phản ứng cũ xuất hiện để nhận ra mình đang cần gì, coi trọng điều gì và muốn đáp lại ra sao.'
   },
   {
     icon: Sunrise,
     stage: 'BƯỚC TỚI',
-    title: 'Biến điều mình hiểu thành hành động',
-    text: 'Chọn một bước rõ ràng và bắt đầu hành động từ phiên bản vững vàng hơn của chính mình.'
+    title: 'Lựa chọn và hành động khác đi',
+    text: 'Chọn một bước vừa sức để thử trong đời sống, như xin thêm thời gian, nói rõ một nhu cầu hoặc bắt đầu việc bạn đã trì hoãn.'
   }
 ];
 
 const outcomes = [
-  'Dám nói điều mình thật sự nghĩ.',
+  'Nói rõ điều mình thật sự nghĩ hoặc cần.',
   'Giữ được sự rõ ràng khi gặp áp lực.',
-  'Ra quyết định mà không suy nghĩ mãi không thôi.',
-  'Theo đuổi điều mình thật sự mong muốn.'
+  'Chốt một quyết định khi đã có đủ thông tin.',
+  'Bắt đầu theo đuổi điều mình thật sự mong muốn.'
 ];
 
-const stillFeelings = ['Suy nghĩ quá nhiều', 'Trì hoãn', 'Tự nghi ngờ', 'Sợ bị đánh giá'];
+const oldRules = [
+  'Mình phải chuẩn bị thật kỹ rồi mới được bắt đầu.',
+  'Muốn giữ hòa khí, mình phải đồng ý.',
+  'Mình chỉ nên lên tiếng khi chắc chắn không sai.'
+];
 
-const notList = ['Ép bản thân phải luôn tích cực.', 'Cố tỏ ra mạnh mẽ hơn.', 'Phớt lờ hoặc chống lại nỗi sợ.'];
-const isList = [
-  'Hiểu điều gì đang thật sự giữ mình lại.',
-  'Nhìn rõ những niềm tin và khuôn mẫu cũ phía sau nỗi sợ.',
-  'Xây dựng sự vững vàng để lựa chọn và hành động khác đi.'
+const protectivePatterns = [
+  'Tỏ ra ổn để tránh làm người khác lo.',
+  'Gật đầu ngay để giữ hòa khí.',
+  'Chuẩn bị thêm để thấy yên tâm hơn.'
+];
+const alternativeResponses = [
+  'Gọi tên cảm xúc và nhu cầu của mình.',
+  'Xin thêm thời gian trước khi trả lời.',
+  'Thử một bước nhỏ khi đã đủ sẵn sàng.'
 ];
 
 export function SolutionSection() {
@@ -68,11 +76,11 @@ export function SolutionSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-gradient-gold mb-4 sm:mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-[1.2] py-[0.08em] text-gradient-gold mb-4 sm:mb-6">
             KHÁM PHÁ INNER SAFETY METHOD™
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl font-sans text-foreground/80">
-            Phương pháp giúp bạn nhìn rõ và thay đổi những “gốc rễ” đang khiến nỗi sợ tiếp tục ảnh hưởng đến lựa chọn của mình.
+            Inner Safety Method™ là phương pháp Trở Về Gốc Rễ bạn sẽ thực hành trong 7 ngày của Beyond Fear. Bạn sẽ hiểu vì sao những phản ứng tự bảo vệ vẫn lặp lại và từng bước xây lại sự vững vàng để có thêm lựa chọn.
           </p>
         </motion.div>
 
@@ -86,14 +94,14 @@ export function SolutionSection() {
           <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-primary/30">
             <img
               src={goldenRootsImage}
-              alt="Golden glowing roots representing inner safety"
+              alt="Bộ rễ vàng phát sáng tượng trưng cho sự vững vàng bên trong"
               className="w-full h-auto"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
           </div>
         </motion.div>
 
-        {/* Not / Is — makes the golden-roots image concrete right away */}
+        {/* Protective patterns and alternative responses */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -102,12 +110,12 @@ export function SolutionSection() {
         >
           <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-destructive/15 to-destructive/5 border-2 border-destructive/25">
             <p className="text-sm sm:text-base font-bold uppercase tracking-wide text-destructive mb-4">
-              Inner Safety Method™ không giúp bạn...
+              Những cách tự bảo vệ quen thuộc
             </p>
             <ul className="space-y-3">
-              {notList.map((item) => (
+              {protectivePatterns.map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <X className="w-4 h-4 text-destructive flex-shrink-0 mt-1" />
+                  <AlertCircle className="w-4 h-4 text-destructive flex-shrink-0 mt-1" />
                   <span className="text-sm sm:text-base text-foreground/80">{item}</span>
                 </li>
               ))}
@@ -115,10 +123,10 @@ export function SolutionSection() {
           </div>
           <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-primary/15 to-primary/5 border-2 border-primary/25">
             <p className="text-sm sm:text-base font-bold uppercase tracking-wide text-primary mb-4">
-              Inner Safety Method™ giúp bạn...
+              Những cách bạn có thể tập đáp lại
             </p>
             <ul className="space-y-3">
-              {isList.map((item) => (
+              {alternativeResponses.map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-primary flex-shrink-0 mt-1" />
                   <span className="text-sm sm:text-base text-foreground/80">{item}</span>
@@ -135,10 +143,10 @@ export function SolutionSection() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="max-w-2xl mx-auto text-center text-base sm:text-lg text-foreground/80 leading-relaxed mb-12 sm:mb-16"
         >
-          Inner Safety Method™ không chỉ giúp bạn cảm thấy tốt hơn trong một khoảnh khắc. Mục tiêu là giúp bạn nhìn xuống<span className="text-primary font-semibold">"bộ rễ"</span> - những niềm tin, góc nhìn và cách phản ứng đã hình thành theo thời gian - để từng bước tạo ra một cách sống mới.
+          Khi <span className="text-primary font-semibold">Trở Về Gốc Rễ</span>, bạn nhìn lại những trải nghiệm, niềm tin và cách tự bảo vệ đã hình thành theo thời gian. Những điều ấy giúp bạn hiểu vì sao mình vẫn phản ứng theo cách cũ, ngay cả khi hoàn cảnh đã thay đổi.
         </motion.p>
 
-        {/* Paradox callout — unchanged framing, only the explanation line is softened */}
+        {/* Example of an old rule in action */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -147,21 +155,21 @@ export function SolutionSection() {
         >
           <div className="rounded-2xl border border-primary/20 bg-card/40 backdrop-blur-sm p-6 sm:p-8 text-center space-y-3">
             <p className="text-sm sm:text-base font-semibold tracking-wide uppercase text-primary">
-              Điều thú vị là...
+              Một tình huống quen thuộc
             </p>
             <p className="text-xl sm:text-2xl font-medium text-foreground leading-snug">
-              Bạn càng cố loại bỏ nỗi sợ, nó càng trở nên mạnh hơn.
+              Bạn vừa nói “được” dù thật lòng muốn từ chối.
             </p>
             <p className="text-base sm:text-lg text-foreground/80 leading-relaxed pt-2">
-              Điều đó không có nghĩa là bạn yếu. Cũng không phải vì bạn thiếu ý chí.
+              Có thể bạn đã quen đồng ý ngay để giữ hòa khí. Khi nhận ra điều mình đang cố gìn giữ, bạn có thể dành cho mình một khoảng dừng.
               <br className="hidden sm:block" />
-              Có thể đơn giản là{' '}
-              <span className="text-primary font-semibold">một phần trong bạn vẫn đang tin rằng cách cũ là lựa chọn an toàn hơn.</span>
+              Lần tới, bạn có thể thử nói{' '}
+              <span className="text-primary font-semibold">“Để mình xem lại rồi trả lời bạn nhé.”</span>
             </p>
           </div>
         </motion.div>
 
-        {/* Bridge from Problem → Solution: names the daily symptoms of that unsafety */}
+        {/* Examples of old rules */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -169,10 +177,10 @@ export function SolutionSection() {
           className="max-w-2xl mx-auto text-center mb-12 sm:mb-16"
         >
           <p className="text-base sm:text-lg text-foreground/80 leading-relaxed mb-4">
-            Và khi những niềm tin cũ vẫn còn đó, chúng có thể tiếp tục xuất hiện dưới dạng:
+            Luật cũ có thể hiện lên qua những câu bạn thường tự nhủ.
           </p>
           <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-4">
-            {stillFeelings.map((item) => (
+            {oldRules.map((item) => (
               <span
                 key={item}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-destructive/10 border border-destructive/25 text-sm text-foreground/80"
@@ -183,7 +191,7 @@ export function SolutionSection() {
             ))}
           </div>
           <p className="text-base sm:text-lg text-foreground/80 italic">
-            ...dù bạn đã cố thay đổi rất nhiều lần.
+            Bạn có thể bắt đầu bằng việc để ý câu nào thường xuất hiện khi mình đứng trước một lựa chọn.
           </p>
         </motion.div>
 
@@ -195,20 +203,18 @@ export function SolutionSection() {
           className="max-w-3xl mx-auto space-y-6 sm:space-y-8 text-base sm:text-lg text-foreground/80 leading-relaxed mb-12 sm:mb-16"
         >
           <p className="text-xl sm:text-2xl font-semibold text-foreground text-center">
-            Trong 7 ngày, bạn sẽ không phải ép mình mạnh mẽ hơn.
+            Bắt đầu từ một tình huống đang lặp lại trong đời sống.
           </p>
 
           <p className="text-center">
-            Thay vào đó, bạn sẽ từng bước hiểu mình rõ hơn, nhìn lại những niềm tin đang giữ mình lại và tạo ra những lựa chọn mới.
-            <br className="hidden sm:block" />
-            
+            Qua các bài học và bài thực hành trong 7 ngày, bạn sẽ nhìn lại điều đã xảy ra, thử một cách đáp lại khác và để ý điều gì giúp mình vững vàng hơn.
           </p>
 
           <div className="pt-6 sm:pt-8 border-t border-border/30 space-y-6">
             <p className="text-lg sm:text-xl text-center text-foreground/80">
-              Khi <span className="text-primary font-semibold">"bộ rễ"</span> thay đổi...
+              Khi sự vững vàng bên trong dần lớn lên,
               <br className="hidden sm:block" />
-              bạn có thể bắt đầu thấy mình dễ dàng hơn khi:
+              bạn có thể thấy mình có thêm khoảng trống để làm những điều sau.
             </p>
 
             <ul className="space-y-3 max-w-xl mx-auto">
@@ -241,10 +247,10 @@ export function SolutionSection() {
           className="max-w-2xl mx-auto"
         >
           <p className="text-center text-lg sm:text-xl font-medium text-foreground mb-2">
-            Inner Safety Method™ — 5 bước từ nỗi sợ đến hành động
+            Inner Safety Method™ qua 5 bước thực hành
           </p>
           <p className="text-center text-sm sm:text-base text-foreground/60 mb-8 sm:mb-10">
-           Các bài học và bài thực hành trong khóa học đều phục vụ một trong 5 bước dưới đây.
+           Bạn có thể đi qua cả 5 bước với cùng một tình huống để tìm ra một hành động cụ thể cho lần tới.
           </p>
 
           <div className="relative space-y-6 sm:space-y-8">
