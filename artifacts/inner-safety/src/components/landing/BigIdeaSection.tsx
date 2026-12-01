@@ -14,8 +14,6 @@ import {
  */
 const BG_SRC = "/big_idea_background.webp";
 
-const SERIF = "'Noto Serif Display', 'Noto Serif', Georgia, serif";
-
 const loops = [
   { icon: Hourglass, label: "Trì hoãn" },
   { icon: CircleHelp, label: "Tự nghi ngờ" },
@@ -40,7 +38,6 @@ export function BigIdeaSection() {
       className="relative isolate flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#12061f] text-white lg:[font-size:clamp(9px,min(calc(100svh/55),1.15vw),20px)]"
       style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}
     >
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@500;600;700&display=swap');`}</style>
 
       {/* ===== Nền ===== */}
       <img
@@ -64,8 +61,7 @@ export function BigIdeaSection() {
           <div className="lg:w-[58%]">
             {/* Tiêu đề: câu lớn nhất, rõ nhất */}
             <h2
-              className="text-[clamp(2.1rem,9.5vw,3.6rem)] font-bold leading-[1.2] text-white [text-shadow:0_0_28px_rgba(255,196,120,.55)] lg:text-[4.3em] lg:leading-[1.15]"
-              style={{ fontFamily: SERIF }}
+              className="text-[clamp(2.1rem,9.5vw,3.6rem)] font-extrabold leading-[1.25] text-white [text-shadow:0_0_28px_rgba(255,196,120,.55)] lg:text-[4.3em] lg:leading-[1.15]"
             >
               BẠN KHÔNG THIẾU <br className="hidden lg:block" />
               KIẾN THỨC.
@@ -115,8 +111,7 @@ export function BigIdeaSection() {
               <p className="text-sm sm:text-base lg:text-[1.1em]">Tôi gọi đó là</p>
               <div className="mt-2 rounded-full px-3 py-2 lg:mt-[.4em] lg:py-[.3em]" style={revealFrame}>
                 <p
-                  className="text-[clamp(1.4rem,6.5vw,2.6rem)] font-bold leading-[1.35] text-[#fff3c9] [text-shadow:0_0_10px_rgba(255,214,110,1),0_0_32px_rgba(246,196,81,.9)] lg:whitespace-nowrap lg:text-[3.4em]"
-                  style={{ fontFamily: SERIF }}
+                  className="text-[clamp(1.4rem,6.5vw,2.6rem)] font-extrabold leading-[1.35] text-[#fff3c9] [text-shadow:0_0_10px_rgba(255,214,110,1),0_0_32px_rgba(246,196,81,.9)] lg:whitespace-nowrap lg:text-[3.4em]"
                 >
                   SINH TỒN CHẠY NGẦM
                 </p>
@@ -125,12 +120,12 @@ export function BigIdeaSection() {
 
             {/* Câu chốt: không khung */}
             <blockquote className="mt-6 flex justify-center gap-2 text-center lg:mt-[1.2em] lg:gap-[.8em]">
-              <span aria-hidden className="self-start text-4xl leading-none text-[#f6c451]/80 lg:text-[2.6em]" style={{ fontFamily: SERIF }}>“</span>
+              <span aria-hidden className="self-start text-4xl leading-none text-[#f6c451]/80 lg:text-[2.6em]">“</span>
               <p className="text-sm italic leading-relaxed text-white/90 sm:text-base lg:text-[1.1em] lg:leading-[1.6]">
                 <span className="block">Có thể vấn đề không phải bạn cần học thêm.</span>
                 <span className="block">Có thể bạn cần nhìn rõ điều gì vẫn đang âm thầm quyết định thay mình.</span>
               </p>
-              <span aria-hidden className="self-end text-4xl leading-[.5] text-[#f6c451]/80 lg:text-[2.6em] lg:leading-[.5]" style={{ fontFamily: SERIF }}>”</span>
+              <span aria-hidden className="self-end text-4xl leading-[.5] text-[#f6c451]/80 lg:text-[2.6em] lg:leading-[.5]">”</span>
             </blockquote>
           </div>
         </div>
