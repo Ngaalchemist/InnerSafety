@@ -69,7 +69,7 @@ export function SolutionSection() {
           className="text-center mb-12 sm:mb-16"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-gradient-gold mb-4 sm:mb-6">
-            Khám Phá Inner Safety Method™
+            KHÁM PHÁ INNER SAFETY METHOD™
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl font-sans text-foreground/80">
             Phương pháp giúp bạn nhìn rõ và thay đổi những “gốc rễ” đang khiến nỗi sợ tiếp tục ảnh hưởng đến lựa chọn của mình.
