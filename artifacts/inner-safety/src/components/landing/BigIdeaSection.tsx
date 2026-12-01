@@ -64,12 +64,12 @@ export function BigIdeaSection() {
       />
 
       {/* ===== Nội dung ===== */}
-      <div className="relative w-full px-5 py-10 sm:px-10 lg:px-12 lg:py-[1.2em]">
+      <div className="relative w-full px-5 py-10 sm:px-10 lg:px-12 lg:py-[.8em]">
         <div className="mx-auto max-w-[1280px]">
           <div className="lg:w-[58%]">
             {/* Tiêu đề: câu lớn nhất, rõ nhất */}
             <h2
-              className="text-[clamp(2.1rem,9.5vw,3.6rem)] pt-[.15em] font-extrabold leading-[1.25] lg:text-[4.3em] lg:leading-[1.2]"
+              className="text-[clamp(2.1rem,9.5vw,3.6rem)] pt-[.15em] font-extrabold leading-[1.25] lg:text-[4.1em] lg:leading-[1.2]"
             
               style={{ ...heroGold, filter: "drop-shadow(0 0 16px rgba(247,183,49,.35))" }}>
               BẠN KHÔNG THIẾU <br className="hidden lg:block" />
@@ -77,22 +77,24 @@ export function BigIdeaSection() {
             </h2>
             <div aria-hidden className="mt-2 h-[2px] w-3/4 lg:mt-[.4em]" style={{ background: goldLine, boxShadow: "0 0 12px rgba(246,196,81,.7)" }} />
 
-            <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base lg:mt-[1.3em] lg:text-[1.05em] lg:leading-[1.7]">
+            <p className="mt-4 text-base leading-relaxed text-white/90 lg:mt-[1em] lg:text-[length:max(16px,1.2em)] lg:leading-[1.5]">
               Bạn đã đọc. Đã thiền. Đã chữa lành. <br />
               Đã hiểu về tiềm thức, năng lượng, manifestation.
             </p>
 
-            <p className="mt-5 uppercase lg:mt-[1.8em]">
-              <span className="block text-2xl font-extrabold leading-snug text-[#ffd36b] lg:text-[1.9em]">
+            <p className="mt-5 uppercase lg:mt-[1.1em]">
+              <span className="block text-2xl font-extrabold leading-snug text-[#ffd36b] lg:text-[length:max(21px,1.9em)]">
                 Nhưng hiểu rất nhiều
               </span>
-              <span className="mt-1 block text-base font-semibold leading-relaxed text-white lg:mt-[.4em] lg:text-[1.2em] lg:leading-[1.6]">
-                <span className="lg:block">không đồng nghĩa với việc mình có thể làm được điều đó một cách tự nhiên.</span>
+              <span className="mt-1 block text-base font-semibold leading-relaxed text-white lg:mt-[.4em] lg:text-[length:max(16px,1.25em)] lg:leading-[1.45]">
+                <span className="lg:block">không đồng nghĩa với việc mình có thể </span>
+                <span className="lg:block">làm được điều đó một cách tự nhiên.</span>
               </span>
             </p>
 
-            <p className="mt-5 text-sm leading-relaxed text-white/80 sm:text-base lg:mt-[1.8em] lg:text-[1em] lg:leading-[1.6]">
-              <span className="lg:block">Bởi vì dưới những gì bạn hiểu bằng lý trí vẫn có thể tồn tại những cách phản ứng cũ:</span>
+            <p className="mt-5 text-base leading-relaxed text-white/90 lg:mt-[1.2em] lg:text-[length:max(15.5px,1.15em)] lg:leading-[1.45]">
+              <span className="lg:block">Bởi vì dưới những gì bạn hiểu bằng lý trí vẫn có thể tồn tại </span>
+              <span className="lg:block">những cách phản ứng cũ:</span>
             </p>
 
             {/* 6 biểu hiện */}
@@ -100,22 +102,22 @@ export function BigIdeaSection() {
               {loops.map(({ icon: Icon, label }) => (
                 <li
                   key={label}
-                  className="flex flex-col items-center justify-center gap-1.5 rounded-2xl px-1 py-3 text-center lg:h-[5.4em] lg:gap-[.4em] lg:rounded-[1.1em] lg:py-0"
+                  className="flex flex-col items-center justify-center gap-1.5 rounded-2xl px-1 py-3 text-center lg:min-h-[5.2em] lg:gap-[.35em] lg:rounded-[1.1em] lg:py-[.5em]"
                   style={{
                     border: "1px solid rgba(240,150,170,.45)",
                     background: "linear-gradient(180deg, rgba(120,40,110,.4), rgba(60,18,70,.55))",
                     boxShadow: "0 0 14px rgba(214,100,170,.28), inset 0 0 14px rgba(255,150,160,.14)",
                   }}
                 >
-                  <Icon aria-hidden className="h-7 w-7 text-[#ffd0a0] drop-shadow-[0_0_8px_rgba(255,150,120,.9)] lg:h-[2em] lg:w-[2em]" strokeWidth={1.4} />
-                  <span className="text-xs leading-tight sm:text-sm lg:text-[.9em]">{label}</span>
+                  <Icon aria-hidden className="h-7 w-7 shrink-0 text-[#ffd0a0] drop-shadow-[0_0_8px_rgba(255,150,120,.9)] lg:h-[2em] lg:w-[2em]" strokeWidth={1.4} />
+                  <span className="text-sm font-medium leading-tight lg:text-[length:max(14px,1.05em)]">{label}</span>
                 </li>
               ))}
             </ul>
 
             {/* Cú reveal: điểm sáng nhất */}
-            <div className="mt-6 text-center lg:mt-[1.8em]">
-              <p className="text-sm sm:text-base lg:text-[1.1em]">Tôi gọi đó là</p>
+            <div className="mt-6 text-center lg:mt-[1.1em]">
+              <p className="text-base lg:text-[length:max(16px,1.2em)]">Tôi gọi đó là</p>
               <div className="mt-2 rounded-full px-3 py-2 lg:mt-[.6em] lg:py-[.3em]" style={revealFrame}>
                 <p
                   className="text-[clamp(1.4rem,6.5vw,2.6rem)] font-extrabold leading-[1.35] text-[#fff3c9] [text-shadow:0_0_10px_rgba(255,214,110,1),0_0_32px_rgba(246,196,81,.9)] lg:whitespace-nowrap lg:text-[3.4em]"
@@ -126,9 +128,9 @@ export function BigIdeaSection() {
             </div>
 
             {/* Câu chốt: không khung */}
-            <blockquote className="mt-6 flex justify-center gap-2 text-center lg:mt-[1.7em] lg:gap-[.8em]">
+            <blockquote className="mt-6 flex justify-center gap-2 text-center lg:mt-[1em] lg:gap-[.8em]">
               <span aria-hidden className="self-start text-4xl leading-none text-[#f6c451]/80 lg:text-[2.6em]">“</span>
-              <p className="text-sm italic leading-relaxed text-white/90 sm:text-base lg:text-[1.1em] lg:leading-[1.6]">
+              <p className="text-base italic leading-relaxed text-white lg:text-[length:max(16px,1.2em)] lg:leading-[1.5]">
                 <span className="block">Có thể vấn đề không phải bạn cần học thêm.</span>
                 <span className="block">Có thể bạn cần nhìn rõ điều gì vẫn đang âm thầm quyết định thay mình.</span>
               </p>
