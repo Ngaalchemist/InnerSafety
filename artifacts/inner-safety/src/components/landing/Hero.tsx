@@ -78,10 +78,10 @@ const quickFacts = [
 
 // Short reassurance bullets under the subheadline
 const checklist = [
-  'Dám bước tới điều mình thật sự muốn, ngay cả khi còn do dự.',
-  'Ra quyết định với nhiều sự rõ ràng hơn, thay vì mắc kẹt trong suy nghĩ.',
-  'Xây dựng niềm tin vào bản thân và nhận ra giá trị của chính mình.',
-  'Bắt đầu hành động dù còn sợ.',
+  'Nhận ra điều gì đang âm thầm kéo bạn trở lại',
+  'Hiểu những phản ứng cũ thay vì tiếp tục chiến đấu với chúng',
+  'Xây lại sự vững vàng từ bên trong',
+  'Bắt đầu hành động dù còn sợ',
 ];
 
 // 5 feature icons — mirrors the 5 checklist outcomes from the reference mockup
@@ -325,17 +325,29 @@ export function Hero() {
               className="text-white/75 text-sm sm:text-base leading-relaxed mb-2 max-w-none"
               style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}
             >
-                        <span className="block">
-                Beyond Fear là hành trình 7 ngày giúp bạn Trở Về Nền — hiểu điều đang vận hành bên trong, xây lại sự vững vàng và bắt đầu lựa chọn khác đi.
+              <span className="block">
+                Bạn có thể đã hiểu rất nhiều về bản thân — nhưng vẫn trì hoãn, tự nghi ngờ, muốn kiểm soát hoặc quay về điều quen thuộc mỗi khi đứng trước một bước đi mới.
               </span>
-              </motion.p>
+              <span className="block mt-3">
+                Beyond Fear là hành trình 7 ngày giúp bạn nhận ra những vòng lặp sinh tồn đang chạy ngầm, Trở Về Nền và xây lại sự vững vàng bên trong — để bạn có thể lựa chọn và bước tới theo một cách khác.
+              </span>
+            </motion.p>
+
+            {/* Method label above the checklist */}
+            <motion.p
+              variants={fadeInUp}
+              className="mt-4 text-xs sm:text-sm font-bold uppercase tracking-[0.12em]"
+              style={{ color: GOLD, fontFamily: "'Be Vietnam Pro', sans-serif" }}
+            >
+              Inner Safety Method™
+            </motion.p>
 
             {/* Reassurance bullets — 3 short lines, plain list */}
-            <motion.ul variants={staggerContainer} className="space-y-1.5 max-w-2x1 mt-3 mb-5">
+            <motion.ul variants={staggerContainer} className="space-y-1.5 max-w-2x1 mt-2 mb-5">
               {checklist.map((item) => (
                 <motion.li variants={fadeInUp} key={item} className="flex items-center gap-2.5">
                   <span className="shrink-0 text-base leading-none" style={{ color: PURPLE }}>
-                    ✦
+                    ✓
                   </span>
                   <span className="font-bold text-sm leading-snug" style={{ color: '#E9D5FF' }}>
                     {item}
