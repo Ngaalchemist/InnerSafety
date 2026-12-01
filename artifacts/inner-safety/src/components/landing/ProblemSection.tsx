@@ -83,7 +83,7 @@ export function ProblemSection() {
           className={`text-center mb-8 sm:mb-10`}
         >
           <h2
-            className={`${T_DISPLAY} text-gradient-gold mb-6`}
+            className={`${T_DISPLAY} leading-[1.2] py-[0.08em] text-gradient-gold mb-6`}
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
             SINH TỒN CHẠY NGẦM TRÔNG NHƯ THẾ NÀO TRONG CUỘC SỐNG?
