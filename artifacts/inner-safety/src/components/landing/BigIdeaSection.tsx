@@ -6,9 +6,6 @@ import {
   Users,
   ShieldCheck,
   RefreshCw,
-  BookOpen,
-  Flower2,
-  Infinity as InfinityIcon,
 } from "lucide-react";
 
 /**
@@ -18,12 +15,6 @@ import {
 const BG_SRC = "/big_idea_background.webp";
 
 const SERIF = "'Noto Serif Display', 'Noto Serif', Georgia, serif";
-
-const journey = [
-  { icon: BookOpen, text: "Đã thiền" },
-  { icon: Flower2, text: "Đã chữa lành" },
-  { icon: InfinityIcon, text: "Đã hiểu về niềm tin, tiềm thức, năng lượng, manifestation..." },
-];
 
 const loops = [
   { icon: Hourglass, label: "Trì hoãn" },
@@ -36,18 +27,17 @@ const loops = [
 
 const goldLine = "linear-gradient(90deg, transparent, #f7c14e 25%, #fff0c2 50%, #f7c14e 75%, transparent)";
 
-/** Viền vàng chuyển tím, nền tối trong suốt */
-const glowFrame: CSSProperties = {
-  border: "1.5px solid transparent",
-  background:
-    "linear-gradient(rgba(36,10,44,.82), rgba(36,10,44,.82)) padding-box, linear-gradient(110deg, #f6c451, #a8548f 50%, #f6c451) border-box",
-  boxShadow: "0 0 22px rgba(246,196,81,.35), inset 0 0 18px rgba(246,196,81,.14)",
+/** Khung phát sáng dành riêng cho cú reveal */
+const revealFrame: CSSProperties = {
+  border: "2px solid #ffd875",
+  background: "radial-gradient(ellipse at center, rgba(190,120,40,.55), rgba(50,14,52,.9) 78%)",
+  boxShadow: "0 0 18px rgba(255,210,100,.8), 0 0 55px rgba(246,196,81,.45), inset 0 0 26px rgba(255,210,100,.35)",
 };
 
 export function BigIdeaSection() {
   return (
     <section
-      className="relative isolate flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#12061f] text-white lg:[font-size:clamp(9px,min(calc(100svh/51),1.15vw),20px)]"
+      className="relative isolate flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#12061f] text-white lg:[font-size:clamp(9px,min(calc(100svh/55),1.15vw),20px)]"
       style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}
     >
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@500;600;700&display=swap');`}</style>
@@ -72,9 +62,9 @@ export function BigIdeaSection() {
       <div className="relative w-full px-5 py-10 sm:px-10 lg:px-12 lg:py-[1.2em]">
         <div className="mx-auto max-w-[1280px]">
           <div className="lg:w-[58%]">
-            {/* Tiêu đề */}
+            {/* Tiêu đề: câu lớn nhất, rõ nhất */}
             <h2
-              className="text-[clamp(1.8rem,8vw,2.8rem)] font-semibold leading-[1.25] text-[#fff1dc] [text-shadow:0_0_24px_rgba(255,196,120,.4)] lg:text-[2.9em]"
+              className="text-[clamp(2.1rem,9.5vw,3.6rem)] font-bold leading-[1.2] text-white [text-shadow:0_0_28px_rgba(255,196,120,.55)] lg:text-[4.3em] lg:leading-[1.15]"
               style={{ fontFamily: SERIF }}
             >
               BẠN KHÔNG THIẾU <br className="hidden lg:block" />
@@ -82,25 +72,22 @@ export function BigIdeaSection() {
             </h2>
             <div aria-hidden className="mt-2 h-[2px] w-3/4 lg:mt-[.4em]" style={{ background: goldLine, boxShadow: "0 0 12px rgba(246,196,81,.7)" }} />
 
-            <p className="mt-4 text-base font-semibold lg:mt-[.7em] lg:text-[1.15em]">Có thể bạn đã đọc rất nhiều.</p>
-            <ul className="mt-2 space-y-2 lg:mt-[.45em] lg:space-y-[.4em]">
-              {journey.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-3 text-sm sm:text-base lg:gap-[1em] lg:text-[1.05em]">
-                  <Icon aria-hidden className="h-6 w-6 shrink-0 text-[#ffd0a0] drop-shadow-[0_0_6px_rgba(255,160,110,.8)] lg:h-[1.7em] lg:w-[1.7em]" strokeWidth={1.5} />
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base lg:mt-[.8em] lg:text-[1.05em] lg:leading-[1.55]">
+              Bạn đã đọc. Đã thiền. Đã chữa lành. <br />
+              Đã hiểu về tiềm thức, năng lượng, manifestation.
+            </p>
 
-            <div className="mt-4 border-l-2 border-[#f6c451]/80 pl-4 text-base leading-relaxed lg:mt-[.8em] lg:pl-[1.1em] lg:text-[1.1em] lg:leading-[1.5]">
-              <p>Nhưng đôi khi...</p>
-              <p className="font-bold text-[#ffd36b]">
-                biết mình cần làm gì không đồng nghĩa với việc <br className="hidden lg:block" />
-                mình có thể làm được điều đó một cách dễ dàng.....
-              </p>
-            </div>
+            <p className="mt-5 uppercase lg:mt-[1em]">
+              <span className="block text-2xl font-extrabold leading-snug text-[#ffd36b] lg:text-[1.9em]">
+                Nhưng hiểu rất nhiều
+              </span>
+              <span className="mt-1 block text-base font-semibold leading-relaxed text-white lg:mt-[.2em] lg:text-[1.2em] lg:leading-[1.5]">
+                không đồng nghĩa với việc mình có thể <br className="hidden lg:block" />
+                làm được điều đó một cách tự nhiên.
+              </span>
+            </p>
 
-            <p className="mt-3 text-sm leading-relaxed text-white/90 sm:text-base lg:mt-[.7em] lg:text-[1.05em] lg:leading-[1.5]">
+            <p className="mt-5 text-sm leading-relaxed text-white/80 sm:text-base lg:mt-[1em] lg:text-[1em] lg:leading-[1.5]">
               Bởi vì dưới những gì bạn hiểu bằng lý trí vẫn có thể tồn tại <br className="hidden lg:block" />
               những cách phản ứng cũ:
             </p>
@@ -123,34 +110,29 @@ export function BigIdeaSection() {
               ))}
             </ul>
 
-            {/* Cú reveal */}
-            <div className="mt-5 text-center lg:mt-[.7em]">
+            {/* Cú reveal: điểm sáng nhất */}
+            <div className="mt-6 text-center lg:mt-[1.1em]">
               <p className="text-sm sm:text-base lg:text-[1.1em]">Tôi gọi đó là</p>
-              <div className="mt-2 rounded-full px-3 py-2 lg:mt-[.3em] lg:py-[.25em]" style={glowFrame}>
+              <div className="mt-2 rounded-full px-3 py-2 lg:mt-[.4em] lg:py-[.3em]" style={revealFrame}>
                 <p
-                  className="text-[clamp(1.4rem,6.5vw,2.6rem)] font-bold leading-[1.35] text-[#ffe7b3] [text-shadow:0_0_22px_rgba(246,196,81,.85)] lg:whitespace-nowrap lg:text-[3.1em]"
+                  className="text-[clamp(1.4rem,6.5vw,2.6rem)] font-bold leading-[1.35] text-[#fff3c9] [text-shadow:0_0_10px_rgba(255,214,110,1),0_0_32px_rgba(246,196,81,.9)] lg:whitespace-nowrap lg:text-[3.4em]"
                   style={{ fontFamily: SERIF }}
                 >
                   SINH TỒN CHẠY NGẦM
                 </p>
               </div>
             </div>
-          </div>
 
-          {/* Câu chốt */}
-          <blockquote
-            className="mt-6 flex items-center justify-center gap-3 rounded-[2rem] px-4 py-4 text-center lg:mt-[1em] lg:w-[76%] lg:gap-[1.5em] lg:rounded-full lg:py-[.7em]"
-            style={glowFrame}
-          >
-            <span aria-hidden className="self-start text-5xl leading-none text-[#f6c451] lg:text-[3.6em]" style={{ fontFamily: SERIF }}>“</span>
-            <p className="text-base italic leading-relaxed lg:text-[1.3em] lg:leading-[1.6]">
-              <span className="block">Có thể vấn đề không phải bạn cần học thêm.</span>
-              <span className="block font-semibold text-[#ffd36b]" style={{ fontFamily: SERIF }}>
-                Có thể bạn cần nhìn rõ điều gì vẫn đang âm thầm quyết định thay mình.
-              </span>
-            </p>
-            <span aria-hidden className="self-end text-5xl leading-[.5] text-[#f6c451] lg:text-[3.6em] lg:leading-[.5]" style={{ fontFamily: SERIF }}>”</span>
-          </blockquote>
+            {/* Câu chốt: không khung */}
+            <blockquote className="mt-6 flex justify-center gap-2 text-center lg:mt-[1.2em] lg:gap-[.8em]">
+              <span aria-hidden className="self-start text-4xl leading-none text-[#f6c451]/80 lg:text-[2.6em]" style={{ fontFamily: SERIF }}>“</span>
+              <p className="text-sm italic leading-relaxed text-white/90 sm:text-base lg:text-[1.1em] lg:leading-[1.6]">
+                <span className="block">Có thể vấn đề không phải bạn cần học thêm.</span>
+                <span className="block">Có thể bạn cần nhìn rõ điều gì vẫn đang âm thầm quyết định thay mình.</span>
+              </p>
+              <span aria-hidden className="self-end text-4xl leading-[.5] text-[#f6c451]/80 lg:text-[2.6em] lg:leading-[.5]" style={{ fontFamily: SERIF }}>”</span>
+            </blockquote>
+          </div>
         </div>
       </div>
     </section>
