@@ -86,23 +86,25 @@ export function ProblemSection() {
             className={`${T_DISPLAY} text-gradient-gold mb-6`}
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Có Phải Nỗi Sợ Đang Âm Thầm
-            <br />
-            Ảnh hưởng đến những lựa chọn của bạn?
+            SINH TỒN CHẠY NGẦM TRÔNG NHƯ THẾ NÀO TRONG CUỘC SỐNG?
+          
           </h2>
 
           <div className={`max-w-3xl mx-auto ${LINE_GAP} ${T_BODY} text-foreground/80`}>
-            <p>Có thể đôi khi bạn chỉ nghĩ mình đang suy nghĩ quá nhiều.</p>
+            <p>Không phải lúc nào nó cũng trông như một cuộc khủng hoảng.</p>
             <p>
               <span className="sm:whitespace-nowrap">
-                Nhưng rất nhiều lựa chọn trong cuộc sống không hoàn toàn xuất phát từ điều bạn thật sự mong muốn...
+               Đôi khi, bạn vẫn đi làm.
+                <br /> Vẫn chăm sóc mọi người.
+                <br /> Vẫn học hỏi. 
+                <br /> Vẫn cố gắng phát triển bản thân. 
               </span>
               <br />
               <strong className="text-foreground">
-                Mà từ những nỗi sợ âm thầm ảnh hưởng đến cách bạn suy nghĩ, lựa chọn và hành động.
+                Nhưng trong những khoảng khắc quan trọng, một phần bên trong vẫn có thể khéo bạn về phía an toàn, quen thuộc và dễ kiểm soát hơn.
               </strong>
             </p>
-            <p className="italic">Có thể đó là...</p>
+            <p className="italic">Có thể nó xuất hiện dưới những hình thức như...</p>
           </div>
         </motion.div>
 
