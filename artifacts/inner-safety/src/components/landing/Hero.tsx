@@ -43,9 +43,9 @@ const gradientText = (gradient: string) => ({
 });
 
 const pillars = [
-  { icon: Brain, label: ['Hiểu rõ nỗi sợ'] },
-  { icon: RefreshCw, label: ['Thoát khỏi', 'vòng lặp cũ'] },
-  { icon: Rocket, label: ['Hành động', 'dù còn sợ'] },
+  { icon: Brain, label: ['Hiểu cơ chế sinh tồn] },
+  { icon: RefreshCw, label: ['Thay đổi', 'vòng lặp cũ'] },
+  { icon: Rocket, label: ['Lấy lại', 'quyền lựa chọn'] },
 ];
 
 const facts = [
