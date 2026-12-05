@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 
 /**
- * Ảnh nền: lưu file big_idea_background.webp vào
- * artifacts/inner-safety/public/big_idea_background.webp
+ * Ảnh nền: lưu file big_idea_mirror.webp vào
+ * artifacts/inner-safety/public/big_idea_mirror.webp
  */
-const BG_SRC = "/big_idea_background.webp";
+const BG_SRC = "/big_idea_mirror.webp";
 
 // Cùng font, cùng màu với Hero
 const FONT_ID = "font-beyond-fear-hero";
