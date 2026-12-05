@@ -103,10 +103,10 @@ export function BigIdeaSection() {
 
             <h3 className="bi-title mt-[0.7em] text-[1.6em] leading-[1.28] lg:text-[2.1em]">
               <span className="block">
-                <span className="bi-cream">Nhưng sinh tồn là một khuôn mẫu.</span>
+                <span className="bi-cream">Nhưng những khuôn mẫu sinh tồn.</span>
               </span>
               <span className="block">
-                <span className="bi-gold">Không phải bản sắc của bạn.</span>
+                <span className="bi-gold">không phải bản sắc của bạn.</span>
               </span>
             </h3>
 
