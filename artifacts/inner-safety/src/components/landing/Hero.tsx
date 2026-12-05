@@ -43,7 +43,7 @@ const gradientText = (gradient: string) => ({
 });
 
 const pillars = [
-  { icon: Brain, label: ['Hiểu cơ chế sinh tồn] },
+  { icon: Brain, label: ['Hiểu cơ chế sinh tồn'] },
   { icon: RefreshCw, label: ['Thay đổi', 'vòng lặp cũ'] },
   { icon: Rocket, label: ['Lấy lại', 'quyền lựa chọn'] },
 ];
