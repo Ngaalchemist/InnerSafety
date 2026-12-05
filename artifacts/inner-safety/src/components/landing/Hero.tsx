@@ -90,25 +90,33 @@ export function Hero() {
   return (
     // overflow-clip (thay cho overflow-hidden) để thanh menu sticky hoạt động
     <section className="relative flex flex-col overflow-clip lg:min-h-[100svh]" style={{ backgroundColor: INK }}>
-      {/* Ảnh nền: điện thoại nằm phía trên, máy tính phủ toàn bộ */}
-      <div className="absolute inset-x-0 top-0 h-[460px] lg:h-full">
-        <img
-          src={cosmicTreeBg}
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover object-[76%_center] lg:object-right"
-        />
-        {/* Lớp phủ giúp chữ dễ đọc, hòa ảnh vào nền */}
-        <div
-          className="absolute inset-0 lg:hidden"
-          style={{ background: `linear-gradient(180deg, transparent 45%, ${INK} 98%)` }}
-        />
-        <div
-          className="absolute inset-0 hidden lg:block"
-          style={{
-            background: `linear-gradient(90deg, ${INK} 0%, rgba(13,9,22,0.85) 30%, transparent 58%), linear-gradient(180deg, transparent 65%, ${INK} 100%)`,
-          }}
-        />
+      {/* ── CÂY NỀN: phóng to và tan dần vào nền ── */}
+      {/* Chỉnh nhanh: --tree-scale càng lớn thì cây càng to */}
+      <style>{`
+        .hero-tree {
+          position: absolute; left: 0; right: 0; top: 0; height: 460px;
+          overflow: hidden; pointer-events: none;
+          mix-blend-mode: lighten; /* viền đen trong ảnh hòa vào màu nền */
+          -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+        }
+        .hero-tree img { width: 100%; height: 100%; object-fit: cover; object-position: 76% center; }
+        @media (min-width: 1024px) {
+          .hero-tree {
+            --tree-scale: 1.15;
+            top: 52px; left: 28%; height: calc(100% - 52px);
+            -webkit-mask-image: radial-gradient(ellipse 46% 56% at 61% 46%, #000 48%, rgba(0,0,0,0.5) 70%, transparent 96%);
+            mask-image: radial-gradient(ellipse 46% 56% at 61% 46%, #000 48%, rgba(0,0,0,0.5) 70%, transparent 96%);
+          }
+          .hero-tree img {
+            object-position: right top;
+            transform: scale(var(--tree-scale));
+            transform-origin: right top;
+          }
+        }
+      `}</style>
+      <div className="hero-tree" aria-hidden="true">
+        <img src={cosmicTreeBg} alt="" />
       </div>
 
       {/* Thanh menu */}
