@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 /**
  * Ảnh nền: lưu file big_idea_mirror.webp vào
@@ -47,11 +47,12 @@ const css = `
 
   @media (min-width: 1024px) {
     .bi-bg { position: absolute; inset: 0; height: auto; }
-    .bi-bg::after { display: none; }
+    .bi-bg::after { background: linear-gradient(180deg, transparent 76%, ${INK} 100%); }
     .bi-bg img {
       position: absolute; right: 0; bottom: 0; width: auto; max-width: none; height: 100%;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%);
-      mask-image: linear-gradient(90deg, transparent, #000 24%);
+      transform: translateX(2%);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%);
+      mask-image: linear-gradient(90deg, transparent, #000 34%);
     }
     /* Chữ tự co giãn theo màn hình để vừa trọn một khung nhìn */
     .bi-content { font-size: clamp(11px, min(2.1svh, 0.9vw), 18px); }
@@ -60,9 +61,16 @@ const css = `
 
 export function BigIdeaSection() {
   useHeroFonts();
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    ref.current?.querySelectorAll<HTMLElement>(".bi-title, .bi-serif").forEach((el) => {
+      el.style.setProperty("font-family", "'Source Serif 4', 'Source Serif 4 Variable', Georgia, serif", "important");
+      el.querySelectorAll<HTMLElement>("*").forEach((c) => c.style.setProperty("font-family", "inherit", "important"));
+    });
+  }, []);
 
   return (
-    <section className="bi-section relative isolate flex w-full flex-col overflow-hidden text-white lg:min-h-[100svh] lg:justify-center">
+    <section ref={ref} className="bi-section relative isolate flex w-full flex-col overflow-hidden text-white lg:min-h-[100svh] lg:justify-center">
       <style>{css}</style>
 
       <div className="bi-bg -z-10" aria-hidden="true">
@@ -84,15 +92,15 @@ export function BigIdeaSection() {
             </h2>
             <div aria-hidden="true" className="mt-[1em] h-px w-[3.57em]" style={{ background: GOLD }} />
 
-            <p className="mt-[1.17em] text-[length:1em] leading-[1.64] text-white/80 lg:text-[length:0.94em]">
+            <p className="mt-[1.17em] text-[length:1em] leading-[1.64] text-white/80 lg:whitespace-nowrap lg:text-[length:1em]">
               Nó có thể ẩn sau sự bận rộn không ngừng, sự cầu toàn, nhu cầu kiểm soát hay thói quen luôn đặt người khác{" "}
               <br className="hidden lg:block" />
               lên trước mình.
             </p>
-            <p className="mt-[1.14em] text-[length:1em] leading-[1.64] text-white/80 lg:text-[length:0.94em]">
+            <p className="mt-[1.14em] text-[length:1em] leading-[1.64] text-white/80 lg:whitespace-nowrap lg:text-[length:1em]">
               Đó có thể là những cách bạn từng học để cảm thấy an toàn, được chấp nhận hoặc tránh tổn thương.
             </p>
-            <p className="mt-[1.14em] text-[length:1em] leading-[1.64] text-white/80 lg:text-[length:0.94em]">
+            <p className="mt-[1.14em] text-[length:1em] leading-[1.64] text-white/80 lg:whitespace-nowrap lg:text-[length:1em]">
               Khi những phản ứng ấy lặp lại đủ lâu, bạn có thể bắt đầu tin rằng:
             </p>
 
@@ -104,8 +112,7 @@ export function BigIdeaSection() {
 
             <h3 className="bi-title mt-[0.75em] text-[1.9em] leading-[1.2] lg:text-[2.57em] lg:leading-[1.17]">
               <span className="lg:block lg:whitespace-nowrap">
-                <span className="bi-cream">Nhưng sinh tồn là một khuôn mẫu.</span>
-                <wbr />
+                <span className="bi-cream">Nhưng sinh tồn là một khuôn mẫu. </span>
                 <span className="bi-gold">Không </span>
               </span>
               <span className="lg:block lg:whitespace-nowrap">
@@ -113,11 +120,11 @@ export function BigIdeaSection() {
               </span>
             </h3>
 
-            <p className="mt-[1.17em] text-[length:1em] leading-[1.64] text-white/80 lg:text-[length:0.94em]">
+            <p className="mt-[1.17em] text-[length:1em] leading-[1.64] text-white/80 lg:whitespace-nowrap lg:text-[length:1em]">
               Những gì từng giúp bạn tự bảo vệ mình không nhất thiết phải tiếp tục quyết định tương lai của bạn.
             </p>
 
-            <p className="mt-[1.2em] font-bold italic leading-[1.64]" style={{ color: "#FFE08A" }}>
+            <p className="mt-[1.2em] font-bold italic leading-[1.64] lg:text-[length:1.07em]" style={{ color: "#FFE08A" }}>
               Bạn có thể học cách lựa chọn khác đi.
             </p>
           </div>
