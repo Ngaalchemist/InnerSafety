@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import type { CSSProperties } from "react";
 
 /**
  * Ảnh nền: lưu file big_idea_background.webp vào
@@ -7,121 +6,130 @@ import type { CSSProperties } from "react";
  */
 const BG_SRC = "/big_idea_background.webp";
 
-const FONT_ID = "font-bf-display";
-function useDisplayFont() {
+// Cùng font, cùng màu với Hero
+const FONT_ID = "font-beyond-fear-hero";
+function useHeroFonts() {
   useEffect(() => {
     if (document.getElementById(FONT_ID)) return;
     const link = document.createElement("link");
     link.id = FONT_ID;
     link.rel = "stylesheet";
     link.href =
-      "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap";
+      "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap";
     document.head.appendChild(link);
   }, []);
 }
 
-const BODY = "'Be Vietnam Pro', sans-serif";
-const DISPLAY = "'Playfair Display', Georgia, serif";
+const GOLD = "#F5C560";
+const INK = "#0D0916";
 
-const loops = ["Trì hoãn", "Tự nghi ngờ", "Kiểm soát", "Làm hài lòng", "thu mình", "Quay về điều quen thuộc"];
+// !important để CSS chung của web không ghi đè font (giống Hero)
+const css = `
+  .bi-section { font-family: 'Be Vietnam Pro', sans-serif; background: ${INK}; }
+  .bi-section p { font-family: 'Be Vietnam Pro', sans-serif !important; }
+  .bi-section .bi-title, .bi-section .bi-serif, .bi-section p.bi-serif {
+    font-family: 'Source Serif 4', 'Source Serif 4 Variable', Georgia, serif !important;
+  }
+  .bi-section .bi-title { font-weight: 600 !important; letter-spacing: -0.015em; text-wrap: balance; }
+  .bi-cream, .bi-gold {
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    padding: 0.14em 0.02em;
+  }
+  .bi-cream { background-image: linear-gradient(180deg, #FFFDF8 0%, #F3E3CF 100%); }
+  .bi-gold { background-image: linear-gradient(180deg, #FFE08A 0%, #E9A93A 100%); }
 
-/** Vàng dùng chung cho các tiêu đề lớn của cả trang */
-const goldText: CSSProperties = {
-  background: "linear-gradient(180deg, #ffe9b0 0%, #f3c65a 55%, #e2a92f 100%)",
-  WebkitBackgroundClip: "text",
-  backgroundClip: "text",
-  WebkitTextFillColor: "transparent",
-};
+  .bi-bg { position: relative; height: 340px; overflow: hidden; }
+  .bi-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 82% center; }
+  .bi-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, ${INK} 100%); }
+  .bi-content { font-size: 16px; }
 
-const fade = "radial-gradient(ellipse 68% 78% at 60% 50%, #000 38%, transparent 74%)";
+  @media (min-width: 1024px) {
+    .bi-bg { position: absolute; inset: 0; height: auto; }
+    .bi-bg::after { display: none; }
+    .bi-bg img {
+      position: absolute; right: 0; bottom: 0; width: auto; max-width: none; height: 100%;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%);
+      mask-image: linear-gradient(90deg, transparent, #000 24%);
+    }
+    /* Chữ tự co giãn theo màn hình để vừa trọn một khung nhìn */
+    .bi-content { font-size: clamp(12px, min(2.05svh, 1.06vw), 20px); }
+  }
+`;
 
 export function BigIdeaSection() {
-  useDisplayFont();
+  useHeroFonts();
+
   return (
-    <section
-      className="relative isolate flex min-h-[100svh] w-full items-center overflow-hidden bg-[#0D0817] text-[#F3ECE0] lg:[font-size:clamp(9px,min(calc(100svh/62),1.15vw),20px)]"
-      style={{ fontFamily: BODY }}
-    >
-      {/* ===== Nền: tối trơn + một visual ===== */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-20"
-        style={{ background: "radial-gradient(55% 60% at 15% 55%, rgba(110,50,160,.16), transparent 70%)" }}
-      />
-      <img
-        src={BG_SRC}
-        alt=""
-        aria-hidden
-        className="absolute inset-0 -z-10 h-full w-full object-cover object-[75%_center] opacity-30 lg:inset-auto lg:bottom-0 lg:right-0 lg:h-[96%] lg:w-auto lg:max-w-none lg:opacity-100"
-        style={{ maskImage: fade, WebkitMaskImage: fade }}
-      />
+    <section className="bi-section relative isolate flex w-full flex-col overflow-hidden text-white lg:min-h-[100svh] lg:justify-center">
+      <style>{css}</style>
 
-      {/* ===== Nội dung ===== */}
-      <div className="relative w-full px-5 py-16 sm:px-10 lg:px-12 lg:py-[.6em]">
-        <div className="mx-auto max-w-[1240px]">
-          <div className="lg:w-[56%]">
-            <h2
-              className="pb-[.08em] pt-[.12em] text-[clamp(2.1rem,9vw,3.4rem)] font-bold uppercase leading-[1.18] lg:text-[3.9em] lg:leading-[1.15]"
-              style={{ fontFamily: DISPLAY, ...goldText, filter: "drop-shadow(0 0 18px rgba(243,198,90,.22))" }}
-            >
-              BẠN KHÔNG THIẾU <br className="hidden lg:block" />
-              KIẾN THỨC.
+      <div className="bi-bg -z-10" aria-hidden="true">
+        <img src={BG_SRC} alt="" />
+      </div>
+
+      <div className="bi-content w-full px-5 pb-14 pt-2 sm:px-10 lg:px-12 lg:py-[1.2em]">
+        <div className="mx-auto max-w-[1320px]">
+          <div className="lg:w-[47%]">
+            <h2 className="bi-title text-[2.1em] leading-[1.2] lg:text-[3.3em]">
+              <span className="lg:block">
+                <span className="bi-cream">Chế độ sinh tồn không phải </span>
+              </span>
+              <span className="lg:block">
+                <span className="bi-cream">lúc nào cũng trông giống </span>
+              </span>
+              <span className="lg:block">
+                <span className="bi-gold whitespace-nowrap">nỗi sợ.</span>
+              </span>
             </h2>
-            <div aria-hidden className="mt-6 h-px w-24 bg-[#E6BE6A]/70 lg:mt-[1.2em] lg:w-[7em]" />
+            <div aria-hidden="true" className="mt-[1em] h-px w-24" style={{ background: GOLD }} />
 
-            <p className="mt-6 text-base leading-[1.7] text-[#F3ECE0]/75 lg:mt-[1.1em] lg:text-[length:max(15.5px,1.25em)]">
-              Bạn đã đọc. Đã thiền. Đã chữa lành. <br />
-              Đã hiểu về tiềm thức, năng lượng, manifestation.
-            </p>
-
-            <p className="mt-9 uppercase lg:mt-[1.8em]">
-              <span className="block text-2xl font-bold leading-snug tracking-[.03em] text-[#E6BE6A] lg:text-[length:max(19px,1.75em)]">
-                Nhưng hiểu rất nhiều
-              </span>
-              <span className="mt-2 block text-base font-medium leading-[1.6] tracking-[.03em] text-[#F3ECE0] lg:mt-[.5em] lg:text-[length:max(15.5px,1.2em)]">
-                <span className="lg:block">không đồng nghĩa với việc mình có thể </span>
-                <span className="lg:block">làm được điều đó một cách tự nhiên.</span>
-              </span>
-            </p>
-
-            <p className="mt-9 text-base leading-[1.6] text-[#F3ECE0]/70 lg:mt-[1.8em] lg:text-[length:max(15.5px,1.15em)]">
-              <span className="lg:block">Bởi vì dưới những gì bạn hiểu bằng lý trí vẫn có thể tồn tại </span>
-              <span className="lg:block">những cách phản ứng cũ:</span>
-            </p>
-
-            {/* 6 biểu hiện: chữ thuần, không khung */}
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 border-y sm:grid-cols-3 border-white/10 py-4 lg:mt-[.9em] lg:gap-x-[1.2em] lg:gap-y-[.5em] lg:py-[.8em]">
-              {loops.map((label) => (
-                <li
-                  key={label}
-                  className="flex items-center gap-2 text-sm font-medium lg:gap-[.55em] lg:text-[length:max(15px,1.15em)]"
-                >
-                  <span aria-hidden className="h-1 w-1 shrink-0 rounded-full bg-[#E6BE6A]" />
-                  {label}
-                </li>
-              ))}
-            </ul>
-
-            {/* Cú reveal */}
-            <div className="mt-10 lg:mt-[1.9em]">
-              <p className="text-base text-[#F3ECE0]/75 lg:text-[length:max(15.5px,1.2em)]">Tôi gọi đó là</p>
-              <p
-                className="mt-1 text-[clamp(1.7rem,7.5vw,3rem)] font-bold leading-[1.25] text-[#fff3c9] [text-shadow:0_0_14px_rgba(255,214,110,.85),0_0_40px_rgba(246,196,81,.55)] lg:mt-[.1em] lg:whitespace-nowrap lg:text-[3.5em]"
-                style={{ fontFamily: DISPLAY }}
-              >
-                SINH TỒN CHẠY NGẦM
+            <div className="mt-[1.2em] space-y-[0.8em] font-light leading-[1.65] text-white/80">
+              <p>
+                Nó có thể ẩn sau sự bận rộn không ngừng, sự cầu toàn, nhu cầu kiểm soát hay thói quen
+                luôn đặt người khác lên trước mình.
               </p>
-              <div
-                aria-hidden
-                className="mt-2 h-px w-full lg:mt-[.4em]"
-                style={{ background: "linear-gradient(90deg, #E6BE6A, rgba(230,190,106,.15) 70%, transparent)" }}
-              />
+              <p>
+                Đó có thể là những cách bạn từng học để cảm thấy an toàn, được chấp nhận hoặc tránh
+                tổn thương.
+              </p>
+              <p>Khi những phản ứng ấy lặp lại đủ lâu, bạn có thể bắt đầu tin rằng:</p>
             </div>
 
-            <blockquote className="mt-8 text-base italic leading-[1.6] text-[#F3ECE0]/90 lg:mt-[1.4em] lg:text-[length:max(15.5px,1.2em)]">
-              <span className="block">“Có thể vấn đề không phải bạn cần học thêm.</span>
-              <span className="block">Có thể bạn cần nhìn rõ điều gì vẫn đang âm thầm quyết định thay mình.”</span>
+            <blockquote className="bi-serif mt-[0.5em] text-[1.7em] italic leading-[1.35]">
+              <span className="bi-gold">“Tôi vốn là người như vậy.”</span>
             </blockquote>
+
+            <div
+              aria-hidden="true"
+              className="mt-[1em] h-px w-full max-w-[560px]"
+              style={{
+                background: `linear-gradient(90deg, ${GOLD}, rgba(245,197,96,0.25) 70%, transparent)`,
+              }}
+            />
+
+            <h3 className="bi-title mt-[0.8em] text-[1.7em] leading-[1.3] lg:text-[1.95em]">
+              <span className="block">
+                <span className="bi-cream">Nhưng sinh tồn là một khuôn mẫu.</span>
+              </span>
+              <span className="block">
+                <span className="bi-gold">Không phải bản sắc của bạn.</span>
+              </span>
+            </h3>
+
+            <p className="mt-[0.8em] font-light leading-[1.65] text-white/80">
+              Những gì từng giúp bạn tự bảo vệ mình không nhất thiết phải tiếp tục quyết định tương lai
+              của bạn.
+            </p>
+
+            <div
+              className="mt-[1.3em] inline-block rounded-full px-[1.6em] py-[0.7em]"
+              style={{ border: `1px solid ${GOLD}`, boxShadow: "0 0 22px rgba(245,197,96,0.3)" }}
+            >
+              <p className="bi-serif text-[1.2em] italic leading-snug" style={{ color: "#FFE08A" }}>
+                Bạn có thể học cách lựa chọn khác đi.
+              </p>
+            </div>
           </div>
         </div>
       </div>
