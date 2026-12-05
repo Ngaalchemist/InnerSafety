@@ -171,7 +171,7 @@ export function Hero() {
               className="bf-lead italic text-white/85 max-w-[700px] mt-[clamp(1.25rem,3vh,2rem)]"
               style={{ fontSize: 'clamp(1.05rem, min(1.8vw, 3.2vh), 1.65rem)', lineHeight: 1.45 }}
             >
-              Hiểu cơ chế sinh tồn đang âm thầm giữ bạn lại — để từ đó{' '}
+              Nhận diện những khuôn mẫu đang âm thầm giữ bạn lại, xây dựng sự vững vàng bên trong và học cách lựa chọn cuộc sống của chính mình. {' '}
               <br className="hidden lg:block" />
               lấy lại sự bình an, quyền lựa chọn và sức mạnh bên trong.
             </motion.p>
