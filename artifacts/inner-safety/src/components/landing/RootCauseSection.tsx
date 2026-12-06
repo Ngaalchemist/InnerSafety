@@ -26,10 +26,11 @@ const css = `
       radial-gradient(45% 40% at 85% 5%, rgba(110,50,160,.3), transparent 70%),
       ${INK};
   }
-  .rc-section, .rc-section h2, .rc-section p { font-family: 'Be Vietnam Pro', sans-serif; }
+  .rc-section, .rc-section p { font-family: 'Be Vietnam Pro', sans-serif; }
+  .rc-section h2 { font-family: 'Be Vietnam Pro', sans-serif !important; font-weight: 700 !important; letter-spacing: -0.01em; }
   .rc-wrap { container-type: inline-size; }
   .rc-body { font-size: 16px; }
-  @media (min-width: 1024px) { .rc-body { font-size: calc(100cqw / 72); } }
+  @media (min-width: 1024px) { .rc-body { font-size: calc(100cqw / 70.8); } }
   .rc-cream, .rc-gold {
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0.12em 0.04em;
@@ -59,7 +60,7 @@ export function RootCauseSection() {
     <section className="rc-section relative overflow-hidden px-5 py-14 text-[#F6EFE6] sm:px-10 lg:px-12 lg:py-16">
       <style>{css}</style>
 
-      <div className="rc-wrap mx-auto max-w-[1524px]">
+      <div className="rc-wrap mx-auto max-w-[1274px]">
         <div className="rc-body">
           <div className="grid items-start gap-10 lg:grid-cols-[44fr_56fr] lg:gap-0">
             {/* ── Cột chữ ── */}
