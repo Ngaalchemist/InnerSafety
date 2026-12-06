@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Eye, Search, RefreshCw, Heart, Footprints, BrainCircuit, CirclePause, HeartPulse } from 'lucide-react';
-import mazeImage from '@assets/Golden_Portal_in_the_Hedge_Maze.png';
+import mazeImage from '@assets/Golden Portal in the Hedge Maze.png';
 
 // Cùng hệ font với Big Idea / Problem
 const GOOGLE_FONT_ID = 'font-bf-display';
