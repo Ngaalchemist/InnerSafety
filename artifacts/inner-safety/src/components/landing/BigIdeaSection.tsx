@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 // Cùng hệ font và màu với Hero: Be Vietnam Pro + Source Serif 4, vàng #F5C560, nền #0D0916.
-// ID riêng + đủ trọng lượng chữ nghiêng, để không phụ thuộc link font mà Hero đã nạp.
+// ID riêng + đủ trọng lượng (kể cả 700 thẳng và nghiêng), để không phụ thuộc link font mà Hero đã nạp.
 const FONT_ID = "font-beyond-fear-bigidea";
 function useHeroFonts() {
   useEffect(() => {
@@ -10,7 +10,7 @@ function useHeroFonts() {
     link.id = FONT_ID;
     link.rel = "stylesheet";
     link.href =
-      "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500;1,8..60,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap";
+      "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500;1,8..60,600;1,8..60,700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap";
     document.head.appendChild(link);
   }, []);
 }
@@ -20,26 +20,67 @@ const INK = "#0D0916";
 
 const symptoms = ["Trì hoãn", "Tự nghi ngờ", "Kiểm soát", "Làm hài lòng", "Thu mình", "Quay về điều quen thuộc"];
 
-// !important để CSS chung của web không ghi đè font (giống Hero)
+// Cỡ chữ và khoảng cách tính bằng px (mobile) và clamp theo vw (desktop từ 1024px),
+// bám nhịp: hook → thở → body → thở lớn → insight → thở lớn → reveal.
+// !important ở font-family/weight để CSS chung của web không ghi đè (giống Hero).
 const css = `
   .bi-section { font-family: 'Be Vietnam Pro', sans-serif; background: ${INK}; }
   .bi-section p { font-family: 'Be Vietnam Pro', sans-serif !important; font-weight: 300; }
   .bi-section p.bi-body { font-weight: 400; }
-  .bi-section .bi-title { font-family: 'Be Vietnam Pro', sans-serif !important; font-weight: 700 !important; letter-spacing: -0.01em; }
-  .bi-section .bi-caps { letter-spacing: 0.015em; }
+  .bi-section .bi-display { font-family: 'Source Serif 4', Georgia, serif !important; }
   .bi-section .bi-serif { font-family: 'Source Serif 4', Georgia, serif !important; font-style: italic; font-weight: 500 !important; }
-  .bi-cream, .bi-gold {
+
+  .bi-cream, .bi-gold, .bi-champ {
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
     padding: 0.14em 0.14em 0.14em 0.02em; margin-right: -0.12em;
   }
   .bi-cream { background-image: linear-gradient(180deg, #FFFDF8 0%, #F3E3CF 100%); }
   .bi-gold { background-image: linear-gradient(180deg, #FFE08A 0%, #E9A93A 100%); }
+  .bi-champ { background-image: linear-gradient(180deg, #FFF6E0 0%, #F4DDA6 100%); }
+
   .bi-content { font-size: 16px; }
 
+  /* Eyebrow */
+  .bi-section .bi-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.22em; color: rgba(245,197,96,.82); }
+  /* Hook */
+  .bi-section .bi-hook { font-size: 36px; line-height: 1.1; font-weight: 700 !important; letter-spacing: -0.005em; margin-top: 22px; }
+  /* Body */
+  .bi-section .bi-copy { font-size: 16px; line-height: 1.6; }
+  .bi-section .bi-b1 { margin-top: 24px; }
+  .bi-section .bi-b2 { margin-top: 16px; }
+  /* Insight (2 dòng đọc như một statement) */
+  .bi-section .bi-st1 { font-size: 24px; line-height: 1.12; font-weight: 600 !important; letter-spacing: 0.01em; }
+  .bi-section .bi-st2 { font-size: 27px; line-height: 1.08; font-weight: 700 !important; letter-spacing: 0.01em; }
+  .bi-section .bi-orn { margin-top: 36px; }
+  .bi-section .bi-stmt { margin-top: 22px; }
+  .bi-section .bi-pills { margin-top: 28px; }
+  /* "Tôi gọi đó là" + reveal */
+  .bi-section .bi-intro-wrap { margin-top: 44px; }
+  .bi-section .bi-intro { font-size: 15px; font-weight: 400 !important; color: rgba(255,248,235,.72); letter-spacing: 0.02em; }
+  .bi-section .bi-reveal { font-size: 44px; line-height: 1.05; font-weight: 700 !important; margin-top: 12px; }
+  .bi-section .bi-rule { margin-top: 14px; }
+  /* Câu kết */
+  .bi-section .bi-close-wrap { margin-top: 30px; max-width: 840px; }
+
   @media (min-width: 1024px) {
-    /* Chữ tự co giãn theo màn hình để vừa trọn một khung nhìn (giống Hero) */
-    .bi-content { font-size: clamp(13px, min(2.2svh, 1.1vw), 22px); }
+    .bi-content { font-size: clamp(14px, 1.1vw, 18px); }
+    .bi-section .bi-eyebrow { font-size: clamp(12px, 0.9vw, 14px); }
+    .bi-section .bi-hook { font-size: clamp(44px, 3.5vw, 58px); margin-top: 26px; }
+    .bi-section .bi-copy { font-size: clamp(15px, 1.35vw, 19px); }
+    .bi-section .bi-b1 { margin-top: clamp(28px, 2.2vw, 36px); }
+    .bi-section .bi-b2 { margin-top: clamp(18px, 1.4vw, 22px); }
+    .bi-section .bi-orn { margin-top: 26px; }
+    .bi-section .bi-stmt { margin-top: 26px; }
+    .bi-section .bi-st1 { font-size: clamp(30px, 2.4vw, 40px); }
+    .bi-section .bi-st2 { font-size: clamp(34px, 2.9vw, 48px); }
+    .bi-section .bi-pills { margin-top: 34px; }
+    .bi-section .bi-intro-wrap { margin-top: clamp(52px, 3.8vw, 64px); }
+    .bi-section .bi-intro { font-size: clamp(15px, 1.1vw, 18px); }
+    .bi-section .bi-reveal { font-size: clamp(48px, 4.2vw, 68px); margin-top: 14px; }
+    .bi-section .bi-rule { margin-top: 18px; }
+    .bi-section .bi-close-wrap { margin-top: clamp(34px, 2.6vw, 42px); max-width: 800px; }
+    .bi-section .bi-pad { padding-top: clamp(110px, 8.5vw, 140px); padding-bottom: clamp(110px, 8.5vw, 140px); }
   }
 `;
 
@@ -109,51 +150,53 @@ export function BigIdeaSection() {
         style={{ background: "radial-gradient(60% 52% at 50% 46%, rgba(110,50,160,.3), transparent 72%)" }}
       />
 
-      <div className="bi-content w-full px-5 py-16 sm:px-10 lg:px-12 lg:py-[1.4em]">
-        <div className="mx-auto max-w-[72em] text-center">
-          {/* Eyebrow giống Hero, có đường kẻ hai bên */}
+      <div className="bi-content bi-pad w-full px-5 py-16 sm:px-10 lg:px-12">
+        <div className="mx-auto max-w-[1240px] text-center">
+          {/* Eyebrow có đường kẻ hai bên */}
           <div className="flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
             <span aria-hidden="true" className="h-px w-[4em] sm:w-[6em]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}99)` }} />
-            <span className="text-[0.8em] font-semibold tracking-[0.35em]">BEYOND FEAR™</span>
+            <span className="bi-eyebrow uppercase">BEYOND FEAR™</span>
             <span aria-hidden="true" className="h-px w-[4em] sm:w-[6em]" style={{ background: `linear-gradient(90deg, ${GOLD}99, transparent)` }} />
           </div>
 
-          <h2 className="bi-title mt-[0.7em] text-[2.25em] leading-[1.2] lg:mt-[0.45em] lg:text-[3.5em] lg:leading-[1.18]">
+          {/* Hook */}
+          <h2 className="bi-display bi-hook">
             <span className="bi-cream">Bạn không </span>
             <span className="bi-gold italic">thiếu kiến thức.</span>
           </h2>
 
-          <div className="mx-auto mt-[1.6em] max-w-[40em] lg:max-w-none">
-            <p className="bi-body text-[1.12em] leading-[1.7] text-white/70 [text-wrap:pretty] lg:whitespace-nowrap">
+          {/* Nghịch lý: body rộng tối đa ~1050px, 1 dòng mỗi câu trên desktop */}
+          <div className="mx-auto max-w-[40em] lg:max-w-[1050px]">
+            <p className="bi-body bi-copy bi-b1 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
               Bạn đã đọc. Đã thiền. Đã chữa lành. Đã hiểu rất nhiều về bản thân.
             </p>
-            <p className="bi-body mt-[1.2em] text-[1.12em] leading-[1.7] text-white/70 [text-wrap:pretty] lg:whitespace-nowrap">
+            <p className="bi-body bi-copy bi-b2 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
               Nhưng đến lúc thật sự phải bước tới,{" "}
-              <span className="bi-serif text-[1.05em]" style={{ color: "#F3D98F" }}>
+              <span className="bi-serif" style={{ color: "#F3D98F", fontSize: "1.05em" }}>
                 bạn vẫn có thể trì hoãn, tự nghi ngờ, kiểm soát, thu mình hoặc quay về điều quen thuộc.
               </span>
             </p>
           </div>
 
-          <div className="mt-[2.1em]">
+          <div className="bi-orn">
             <Ornament />
           </div>
 
-          {/* Câu chốt + vòng vô cực */}
-          <div className="relative mx-auto mt-[1.6em] max-w-[60em]">
+          {/* Câu chốt + vòng vô cực: hai dòng đọc như một statement */}
+          <div className="bi-stmt relative mx-auto max-w-[1100px]">
             <InfinityGlow />
-            <h3 className="bi-title bi-caps text-[1.5em] leading-[1.25] lg:text-[2.15em]">
-              <span className="block lg:whitespace-nowrap">
+            <h3 className="bi-display">
+              <span className="bi-st1 block lg:whitespace-nowrap">
                 <span className="bi-cream">HIỂU RẤT NHIỀU KHÔNG CÓ NGHĨA</span>
               </span>
-              <span className="block lg:whitespace-nowrap">
-                <span className="bi-gold">NHỮNG PHẢN ỨNG CŨ ĐÃ NGỪNG CẦM LÁI.</span>
+              <span className="bi-st2 block lg:whitespace-nowrap">
+                <span className="bi-champ">NHỮNG PHẢN ỨNG CŨ ĐÃ NGỪNG CẦM LÁI.</span>
               </span>
             </h3>
           </div>
 
           {/* 6 biểu hiện */}
-          <ul aria-label="Những biểu hiện của sinh tồn chạy ngầm" className="mt-[1.8em] flex flex-wrap items-center justify-center gap-x-[0.9em] gap-y-[0.7em]">
+          <ul aria-label="Những biểu hiện của sinh tồn chạy ngầm" className="bi-pills flex flex-wrap items-center justify-center gap-x-[0.9em] gap-y-[0.7em]">
             {symptoms.map((s, i) => (
               <li key={s} className="flex items-center gap-[0.9em]">
                 <span
@@ -169,33 +212,30 @@ export function BigIdeaSection() {
             ))}
           </ul>
 
-          {/* Đặt tên khái niệm */}
-          <div className="mt-[3.2em] flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
-            <span aria-hidden="true" className="h-px w-[3em] sm:w-[5em]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}88)` }} />
-            <span className="text-[0.78em] font-medium tracking-[0.4em]">TÔI GỌI ĐÓ LÀ</span>
-            <span aria-hidden="true" className="h-px w-[3em] sm:w-[5em]" style={{ background: `linear-gradient(90deg, ${GOLD}88, transparent)` }} />
+          {/* Đặt tên khái niệm: lead-in nhỏ, reveal lớn nhất section */}
+          <div className="bi-intro-wrap flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
+            <span aria-hidden="true" className="h-px w-[3em] sm:w-[5em]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}66)` }} />
+            <span className="bi-serif bi-intro">Tôi gọi đó là</span>
+            <span aria-hidden="true" className="h-px w-[3em] sm:w-[5em]" style={{ background: `linear-gradient(90deg, ${GOLD}66, transparent)` }} />
           </div>
 
-          <p
-            className="bi-serif mt-[0.55em] text-[2.1em] leading-[1.2] lg:text-[3.4em]"
-            style={{ fontWeight: 600, filter: "drop-shadow(0 0 0.4em rgba(245,197,96,.3))" }}
-          >
+          <p className="bi-serif bi-reveal">
             <span className="bi-gold">SINH TỒN CHẠY NGẦM</span>
           </p>
           <div
             aria-hidden="true"
-            className="mx-auto mt-[0.5em] h-px w-[min(34em,90%)]"
+            className="bi-rule mx-auto h-px w-[min(34em,90%)]"
             style={{
               background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)`,
-              boxShadow: `0 0 14px ${GOLD}aa`,
+              boxShadow: `0 0 8px ${GOLD}55`,
             }}
           />
 
-          <div className="mx-auto mt-[2.4em] max-w-[44em]">
-            <p className="bi-body text-[1.08em] leading-[1.7] text-white/70 [text-wrap:pretty]">
+          <div className="bi-close-wrap mx-auto">
+            <p className="bi-body bi-copy text-white/75 [text-wrap:pretty]">
               Có thể vấn đề không phải bạn cần học thêm.
             </p>
-            <p className="bi-body mt-[0.3em] text-[1.08em] leading-[1.7] text-white/70 [text-wrap:pretty]">
+            <p className="bi-body bi-copy mt-[0.3em] text-white/75 [text-wrap:pretty]">
               Có thể bạn cần nhìn rõ điều gì vẫn đang âm thầm quyết định thay mình.
             </p>
           </div>
