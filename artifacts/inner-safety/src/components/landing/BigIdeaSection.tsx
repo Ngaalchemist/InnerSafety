@@ -118,29 +118,29 @@ export function BigIdeaSection() {
             <span aria-hidden="true" className="h-px w-[4em] sm:w-[6em]" style={{ background: `linear-gradient(90deg, ${GOLD}99, transparent)` }} />
           </div>
 
-          <h2 className="bi-title mt-[1.1em] text-[2em] leading-[1.2] lg:text-[3.05em] lg:leading-[1.18]">
+          <h2 className="bi-title mt-[1.2em] text-[2.25em] leading-[1.2] lg:text-[3.5em] lg:leading-[1.18]">
             <span className="bi-cream">Bạn không </span>
             <span className="bi-gold italic">thiếu kiến thức.</span>
           </h2>
 
-          <div className="mx-auto mt-[0.9em] max-w-[40em]">
-            <p className="bi-body leading-[1.55] text-white/85 [text-wrap:pretty]">
+          <div className="mx-auto mt-[1.6em] max-w-[40em]">
+            <p className="bi-body leading-[1.7] text-white/70 [text-wrap:pretty]">
               Bạn đã đọc. Đã thiền. Đã chữa lành. Đã hiểu về tiềm thức, năng lượng, manifestation.
             </p>
-            <p className="bi-body mt-[0.2em] leading-[1.55] text-white/85 [text-wrap:pretty]">
+            <p className="bi-body mt-[1.5em] leading-[1.7] text-white/70 [text-wrap:pretty]">
               Nhưng đến lúc thật sự phải bước tới…
             </p>
-            <p className="bi-serif mt-[0.3em] text-[1.12em] leading-[1.5] [text-wrap:pretty]" style={{ color: "#F3D98F" }}>
+            <p className="bi-serif mt-[0.4em] text-[1.12em] leading-[1.65] [text-wrap:pretty]" style={{ color: "#F3D98F" }}>
               bạn vẫn có thể trì hoãn, tự nghi ngờ, kiểm soát, thu mình hoặc quay về điều quen thuộc.
             </p>
           </div>
 
-          <div className="mt-[1.3em]">
+          <div className="mt-[2.1em]">
             <Ornament />
           </div>
 
           {/* Câu chốt + vòng vô cực */}
-          <div className="relative mt-[1.1em]">
+          <div className="relative mt-[1.6em]">
             <InfinityGlow />
             <h3 className="bi-title bi-caps text-[1.5em] leading-[1.25] lg:text-[2.15em]">
               <span className="block lg:whitespace-nowrap">
@@ -156,7 +156,7 @@ export function BigIdeaSection() {
           </div>
 
           {/* 6 biểu hiện */}
-          <ul aria-label="Những biểu hiện của sinh tồn chạy ngầm" className="mt-[1.5em] flex flex-wrap items-center justify-center gap-x-[0.9em] gap-y-[0.7em]">
+          <ul aria-label="Những biểu hiện của sinh tồn chạy ngầm" className="mt-[1.8em] flex flex-wrap items-center justify-center gap-x-[0.9em] gap-y-[0.7em]">
             {symptoms.map((s, i) => (
               <li key={s} className="flex items-center gap-[0.9em]">
                 <span
@@ -173,29 +173,32 @@ export function BigIdeaSection() {
           </ul>
 
           {/* Đặt tên khái niệm */}
-          <div className="mt-[1.7em] flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
+          <div className="mt-[3.2em] flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
             <span aria-hidden="true" className="h-px w-[3em] sm:w-[5em]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}88)` }} />
             <span className="text-[0.78em] font-medium tracking-[0.4em]">TÔI GỌI ĐÓ LÀ</span>
             <span aria-hidden="true" className="h-px w-[3em] sm:w-[5em]" style={{ background: `linear-gradient(90deg, ${GOLD}88, transparent)` }} />
           </div>
 
-          <p className="bi-serif mt-[0.35em] text-[2.1em] leading-[1.2] lg:text-[3.5em]" style={{ fontWeight: 600 }}>
+          <p
+            className="bi-serif mt-[0.55em] text-[2.1em] leading-[1.2] lg:text-[3.4em]"
+            style={{ fontWeight: 600, filter: "drop-shadow(0 0 0.4em rgba(245,197,96,.3))" }}
+          >
             <span className="bi-gold">SINH TỒN CHẠY NGẦM</span>
           </p>
           <div
             aria-hidden="true"
-            className="mx-auto mt-[0.3em] h-px w-[min(34em,90%)]"
+            className="mx-auto mt-[0.5em] h-px w-[min(34em,90%)]"
             style={{
               background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)`,
               boxShadow: `0 0 14px ${GOLD}aa`,
             }}
           />
 
-          <div className="mx-auto mt-[1.4em] max-w-[44em]">
-            <p className="bi-body text-[1.12em] leading-[1.6] text-white/85 [text-wrap:pretty]">
+          <div className="mx-auto mt-[2.4em] max-w-[44em]">
+            <p className="bi-body text-[1.08em] leading-[1.7] text-white/70 [text-wrap:pretty]">
               Có thể vấn đề không phải bạn cần học thêm.
             </p>
-            <p className="bi-body text-[1.12em] leading-[1.6] text-white/85 [text-wrap:pretty]">
+            <p className="bi-body mt-[0.3em] text-[1.08em] leading-[1.7] text-white/70 [text-wrap:pretty]">
               Có thể bạn cần nhìn rõ điều gì vẫn đang âm thầm quyết định thay mình.
             </p>
           </div>
