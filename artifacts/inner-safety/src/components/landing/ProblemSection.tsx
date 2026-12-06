@@ -117,19 +117,15 @@ export function ProblemSection() {
                 <div className="ps-fade relative aspect-[409/226]">
                   <img src={card.img} alt="" loading="lazy" className="h-full w-full object-cover" />
                 </div>
-                <div className="px-[1.25em] pb-[1.1em] pt-[0.3em]">
+                <div className="px-[1em] pb-[1.1em] pt-[0.3em]">
                   <div className="flex items-center gap-[0.8em]">
                     <span className="shrink-0 rounded-lg border border-[#D9A866] px-[0.7em] py-[0.25em] text-[1em] font-medium leading-snug text-[#F3D3A0]">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <h3 className="text-[1.25em] font-semibold leading-snug text-[#F5D9AC]">{card.title}</h3>
                   </div>
-                  <p className="mt-[0.7em] pl-[1.3em] text-[0.95em] leading-[1.5] text-white/90">
-                    {card.desc.map((line) => (
-                      <span key={line} className="lg:block lg:whitespace-nowrap">
-                        {line}{' '}
-                      </span>
-                    ))}
+                  <p className="mt-[0.7em] text-[0.95em] leading-[1.55] text-white/90 [text-wrap:pretty]">
+                    {card.desc.join(' ')}
                   </p>
                 </div>
               </motion.li>
@@ -140,10 +136,8 @@ export function ProblemSection() {
             <p className="text-[1.4em] italic leading-[1.4] text-[#F3CB8E] lg:text-center lg:text-[1.6em] lg:whitespace-nowrap">
               Khi sự an toàn trở thành ưu tiên duy nhất, cuộc sống có thể ngày càng thu hẹp.
             </p>
-            <p className="mt-[0.7em] leading-[1.55] text-white/90 lg:px-[1.5em]">
-              Những biểu hiện này có thể đến từ nhiều nguyên nhân. Nhận diện chúng là cơ hội để nhìn lại những khuôn mẫu{' '}
-              <br className="hidden lg:block" />
-              đang ảnh hưởng đến lựa chọn của mình.
+            <p className="mt-[0.7em] leading-[1.55] text-white/90 [text-wrap:balance]">
+              Những biểu hiện này có thể đến từ nhiều nguyên nhân. Nhận diện chúng là cơ hội để nhìn lại những khuôn mẫu đang ảnh hưởng đến lựa chọn của mình.
             </p>
           </motion.div>
         </div>
