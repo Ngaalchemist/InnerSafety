@@ -39,52 +39,49 @@ export function SolutionSection() {
 
   return (
     <section
-      className="relative bg-[#0D0817] px-4 py-16 text-[#F3ECE0] sm:px-6 sm:py-24 lg:py-[110px]"
+      className="relative bg-[#0D0817] py-20 text-[#F3ECE0] sm:py-24 lg:py-[120px]"
       style={{ fontFamily: BODY_FONT }}
     >
-      <div className="mx-auto max-w-[1000px] rounded-[20px] bg-[#130C16] px-5 py-10 sm:px-8 sm:py-12 lg:px-5">
+      <div className="mx-auto max-w-[1274px] px-5 sm:px-8 xl:px-0">
         {/* ── Tiêu đề ── */}
-        <div className="px-0 text-center lg:px-5">
-          <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-[#E6BE6A] sm:text-sm">
+        <div className="text-center">
+          <p className="mb-6 text-sm font-medium uppercase tracking-[0.4em] text-[#E6BE6A] sm:text-base">
             INNER SAFETY METHOD™
           </p>
-          <h2
-            className="mx-auto max-w-3xl text-3xl font-bold leading-[1.3] sm:text-4xl lg:text-[44px]"
-            style={{ fontFamily: BODY_FONT }}
-          >
+          <h2 className="mx-auto max-w-4xl text-4xl font-bold leading-[1.25] sm:text-5xl lg:text-[56px]">
             5 bước từ phản ứng sinh tồn
             <br />
             <span className="text-[#E6BE6A]">đến lựa chọn có ý thức</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-[#F3ECE0] sm:text-base">
+          <p className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed sm:text-xl">
             Thay vì chỉ cố thay đổi hành vi trên bề mặt, Inner Safety Method™ giúp bạn nhìn lại những khuôn mẫu đang ảnh
             hưởng đến cách mình sống.
           </p>
         </div>
 
         {/* ── Ảnh + 5 bước ── */}
-        <div className="mt-10 border-t border-white/15 pt-8 lg:mx-5">
-          <div className="grid gap-8 md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] md:gap-6">
+        <div className="mt-14 border-t border-white/15 pt-12">
+          <div className="grid gap-10 md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] md:gap-14">
             <div className="overflow-hidden rounded-[20px] border border-white/10">
               <img
                 src={mazeImage}
                 alt="Một người bước đi trên lối mòn trong mê cung bụi cây hướng về cánh cổng ánh vàng"
-                className="h-full max-h-[420px] w-full object-cover md:max-h-none"
+                className="h-full max-h-[460px] w-full object-cover md:max-h-none md:min-h-[520px]"
                 style={{ objectPosition: '50% 60%' }}
               />
             </div>
 
-            <ol className="flex flex-col justify-between gap-5 md:gap-0">
+            <ol className="flex flex-col justify-between gap-8 md:gap-0">
               {steps.map((s) => (
-                <li key={s.num} className="flex items-center gap-4" data-testid={`method-step-${s.num}`}>
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E6BE6A]/70 text-[#E6BE6A]">
-                    <s.icon aria-hidden className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                <li key={s.num} className="flex items-center gap-5" data-testid={`method-step-${s.num}`}>
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#E6BE6A]/70 text-[#E6BE6A] sm:h-16 sm:w-16">
+                    <s.icon aria-hidden className="h-6 w-6" strokeWidth={1.5} />
                   </span>
                   <div>
-                    <p className="text-lg font-semibold leading-tight text-[#E6BE6A] sm:text-xl">
+                    <p className="text-2xl font-semibold leading-tight text-[#E6BE6A] sm:text-3xl">
                       {s.num} — {s.title}
                     </p>
-                    <p className="mt-1 text-xs leading-snug text-[#F3ECE0] sm:text-[13px]">{s.text}</p>
+                    <p className="mt-2 text-base leading-snug sm:text-lg">{s.text}</p>
                   </div>
                 </li>
               ))}
@@ -93,25 +90,27 @@ export function SolutionSection() {
         </div>
 
         {/* ── Bốn công cụ ── */}
-        <div className="mt-10 border-t border-white/15 pt-8 lg:mx-5">
-          <h3 className="mb-6 text-center text-xl font-semibold sm:text-2xl">Bốn công cụ thực hành xuyên suốt hành trình</h3>
-          <ul className="grid gap-3 sm:grid-cols-2">
+        <div className="mt-14 border-t border-white/15 pt-12">
+          <h3 className="mb-10 text-center text-2xl font-semibold sm:text-3xl lg:text-4xl">
+            Bốn công cụ thực hành xuyên suốt hành trình
+          </h3>
+          <ul className="grid gap-5 sm:grid-cols-2">
             {tools.map((t) => (
-              <li key={t.title} className="rounded-md border border-[#E6BE6A]/40 px-4 py-4">
-                <t.icon aria-hidden className="mb-3 h-[18px] w-[18px] text-[#E6BE6A]" strokeWidth={1.5} />
-                <p className="text-lg font-semibold leading-tight">{t.title}</p>
-                <p className="mt-2 text-xs leading-snug sm:text-[13px]">{t.text}</p>
+              <li key={t.title} className="rounded-xl border border-[#E6BE6A]/40 px-6 py-7 sm:px-8">
+                <t.icon aria-hidden className="mb-5 h-7 w-7 text-[#E6BE6A]" strokeWidth={1.5} />
+                <p className="text-xl font-semibold leading-tight sm:text-2xl">{t.title}</p>
+                <p className="mt-3 text-base leading-snug sm:text-lg">{t.text}</p>
               </li>
             ))}
           </ul>
         </div>
 
         {/* ── Câu kết ── */}
-        <div className="mt-10 border-t border-white/15 pt-10 text-center lg:mx-5">
-          <p className="mx-auto max-w-3xl text-2xl font-medium leading-snug text-[#E6BE6A] sm:text-3xl lg:text-[34px]">
+        <div className="mt-14 border-t border-white/15 pt-14 text-center">
+          <p className="mx-auto max-w-4xl text-3xl font-medium leading-snug text-[#E6BE6A] sm:text-4xl lg:text-5xl">
             Bạn không cần đợi đến khi hết sợ mới bắt đầu sống.
           </p>
-          <p className="mx-auto mt-5 max-w-2xl text-sm sm:text-base">
+          <p className="mx-auto mt-6 max-w-3xl text-lg sm:text-xl">
             Mục tiêu là học cách không để những phản ứng cũ tiếp tục quyết định thay mình.
           </p>
         </div>
