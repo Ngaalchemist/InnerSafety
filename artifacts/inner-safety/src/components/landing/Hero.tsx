@@ -58,10 +58,19 @@ const facts = [
 const heroCss = `
   .bf-title, .bf-lead { font-family: 'Source Serif 4', 'Source Serif 4 Variable', Georgia, serif !important; }
   .bf-title { font-weight: 600 !important; }
-  .bf-bg { position: absolute; left: 0; right: 0; top: 0; height: 400px; }
-  .bf-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 80% center; }
+  .bf-bg { position: absolute; left: 0; right: 0; top: 0; height: 400px; overflow: hidden; }
+  .bf-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 80% center;
+    transform-origin: 72% 50%; will-change: transform; animation: bf-zoom 24s ease-in-out infinite alternate; }
+  /* Quầng sáng sau bộ não, chỉ hiện trên desktop */
+  .bf-glow { display: none; }
+  @keyframes bf-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+  @keyframes bf-breathe { from { opacity: .35; transform: scale(.94); } to { opacity: .9; transform: scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .bf-bg img, .bf-glow { animation: none !important; } }
   .bf-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, #0D0916 100%); }
   @media (min-width: 1024px) {
+    .bf-glow { display: block; position: absolute; right: 3%; top: 20%; width: 34%; height: 60%; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(255,170,60,.38), rgba(255,140,40,.12) 55%, transparent 75%);
+      mix-blend-mode: screen; animation: bf-breathe 7s ease-in-out infinite alternate; }
     .bf-bg { top: 52px; height: calc(100% - 52px); }
     .bf-bg img { position: absolute; right: 0; top: 0; width: auto; max-width: none; height: 100%;
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
@@ -83,6 +92,7 @@ export function Hero() {
       <style>{heroCss}</style>
       <div className="bf-bg" aria-hidden="true">
         <img src={heroBg} alt="" />
+        <div className="bf-glow" />
       </div>
 
       {/* Thanh menu */}
