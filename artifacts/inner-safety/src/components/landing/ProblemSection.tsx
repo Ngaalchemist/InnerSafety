@@ -187,7 +187,7 @@ export function ProblemSection() {
 
           <motion.div {...reveal} className="mt-[2em]">
             <p className="mx-auto max-w-[60em] text-[1.3em] italic leading-[1.45] text-[#F3CB8E] lg:text-center lg:text-[1.45em] [text-wrap:pretty]">
-              Bạn có thể muốn một cuộc sống khác — nhưng những phản ứng cũ<br className="hidden lg:block" />{' '}vẫn liên tục kéo bạn về điều quen thuộc.
+              Bạn có thể muốn một cuộc sống khác — nhưng những phản ứng cũ<br className="hidden lg:block" />{' '}vẫn kéo bạn về điều quen thuộc.
             </p>
             <p className="mx-auto mt-[0.9em] max-w-[60em] leading-[1.55] text-white/90 lg:text-center [text-wrap:pretty]">
               Trì hoãn, kiểm soát, làm hài lòng người khác hay thu mình có thể trông rất khác nhau.<br className="hidden lg:block" />{' '}Nhưng đôi khi, phía sau chúng là cùng một xu hướng:
@@ -197,10 +197,10 @@ export function ProblemSection() {
               onViewportEnter={() => setSwept(true)}
               className="mx-auto mt-[1.4em] max-w-[44em] text-[1.35em] font-bold leading-[1.35] tracking-[0.01em] lg:text-center lg:text-[1.55em] [text-wrap:balance]"
             >
-              <span className={swept && !reduce ? 'ps-gold ps-sweep' : 'ps-gold'}>CHỌN ĐIỀU QUEN THUỘC TRƯỚC KHI BẠN KỊP HỎI MÌNH THẬT SỰ MUỐN GÌ.</span>
+              <span className={swept && !reduce ? 'ps-gold ps-sweep' : 'ps-gold'}>CHỌN ĐIỀU QUEN THUỘC THAY VÌ ĐIỀU BẠN THẬT SỰ MUỐN.</span>
             </motion.p>
             <p className="mt-[1.2em] text-[1.1em] italic leading-[1.5] text-[#F3CB8E] lg:text-center">
-              Đó là lúc sinh tồn bắt đầu quyết định thay bạn.
+              Đó là lúc những khuôn mẫu sinh tồn bắt đầu quyết định thay bạn.
             </p>
           </motion.div>
         </div>
