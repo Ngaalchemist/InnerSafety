@@ -186,11 +186,11 @@ export function ProblemSection() {
           </ol>
 
           <motion.div {...reveal} className="mt-[2em]">
-            <p className="mx-auto max-w-[52em] text-[1.3em] italic leading-[1.45] text-[#F3CB8E] lg:text-center lg:text-[1.45em] [text-wrap:balance]">
-              Bạn có thể muốn một cuộc sống khác — nhưng những phản ứng cũ vẫn liên tục kéo bạn về điều quen thuộc.
+            <p className="mx-auto max-w-[60em] text-[1.3em] italic leading-[1.45] text-[#F3CB8E] lg:text-center lg:text-[1.45em] [text-wrap:pretty]">
+              Bạn có thể muốn một cuộc sống khác — nhưng những phản ứng cũ<br className="hidden lg:block" />{' '}vẫn liên tục kéo bạn về điều quen thuộc.
             </p>
-            <p className="mx-auto mt-[0.9em] max-w-[56em] leading-[1.55] text-white/90 lg:text-center [text-wrap:balance]">
-              Trì hoãn, kiểm soát, làm hài lòng người khác hay thu mình có thể trông rất khác nhau. Nhưng đôi khi, phía sau chúng là cùng một xu hướng:
+            <p className="mx-auto mt-[0.9em] max-w-[60em] leading-[1.55] text-white/90 lg:text-center [text-wrap:pretty]">
+              Trì hoãn, kiểm soát, làm hài lòng người khác hay thu mình có thể trông rất khác nhau.<br className="hidden lg:block" />{' '}Nhưng đôi khi, phía sau chúng là cùng một xu hướng:
             </p>
             <motion.p
               viewport={{ once: true, amount: 0.8 }}
