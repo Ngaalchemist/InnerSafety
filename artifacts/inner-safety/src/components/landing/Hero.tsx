@@ -218,7 +218,7 @@ export function Hero() {
             initial="initial"
             whileInView="animate"
             viewport={{ once: true, amount: 0.3 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-3 lg:gap-5 w-full lg:max-w-[1000px]"
+            className="grid grid-cols-1 md:grid-cols-3 gap-3 lg:gap-5 w-full"
           >
             {pillars.map(({ icon: Icon, label }) => (
               <motion.div
