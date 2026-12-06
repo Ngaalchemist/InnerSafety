@@ -75,19 +75,12 @@ const heroCss = `
   @media (prefers-reduced-motion: reduce) { .bf-shine::after { animation: none; display: none; } }
   .bf-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, #0D0916 100%); }
   @media (min-width: 1024px) {
-    .bf-glow { display: block; position: absolute; right: 6%; top: 25%; width: 28%; height: 50%; pointer-events: none;
+    .bf-glow { display: block; position: absolute; right: 3%; top: 20%; width: 34%; height: 60%; pointer-events: none;
       background: radial-gradient(closest-side, rgba(255,170,60,.38), rgba(255,140,40,.12) 55%, transparent 75%);
       mix-blend-mode: screen; animation: bf-breathe 7s ease-in-out infinite alternate; }
     .bf-bg { top: 52px; height: calc(100% - 52px); }
-    /* Bộ não nhỏ hơn ~20%: --bf-brain-scale là tỉ lệ so với cũ (1 = như trước, .8 = nhỏ hơn 20%).
-       Ảnh co về giữa theo chiều dọc và dịch sang trái (--bf-brain-right) để bộ não vẫn nằm đúng chỗ cũ.
-       Mép trên/dưới/phải của ảnh được làm mờ dần để không lộ viền khi ảnh nhỏ lại. */
-    .bf-bg { --bf-brain-scale: .8; --bf-brain-right: 4%; }
-    .bf-bg img { position: absolute; right: var(--bf-brain-right); top: calc(50% * (1 - var(--bf-brain-scale))); width: auto; max-width: none; height: calc(100% * var(--bf-brain-scale));
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
-      mask-composite: intersect; }
+    .bf-bg img { position: absolute; right: 0; top: 0; width: auto; max-width: none; height: 100%;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
     .bf-bg::after { background: linear-gradient(180deg, transparent 85%, #0D0916 100%); }
   }
 `;
