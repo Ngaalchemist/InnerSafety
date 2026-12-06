@@ -61,17 +61,21 @@ const css = `
       radial-gradient(50% 40% at 0% 100%, rgba(90,40,120,.22), transparent 70%),
       #150C1D;
   }
-  .ps-section, .ps-section h2, .ps-section h3, .ps-section p { font-family: 'Be Vietnam Pro', sans-serif; }
+  .ps-section, .ps-section p { font-family: 'Be Vietnam Pro', sans-serif; }
+  .ps-section h2, .ps-section h3 { font-family: 'Be Vietnam Pro', sans-serif !important; letter-spacing: -0.01em; }
+  .ps-section h2 { font-weight: 700 !important; }
   .ps-wrap { container-type: inline-size; }
   .ps-body { font-size: 16px; }
   @media (min-width: 1024px) {
     /* 1em = 18px ở khung rộng 1274px, tự co giãn theo màn hình */
     .ps-body { font-size: calc(100cqw / 70.8); }
   }
-  .ps-gold {
-    background: linear-gradient(180deg, #FFEBC4 0%, #EFC27C 100%);
+  .ps-cream, .ps-gold {
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0.12em 0.04em;
   }
+  .ps-cream { background-image: linear-gradient(180deg, #FFFDF8 0%, #F3E3CF 100%); }
+  .ps-gold { background-image: linear-gradient(180deg, #FFE08A 0%, #E9A93A 100%); }
   .ps-fade::after {
     content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 38%;
     background: linear-gradient(180deg, transparent, #1B0F1E);
@@ -96,8 +100,12 @@ export function ProblemSection() {
         <div className="ps-body">
           <motion.div {...reveal}>
             <h2 className="text-[2.1em] font-bold leading-[1.22] lg:text-[3.1em]">
-              <span className="ps-gold lg:block">Khi chế độ sinh tồn trở thành </span>
-              <span className="ps-gold lg:block">một cách sống</span>
+              <span className="lg:block">
+                <span className="ps-cream">Khi chế độ sinh tồn trở thành </span>
+              </span>
+              <span className="lg:block">
+                <span className="ps-gold">một cách sống</span>
+              </span>
             </h2>
             <p className="mt-[0.8em] text-[1.1em] leading-[1.5] text-white/90 lg:text-justify [text-align-last:left] [text-wrap:pretty]">
               Không phải lúc nào sự mắc kẹt cũng trông giống một cuộc khủng hoảng. Đôi khi, nó ẩn ngay trong cách chúng ta làm việc, yêu thương và đưa ra lựa chọn mỗi ngày.
