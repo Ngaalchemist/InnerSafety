@@ -1,6 +1,7 @@
 import { Hero } from '@/components/landing/Hero';
 import { BigIdeaSection } from '@/components/landing/BigIdeaSection';
 import { ProblemSection } from '@/components/landing/ProblemSection';
+import { RootCauseSection } from '@/components/landing/RootCauseSection';
 import { SolutionSection } from '@/components/landing/SolutionSection';
 import { CurriculumSection } from '@/components/landing/CurriculumSection';
 import { IncludedSection } from '@/components/landing/IncludedSection';
@@ -17,6 +18,7 @@ export default function Home() {
       <Hero />
       <BigIdeaSection />
       <ProblemSection />
+      <RootCauseSection />
       <SolutionSection />
       <CurriculumSection />
       <IncludedSection />
