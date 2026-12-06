@@ -27,7 +27,13 @@ const css = `
   .bi-section { font-family: 'Be Vietnam Pro', sans-serif; background: ${INK}; }
   .bi-section p { font-family: 'Be Vietnam Pro', sans-serif !important; font-weight: 300; }
   .bi-section p.bi-body { font-weight: 400; }
-  .bi-section .bi-display { font-family: 'Source Serif 4', Georgia, serif !important; }
+  .bi-section .bi-display,
+  .bi-section .bi-display span { font-family: 'Source Serif 4', Georgia, serif !important; }
+  .bi-section .bi-hook span { font-weight: 700 !important; }
+  .bi-section .bi-display .bi-st1,
+  .bi-section .bi-display .bi-st1 span { font-weight: 600 !important; }
+  .bi-section .bi-display .bi-st2,
+  .bi-section .bi-display .bi-st2 span { font-weight: 700 !important; }
   .bi-section .bi-serif { font-family: 'Source Serif 4', Georgia, serif !important; font-style: italic; font-weight: 500 !important; }
 
   .bi-cream, .bi-gold, .bi-champ {
@@ -166,13 +172,13 @@ export function BigIdeaSection() {
           </h2>
 
           {/* Nghịch lý: body rộng tối đa ~1050px, 1 dòng mỗi câu trên desktop */}
-          <div className="mx-auto max-w-[40em] lg:max-w-[1050px]">
+          <div className="mx-auto max-w-[40em] lg:max-w-[1100px]">
             <p className="bi-body bi-copy bi-b1 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
               Bạn đã đọc. Đã thiền. Đã chữa lành. Đã hiểu rất nhiều về bản thân.
             </p>
             <p className="bi-body bi-copy bi-b2 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
               Nhưng đến lúc thật sự phải bước tới,{" "}
-              <span className="bi-serif" style={{ color: "#F3D98F", fontSize: "1.05em" }}>
+              <span className="bi-serif" style={{ color: "#F3D98F" }}>
                 bạn vẫn có thể trì hoãn, tự nghi ngờ, kiểm soát, thu mình hoặc quay về điều quen thuộc.
               </span>
             </p>
