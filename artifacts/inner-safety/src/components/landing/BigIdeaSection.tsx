@@ -43,16 +43,17 @@ const css = `
   }
 `;
 
-/** Vòng vô cực phát sáng phía sau câu chốt: một lớp mờ rộng + một nét mảnh sắc. */
+/** Vòng vô cực phát sáng phía sau câu chốt: hai lớp mờ, không có nét sắc, vùng giao nhau ở giữa được làm mờ để chữ luôn nổi rõ. */
 function InfinityGlow() {
+  // Vòng dẹt hơn, ôm khối tiêu đề thay vì vươn lên đè chữ phía trên/dưới
   const d =
-    "M500 200C420 90 170 50 150 200C170 350 420 310 500 200C580 90 830 50 850 200C830 350 580 310 500 200Z";
+    "M500 110C430 20 190 0 160 110C190 220 430 200 500 110C570 20 810 0 840 110C810 220 570 200 500 110Z";
   return (
     <svg
-      viewBox="0 0 1000 400"
+      viewBox="0 0 1000 220"
       fill="none"
       aria-hidden="true"
-      className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[170%] max-w-none -translate-x-1/2 -translate-y-1/2 lg:w-[150%]"
+      className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[150%] max-w-none -translate-x-1/2 -translate-y-1/2 lg:w-[135%]"
     >
       <defs>
         <linearGradient id="bi-loop-grad" x1="0" y1="0" x2="1" y2="0">
@@ -60,12 +61,27 @@ function InfinityGlow() {
           <stop offset="0.5" stopColor={GOLD} />
           <stop offset="1" stopColor="#7C4DCC" />
         </linearGradient>
-        <filter id="bi-loop-blur" x="-20%" y="-50%" width="140%" height="200%">
-          <feGaussianBlur stdDeviation="9" />
+        <filter id="bi-loop-blur-wide" x="-20%" y="-80%" width="140%" height="260%">
+          <feGaussianBlur stdDeviation="14" />
         </filter>
+        <filter id="bi-loop-blur-soft" x="-20%" y="-80%" width="140%" height="260%">
+          <feGaussianBlur stdDeviation="3.5" />
+        </filter>
+        {/* Làm mờ vùng giao nhau ở giữa để không xuyên qua chữ */}
+        <radialGradient id="bi-loop-fade" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#000" />
+          <stop offset="0.22" stopColor="#222" />
+          <stop offset="0.55" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" />
+        </radialGradient>
+        <mask id="bi-loop-mask" maskUnits="userSpaceOnUse" x="0" y="-40" width="1000" height="300">
+          <rect x="0" y="-40" width="1000" height="300" fill="url(#bi-loop-fade)" />
+        </mask>
       </defs>
-      <path d={d} stroke="url(#bi-loop-grad)" strokeWidth="18" strokeOpacity="0.3" filter="url(#bi-loop-blur)" />
-      <path d={d} stroke="url(#bi-loop-grad)" strokeWidth="1.2" strokeOpacity="0.55" />
+      <g mask="url(#bi-loop-mask)">
+        <path d={d} stroke="url(#bi-loop-grad)" strokeWidth="22" strokeOpacity="0.2" filter="url(#bi-loop-blur-wide)" />
+        <path d={d} stroke="url(#bi-loop-grad)" strokeWidth="3" strokeOpacity="0.3" filter="url(#bi-loop-blur-soft)" />
+      </g>
     </svg>
   );
 }
