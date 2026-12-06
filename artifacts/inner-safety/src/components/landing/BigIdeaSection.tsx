@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 // Cùng hệ font và màu với Hero: Be Vietnam Pro + Source Serif 4, vàng #F5C560, nền #0D0916.
-// ID riêng + đủ trọng lượng (kể cả 700 thẳng và nghiêng), để không phụ thuộc link font mà Hero đã nạp.
+// ID riêng + đủ trọng lượng (kể cả chữ nghiêng thật cho Be Vietnam Pro), để không phụ thuộc link font mà Hero đã nạp.
 const FONT_ID = "font-beyond-fear-bigidea";
 function useHeroFonts() {
   useEffect(() => {
@@ -10,7 +10,7 @@ function useHeroFonts() {
     link.id = FONT_ID;
     link.rel = "stylesheet";
     link.href =
-      "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500;1,8..60,600;1,8..60,700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap";
+      "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400;1,8..60,500&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,600;1,700&display=swap";
     document.head.appendChild(link);
   }, []);
 }
@@ -28,13 +28,13 @@ const css = `
   .bi-section p { font-family: 'Be Vietnam Pro', sans-serif !important; font-weight: 300; }
   .bi-section p.bi-body { font-weight: 400; }
   .bi-section .bi-display,
-  .bi-section .bi-display span { font-family: 'Source Serif 4', Georgia, serif !important; }
-  .bi-section .bi-hook span { font-weight: 700 !important; }
+  .bi-section .bi-display span { font-family: 'Be Vietnam Pro', sans-serif !important; }
+  .bi-section .bi-hook span { font-weight: 600 !important; }
   .bi-section .bi-display .bi-st1,
   .bi-section .bi-display .bi-st1 span { font-weight: 600 !important; }
   .bi-section .bi-display .bi-st2,
   .bi-section .bi-display .bi-st2 span { font-weight: 700 !important; }
-  .bi-section .bi-serif { font-family: 'Source Serif 4', Georgia, serif !important; font-style: italic; font-weight: 500 !important; }
+  .bi-section .bi-serif { font-family: 'Source Serif 4', Georgia, serif !important; font-style: italic; font-weight: 400 !important; }
 
   .bi-cream, .bi-gold, .bi-champ {
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
@@ -50,7 +50,7 @@ const css = `
   /* Eyebrow */
   .bi-section .bi-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.22em; color: rgba(245,197,96,.82); }
   /* Hook */
-  .bi-section .bi-hook { font-size: 36px; line-height: 1.1; font-weight: 700 !important; letter-spacing: -0.005em; margin-top: 22px; }
+  .bi-section .bi-hook { font-size: 36px; line-height: 1.1; font-weight: 600 !important; letter-spacing: -0.015em; margin-top: 22px; }
   /* Body */
   .bi-section .bi-copy { font-size: 16px; line-height: 1.6; }
   .bi-section .bi-b1 { margin-top: 24px; }
@@ -64,7 +64,9 @@ const css = `
   /* "Tôi gọi đó là" + reveal */
   .bi-section .bi-intro-wrap { margin-top: 44px; }
   .bi-section .bi-intro { font-size: 15px; font-weight: 400 !important; color: rgba(255,248,235,.72); letter-spacing: 0.02em; }
-  .bi-section .bi-reveal { font-size: 44px; line-height: 1.05; font-weight: 700 !important; margin-top: 12px; }
+  .bi-section .bi-reveal,
+  .bi-section .bi-reveal span { font-family: 'Be Vietnam Pro', sans-serif !important; font-style: italic; }
+  .bi-section .bi-reveal { font-size: 44px; line-height: 1.05; font-weight: 700 !important; letter-spacing: -0.01em; margin-top: 12px; }
   .bi-section .bi-rule { margin-top: 14px; }
   /* Câu kết */
   .bi-section .bi-close-wrap { margin-top: 30px; max-width: 840px; }
@@ -225,7 +227,7 @@ export function BigIdeaSection() {
             <span aria-hidden="true" className="h-px w-[3em] sm:w-[5em]" style={{ background: `linear-gradient(90deg, ${GOLD}66, transparent)` }} />
           </div>
 
-          <p className="bi-serif bi-reveal">
+          <p className="bi-reveal">
             <span className="bi-gold">SINH TỒN CHẠY NGẦM</span>
           </p>
           <div
