@@ -100,9 +100,7 @@ export function ProblemSection() {
               <span className="ps-gold lg:block">một cách sống</span>
             </h2>
             <p className="mt-[0.8em] text-[1.1em] leading-[1.5] text-white/90">
-              Không phải lúc nào sự mắc kẹt cũng trông giống một cuộc khủng hoảng. Đôi khi, nó ẩn ngay trong cách{' '}
-              <br className="hidden lg:block" />
-              chúng ta làm việc, yêu thương và đưa ra lựa chọn mỗi ngày.
+              Không phải lúc nào sự mắc kẹt cũng trông giống một cuộc khủng hoảng. Đôi khi, nó ẩn ngay trong cách chúng ta làm việc, yêu thương và đưa ra lựa chọn mỗi ngày.
             </p>
           </motion.div>
 
