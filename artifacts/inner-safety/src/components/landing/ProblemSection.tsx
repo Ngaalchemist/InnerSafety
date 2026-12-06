@@ -20,37 +20,37 @@ function useSectionFonts() {
   }, []);
 }
 
-// Mỗi phần tử trong desc là một dòng trên máy tính (đúng như bản thiết kế)
+// Copy đã chốt: giữ nguyên từng chữ
 const cards = [
   {
     img: img01,
     title: 'Luôn phải bận rộn',
-    desc: ['Liên tục làm việc, học hỏi và cố gắng,', 'nhưng lại cảm thấy không yên khi cho', 'phép mình nghỉ ngơi.'],
+    desc: 'Liên tục làm việc, học hỏi và cố gắng, nhưng lại khó thật sự cho phép mình dừng lại và nghỉ ngơi.',
   },
   {
     img: img02,
     title: 'Cầu toàn và trì hoãn',
-    desc: ['Chuẩn bị rất nhiều, nhưng vẫn chưa', 'bắt đầu vì cảm thấy mình chưa đủ giỏi', 'hoặc chưa sẵn sàng.'],
+    desc: 'Chuẩn bị rất nhiều, nhưng vẫn chưa bắt đầu vì luôn cảm thấy mình chưa đủ giỏi, chưa đủ chắc chắn hoặc chưa đủ sẵn sàng.',
   },
   {
     img: img03,
     title: 'Luôn làm hài lòng',
-    desc: ['Khó nói không, dễ nhường nhịn và đặt', 'nhu cầu của người khác lên trước điều', 'mình thực sự muốn.'],
+    desc: 'Khó nói không, dễ nhường nhịn và thường đặt nhu cầu của người khác lên trước điều mình thật sự muốn.',
   },
   {
     img: img04,
     title: 'Cần kiểm soát mọi thứ',
-    desc: ['Suy nghĩ trước mọi khả năng, khó chấp', 'nhận sự bất định và chỉ thấy yên tâm khi', 'mọi thứ nằm trong dự tính.'],
+    desc: 'Luôn cố dự đoán trước mọi khả năng, khó chịu với sự bất định và chỉ thấy yên tâm khi mọi thứ nằm trong dự tính.',
   },
   {
     img: img05,
     title: 'Thu mình và tê lặng',
-    desc: ['Vẫn hoàn thành trách nhiệm mỗi ngày,', 'nhưng đôi khi khó kết nối với cảm xúc,', 'mong muốn và niềm vui của chính mình.'],
+    desc: 'Vẫn hoàn thành trách nhiệm mỗi ngày, nhưng ngày càng khó kết nối với cảm xúc, mong muốn hoặc niềm vui của chính mình.',
   },
   {
     img: img06,
     title: 'Quay về điều quen thuộc',
-    desc: ['Tiếp tục một công việc, mối quan hệ hoặc', 'lựa chọn không còn phù hợp vì điều chưa', 'biết có vẻ đáng sợ hơn.'],
+    desc: 'Tiếp tục ở lại với một công việc, mối quan hệ hoặc lựa chọn không còn phù hợp, chỉ vì điều chưa biết có vẻ khó đối diện hơn.',
   },
 ];
 
@@ -108,7 +108,7 @@ export function ProblemSection() {
               </span>
             </h2>
             <p className="mt-[0.8em] text-[1.1em] leading-[1.5] text-white/90 lg:text-justify [text-align-last:left] [text-wrap:pretty]">
-              Không phải lúc nào sự mắc kẹt cũng trông giống một cuộc khủng hoảng. Đôi khi, nó ẩn ngay trong cách chúng ta làm việc, yêu thương và đưa ra lựa chọn mỗi ngày.
+              Không phải lúc nào sự mắc kẹt cũng trông giống một cuộc khủng hoảng. Đôi khi, nó xuất hiện ngay trong những cách rất quen thuộc mà ta làm việc, kết nối và đưa ra lựa chọn mỗi ngày.
             </p>
           </motion.div>
 
@@ -131,7 +131,7 @@ export function ProblemSection() {
                     <h3 className="text-[1.25em] font-semibold leading-snug text-[#F5D9AC]">{card.title}</h3>
                   </div>
                   <p className="mt-[0.7em] text-[0.95em] leading-[1.55] text-white/90 [text-wrap:pretty]">
-                    {card.desc.join(' ')}
+                    {card.desc}
                   </p>
                 </div>
               </motion.li>
@@ -139,11 +139,17 @@ export function ProblemSection() {
           </ol>
 
           <motion.div {...reveal} className="mt-[2em]">
-            <p className="text-[1.4em] italic leading-[1.4] text-[#F3CB8E] lg:text-center lg:text-[1.6em] lg:whitespace-nowrap">
-              Khi sự an toàn trở thành ưu tiên duy nhất, cuộc sống có thể ngày càng thu hẹp.
+            <p className="mx-auto max-w-[52em] text-[1.3em] italic leading-[1.45] text-[#F3CB8E] lg:text-center lg:text-[1.45em] [text-wrap:balance]">
+              Bạn có thể muốn một cuộc sống khác — nhưng những phản ứng cũ vẫn liên tục kéo bạn về điều quen thuộc.
             </p>
-            <p className="mt-[0.7em] leading-[1.55] text-white/90 lg:text-justify [text-align-last:left] [text-wrap:pretty]">
-              Những biểu hiện này có thể đến từ nhiều nguyên nhân. Nhận diện chúng là cơ hội để nhìn lại những khuôn mẫu đang ảnh hưởng đến lựa chọn của mình.
+            <p className="mx-auto mt-[0.9em] max-w-[56em] leading-[1.55] text-white/90 lg:text-center [text-wrap:balance]">
+              Trì hoãn, kiểm soát, làm hài lòng người khác hay thu mình có thể trông rất khác nhau. Nhưng đôi khi, phía sau chúng là cùng một xu hướng:
+            </p>
+            <p className="mx-auto mt-[1.4em] max-w-[44em] text-[1.35em] font-bold leading-[1.35] tracking-[0.01em] lg:text-center lg:text-[1.55em] [text-wrap:balance]">
+              <span className="ps-gold">CHỌN ĐIỀU QUEN THUỘC TRƯỚC KHI BẠN KỊP HỎI MÌNH THẬT SỰ MUỐN GÌ.</span>
+            </p>
+            <p className="mt-[1.2em] text-[1.1em] italic leading-[1.5] text-[#F3CB8E] lg:text-center">
+              Đó là lúc sinh tồn bắt đầu quyết định thay bạn.
             </p>
           </motion.div>
         </div>
