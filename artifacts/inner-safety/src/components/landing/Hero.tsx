@@ -60,11 +60,11 @@ const heroCss = `
   .bf-title { font-weight: 600 !important; }
   .bf-bg { position: absolute; left: 0; right: 0; top: 0; height: 400px; overflow: hidden; }
   .bf-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 80% center;
-    transform-origin: 72% 50%; will-change: transform; animation: bf-zoom 24s ease-in-out infinite alternate; }
+    transform-origin: 50% 50%; will-change: transform; animation: bf-zoom 9s ease-in-out infinite alternate; }
   /* Quầng sáng sau bộ não, chỉ hiện trên desktop */
   .bf-glow { display: none; }
-  @keyframes bf-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
-  @keyframes bf-breathe { from { opacity: .35; transform: scale(.94); } to { opacity: .9; transform: scale(1.08); } }
+  @keyframes bf-zoom { from { transform: scale(.96); } to { transform: scale(1.14); } }
+  @keyframes bf-breathe { from { opacity: .3; transform: scale(.9); } to { opacity: .95; transform: scale(1.22); } }
   @media (prefers-reduced-motion: reduce) { .bf-bg img, .bf-glow { animation: none !important; } }
   /* Ánh sáng quét ngang nút Đăng ký ngay: quét một lần rồi nghỉ, lặp lại thỉnh thoảng */
   .bf-shine { position: relative; overflow: hidden; isolation: isolate; }
@@ -75,12 +75,19 @@ const heroCss = `
   @media (prefers-reduced-motion: reduce) { .bf-shine::after { animation: none; display: none; } }
   .bf-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, #0D0916 100%); }
   @media (min-width: 1024px) {
-    .bf-glow { display: block; position: absolute; right: 3%; top: 20%; width: 34%; height: 60%; pointer-events: none;
+    .bf-glow { display: block; position: absolute; right: 16%; top: 25%; width: 28%; height: 50%; pointer-events: none;
       background: radial-gradient(closest-side, rgba(255,170,60,.38), rgba(255,140,40,.12) 55%, transparent 75%);
-      mix-blend-mode: screen; animation: bf-breathe 7s ease-in-out infinite alternate; }
+      mix-blend-mode: screen; animation: bf-breathe 9s ease-in-out infinite alternate; }
     .bf-bg { top: 52px; height: calc(100% - 52px); }
-    .bf-bg img { position: absolute; right: 0; top: 0; width: auto; max-width: none; height: 100%;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+    /* Bộ não nhỏ hơn ~20%: --bf-brain-scale là tỉ lệ so với cũ (1 = như trước, .8 = nhỏ hơn 20%).
+       Ảnh co về giữa theo chiều dọc và dịch sang trái (--bf-brain-right) để bộ não vẫn nằm đúng chỗ cũ.
+       Mép trên/dưới/phải của ảnh được làm mờ dần để không lộ viền khi ảnh nhỏ lại. */
+    .bf-bg { --bf-brain-scale: .8; --bf-brain-right: 14%; }
+    .bf-bg img { position: absolute; right: var(--bf-brain-right); top: calc(50% * (1 - var(--bf-brain-scale))); width: auto; max-width: none; height: calc(100% * var(--bf-brain-scale));
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+      mask-composite: intersect; }
     .bf-bg::after { background: linear-gradient(180deg, transparent 85%, #0D0916 100%); }
   }
 `;
