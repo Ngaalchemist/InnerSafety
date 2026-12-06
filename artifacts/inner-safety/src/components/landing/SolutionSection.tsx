@@ -69,22 +69,27 @@ const css = `
   .sol-root .sol-close { font-size: 24px; line-height: 1.35; font-style: italic; font-weight: 500 !important; color: #F3D98F; margin-top: 18px; }
   .sol-root .sol-close-wrap { margin-top: 56px; }
 
+  .sol-root .sol-icon { width: 36px; height: 36px; }
+
   @media (min-width: 1024px) {
-    .sol-root .sol-eyebrow { font-size: clamp(12px, 0.95vw, 15px); }
-    .sol-root .sol-h2 { font-size: clamp(36px, 3.7vw, 58px); margin-top: 28px; }
-    .sol-root .sol-tag { font-size: clamp(22px, 2vw, 32px); margin-top: 32px; }
-    .sol-root .sol-lead { font-size: clamp(15px, 1.3vw, 19px); margin-top: 18px; }
-    .sol-root .sol-grid { margin-top: clamp(52px, 4.4vw, 72px); }
-    .sol-root .sol-card { padding: clamp(22px, 1.8vw, 30px) clamp(12px, 1.1vw, 18px) clamp(20px, 1.6vw, 26px); }
-    .sol-root .sol-head { margin-top: 16px; gap: 0.5em; }
-    .sol-root .sol-n { font-size: clamp(13px, 1.1vw, 17px); }
-    .sol-root .sol-title { font-size: clamp(13px, 1.1vw, 17px); }
-    .sol-root .sol-desc { font-size: clamp(12.5px, 1vw, 16px); margin-top: 10px; }
+    /* Một đơn vị gốc duy nhất, co theo cả chiều rộng lẫn chiều cao khung nhìn (giống Hero dùng min(vw, vh)).
+       Mọi cỡ chữ và khoảng cách bên dưới đều là bội số của --b, nên cả section vừa một màn hình. */
+    .sol-root { --b: clamp(12px, min(1.05vw, 2.05svh), 19px); }
+    .sol-root .sol-eyebrow { font-size: calc(var(--b) * 0.8); }
+    .sol-root .sol-h2 { font-size: calc(var(--b) * 2.75); margin-top: calc(var(--b) * 1.2); }
+    .sol-root .sol-tag { font-size: calc(var(--b) * 1.5); margin-top: calc(var(--b) * 1.3); }
+    .sol-root .sol-lead { font-size: calc(var(--b) * 0.98); margin-top: calc(var(--b) * 0.8); }
+    .sol-root .sol-grid { margin-top: calc(var(--b) * 2.2); }
+    .sol-root .sol-card { padding: calc(var(--b) * 1.2) calc(var(--b) * 0.8) calc(var(--b) * 1.1); }
+    .sol-root .sol-icon { width: calc(var(--b) * 2.4); height: calc(var(--b) * 2.4); }
+    .sol-root .sol-head { margin-top: calc(var(--b) * 0.8); gap: 0.5em; }
+    .sol-root .sol-n, .sol-root .sol-title { font-size: calc(var(--b) * 0.95); }
+    .sol-root .sol-desc { font-size: calc(var(--b) * 0.88); margin-top: calc(var(--b) * 0.5); }
     .sol-root .sol-link { display: block; position: absolute; top: 50%; left: 100%; width: var(--sol-gap); height: 1px; background: ${GOLD}66; }
     .sol-root .sol-link::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 9999px; background: ${GOLD}; transform: translate(-50%, -50%); box-shadow: 0 0 8px ${GOLD}aa; }
-    .sol-root .sol-close { font-size: clamp(28px, 2.7vw, 42px); margin-top: 22px; }
-    .sol-root .sol-close-wrap { margin-top: clamp(64px, 5.2vw, 88px); }
-    .sol-root .sol-pad { padding-top: clamp(100px, 8vw, 140px); padding-bottom: clamp(100px, 8vw, 140px); }
+    .sol-root .sol-close { font-size: calc(var(--b) * 2.1); margin-top: calc(var(--b) * 0.9); }
+    .sol-root .sol-close-wrap { margin-top: calc(var(--b) * 2.6); }
+    .sol-root .sol-pad { padding-top: calc(var(--b) * 2.8); padding-bottom: calc(var(--b) * 2.8); }
   }
 `;
 
@@ -137,7 +142,7 @@ export function SolutionSection() {
             </span>
           </h2>
 
-          <div className="mt-5 lg:mt-6">
+          <div className="mt-5">
             <Rule w="min(760px, 86%)" glow />
           </div>
 
@@ -159,7 +164,7 @@ export function SolutionSection() {
                 className="sol-card sm:last:col-span-2 sm:last:w-[calc(50%-0.5rem)] sm:last:justify-self-center lg:last:col-span-1 lg:last:w-auto lg:last:justify-self-stretch"
               >
                 <span aria-hidden="true" className="sol-card-line" />
-                <Icon className="h-9 w-9 lg:h-11 lg:w-11" style={{ color: GOLD }} strokeWidth={1.3} aria-hidden="true" />
+                <Icon className="sol-icon" style={{ color: GOLD }} strokeWidth={1.3} aria-hidden="true" />
                 <div className="sol-sans sol-head">
                   <span className="sol-n">{n}</span>
                   <span className="sol-title">{title}</span>
