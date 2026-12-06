@@ -99,7 +99,7 @@ export function ProblemSection() {
               <span className="ps-gold lg:block">Khi chế độ sinh tồn trở thành </span>
               <span className="ps-gold lg:block">một cách sống</span>
             </h2>
-            <p className="mt-[0.8em] text-[1.1em] leading-[1.5] text-white/90">
+            <p className="mt-[0.8em] text-[1.1em] leading-[1.5] text-white/90 lg:text-justify [text-align-last:left] [text-wrap:pretty]">
               Không phải lúc nào sự mắc kẹt cũng trông giống một cuộc khủng hoảng. Đôi khi, nó ẩn ngay trong cách chúng ta làm việc, yêu thương và đưa ra lựa chọn mỗi ngày.
             </p>
           </motion.div>
@@ -134,7 +134,7 @@ export function ProblemSection() {
             <p className="text-[1.4em] italic leading-[1.4] text-[#F3CB8E] lg:text-center lg:text-[1.6em] lg:whitespace-nowrap">
               Khi sự an toàn trở thành ưu tiên duy nhất, cuộc sống có thể ngày càng thu hẹp.
             </p>
-            <p className="mt-[0.7em] leading-[1.55] text-white/90 [text-wrap:balance]">
+            <p className="mt-[0.7em] leading-[1.55] text-white/90 lg:text-justify [text-align-last:left] [text-wrap:pretty]">
               Những biểu hiện này có thể đến từ nhiều nguyên nhân. Nhận diện chúng là cơ hội để nhìn lại những khuôn mẫu đang ảnh hưởng đến lựa chọn của mình.
             </p>
           </motion.div>
