@@ -107,10 +107,13 @@ export function SolutionSection() {
 
         {/* ── Câu kết ── */}
         <div className="mt-14 border-t border-white/15 pt-14 text-center">
-          <p className="mx-auto max-w-4xl text-3xl font-medium leading-snug text-[#E6BE6A] sm:text-4xl lg:text-5xl">
+          <p
+            className="mx-auto max-w-4xl text-3xl font-medium leading-snug text-[#E6BE6A] sm:text-4xl lg:text-5xl"
+            style={{ textWrap: 'balance' }}
+          >
             Bạn không cần đợi đến khi hết sợ mới bắt đầu sống.
           </p>
-          <p className="mx-auto mt-6 max-w-3xl text-lg sm:text-xl">
+          <p className="mx-auto mt-6 max-w-4xl text-lg sm:text-xl" style={{ textWrap: 'balance' }}>
             Mục tiêu là học cách không để những phản ứng cũ tiếp tục quyết định thay mình.
           </p>
         </div>
