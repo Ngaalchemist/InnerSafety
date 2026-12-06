@@ -118,7 +118,7 @@ export function BigIdeaSection() {
             <span aria-hidden="true" className="h-px w-[4em] sm:w-[6em]" style={{ background: `linear-gradient(90deg, ${GOLD}99, transparent)` }} />
           </div>
 
-          <h2 className="bi-title mt-[1.2em] text-[2.25em] leading-[1.2] lg:text-[3.5em] lg:leading-[1.18]">
+          <h2 className="bi-title mt-[0.7em] text-[2.25em] leading-[1.2] lg:mt-[0.45em] lg:text-[3.5em] lg:leading-[1.18]">
             <span className="bi-cream">Bạn không </span>
             <span className="bi-gold italic">thiếu kiến thức.</span>
           </h2>
