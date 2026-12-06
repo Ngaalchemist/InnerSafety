@@ -66,14 +66,28 @@ const heroCss = `
   @keyframes bf-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
   @keyframes bf-breathe { from { opacity: .35; transform: scale(.94); } to { opacity: .9; transform: scale(1.08); } }
   @media (prefers-reduced-motion: reduce) { .bf-bg img, .bf-glow { animation: none !important; } }
+  /* Ánh sáng quét ngang nút Đăng ký ngay: quét một lần rồi nghỉ, lặp lại thỉnh thoảng */
+  .bf-shine { position: relative; overflow: hidden; isolation: isolate; }
+  .bf-shine::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+    transform: translateX(-160%) skewX(-18deg); animation: bf-shine 7s ease-in-out 2.5s infinite; }
+  @keyframes bf-shine { 0% { transform: translateX(-160%) skewX(-18deg); } 22%, 100% { transform: translateX(380%) skewX(-18deg); } }
+  @media (prefers-reduced-motion: reduce) { .bf-shine::after { animation: none; display: none; } }
   .bf-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, #0D0916 100%); }
   @media (min-width: 1024px) {
-    .bf-glow { display: block; position: absolute; right: 3%; top: 20%; width: 34%; height: 60%; pointer-events: none;
+    .bf-glow { display: block; position: absolute; right: 6%; top: 25%; width: 28%; height: 50%; pointer-events: none;
       background: radial-gradient(closest-side, rgba(255,170,60,.38), rgba(255,140,40,.12) 55%, transparent 75%);
       mix-blend-mode: screen; animation: bf-breathe 7s ease-in-out infinite alternate; }
     .bf-bg { top: 52px; height: calc(100% - 52px); }
-    .bf-bg img { position: absolute; right: 0; top: 0; width: auto; max-width: none; height: 100%;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+    /* Bộ não nhỏ hơn ~20%: --bf-brain-scale là tỉ lệ so với cũ (1 = như trước, .8 = nhỏ hơn 20%).
+       Ảnh co về giữa theo chiều dọc và dịch sang trái (--bf-brain-right) để bộ não vẫn nằm đúng chỗ cũ.
+       Mép trên/dưới/phải của ảnh được làm mờ dần để không lộ viền khi ảnh nhỏ lại. */
+    .bf-bg { --bf-brain-scale: .8; --bf-brain-right: 4%; }
+    .bf-bg img { position: absolute; right: var(--bf-brain-right); top: calc(50% * (1 - var(--bf-brain-scale))); width: auto; max-width: none; height: calc(100% * var(--bf-brain-scale));
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+      mask-composite: intersect; }
     .bf-bg::after { background: linear-gradient(180deg, transparent 85%, #0D0916 100%); }
   }
 `;
@@ -193,7 +207,7 @@ export function Hero() {
             >
               <button
                 onClick={scrollToCTA}
-                className="group inline-flex items-center justify-center gap-3 rounded-full px-12 py-4 text-base sm:text-lg font-bold transition-transform hover:scale-[1.03]"
+                className="bf-shine group inline-flex items-center justify-center gap-3 rounded-full px-12 py-4 text-base sm:text-lg font-bold transition-transform hover:scale-[1.03]"
                 style={{ background: BUTTON_BG, color: INK, boxShadow: '0 0 28px rgba(245,197,96,0.4)' }}
                 data-testid="button-hero-cta"
               >
