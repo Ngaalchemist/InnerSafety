@@ -57,7 +57,7 @@ const css = `
   .bi-section .bi-b2 { margin-top: 16px; }
   /* Insight (2 dòng đọc như một statement) */
   .bi-section .bi-st1 { font-size: 24px; line-height: 1.12; font-weight: 600 !important; letter-spacing: 0.01em; }
-  .bi-section .bi-st2 { font-size: 27px; line-height: 1.08; font-weight: 700 !important; letter-spacing: 0.01em; }
+  .bi-section .bi-st2 { font-size: 27px; line-height: 1.08; font-weight: 700 !important; letter-spacing: 0.01em; margin-top: 6px; }
   .bi-section .bi-orn { margin-top: 36px; }
   .bi-section .bi-stmt { margin-top: 22px; }
   .bi-section .bi-pills { margin-top: 28px; }
@@ -66,7 +66,7 @@ const css = `
   .bi-section .bi-intro { font-size: 15px; font-weight: 400 !important; color: rgba(255,248,235,.72); letter-spacing: 0.02em; }
   .bi-section .bi-reveal,
   .bi-section .bi-reveal span { font-family: 'Be Vietnam Pro', sans-serif !important; font-style: italic; }
-  .bi-section .bi-reveal { font-size: 44px; line-height: 1.05; font-weight: 700 !important; letter-spacing: -0.01em; margin-top: 12px; }
+  .bi-section .bi-reveal { font-size: 44px; line-height: 1.05; font-weight: 700 !important; letter-spacing: -0.01em; margin-top: 22px; }
   .bi-section .bi-rule { margin-top: 14px; }
   /* Câu kết */
   .bi-section .bi-close-wrap { margin-top: 30px; max-width: 840px; }
@@ -81,11 +81,11 @@ const css = `
     .bi-section .bi-orn { margin-top: 26px; }
     .bi-section .bi-stmt { margin-top: 26px; }
     .bi-section .bi-st1 { font-size: clamp(30px, 2.4vw, 40px); }
-    .bi-section .bi-st2 { font-size: clamp(34px, 2.9vw, 48px); }
+    .bi-section .bi-st2 { font-size: clamp(34px, 2.9vw, 48px); margin-top: 8px; }
     .bi-section .bi-pills { margin-top: 34px; }
     .bi-section .bi-intro-wrap { margin-top: clamp(52px, 3.8vw, 64px); }
     .bi-section .bi-intro { font-size: clamp(15px, 1.1vw, 18px); }
-    .bi-section .bi-reveal { font-size: clamp(48px, 4.2vw, 68px); margin-top: 14px; }
+    .bi-section .bi-reveal { font-size: clamp(48px, 4.2vw, 68px); margin-top: 24px; }
     .bi-section .bi-rule { margin-top: 18px; }
     .bi-section .bi-close-wrap { margin-top: clamp(34px, 2.6vw, 42px); max-width: 800px; }
     .bi-section .bi-pad { padding-top: clamp(110px, 8.5vw, 140px); padding-bottom: clamp(110px, 8.5vw, 140px); }
