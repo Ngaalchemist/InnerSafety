@@ -141,13 +141,13 @@ function useMotionKit() {
     };
     // "SINH TỒN CHẠY NGẦM": hiện từ hơi mờ, phóng nhẹ về đúng cỡ
     const reveal: Variants = {
-      hidden: reduce ? { opacity: 1 } : { opacity: 0, scale: 0.94, filter: "blur(6px)" },
+      hidden: reduce ? { opacity: 1 } : { opacity: 0, scale: 0.96, filter: "blur(4px)" },
       show: {
         opacity: 1,
         scale: 1,
         filter: "blur(0px)",
         transitionEnd: { filter: "none" },
-        transition: { duration: reduce ? 0 : 1.1, ease: EASE },
+        transition: { duration: reduce ? 0 : 0.75, ease: EASE },
       },
     };
     // Đường kẻ vàng kéo ra từ giữa
@@ -266,7 +266,7 @@ export function BigIdeaSection() {
           </motion.div>
 
           {/* Nhóm 2: câu chốt + 6 pill (hiện lần lượt từng cái) */}
-          <motion.div variants={k.group(1.0, 0.2)} initial="hidden" whileInView="show" viewport={vp}>
+          <motion.div variants={k.group(0.5, 0.16)} initial="hidden" whileInView="show" viewport={vp}>
             <motion.div variants={k.fadeUp} className="bi-stmt relative mx-auto max-w-[1100px]">
               <InfinityGlow />
               <h3 className="bi-display">
@@ -301,7 +301,7 @@ export function BigIdeaSection() {
           </motion.div>
 
           {/* Nhóm 3: đặt tên khái niệm → đường kẻ kéo ra → câu kết */}
-          <motion.div variants={k.group(2.3, 0.4)} initial="hidden" whileInView="show" viewport={vp}>
+          <motion.div variants={k.group(0.6, 0.22)} initial="hidden" whileInView="show" viewport={vp}>
             <motion.div variants={k.fadeUp} className="bi-intro-wrap flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
               <span aria-hidden="true" className="h-px w-[3em] sm:w-[5em]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}66)` }} />
               <span className="bi-serif bi-intro">Tôi gọi đó là</span>
