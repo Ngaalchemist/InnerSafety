@@ -1,4 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import type { Variants } from "framer-motion";
 import { Eye, Heart, LogIn, Split, Sprout } from "lucide-react";
 
 // Cùng hệ font và màu với Hero / Big Idea: Be Vietnam Pro + Source Serif 4, vàng #F5C560, nền #0D0916.
@@ -18,6 +20,7 @@ function useSolutionFonts() {
 const GOLD = "#F5C560";
 const INK = "#0D0916";
 const BORDER = "rgba(185,138,245,0.35)";
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 // Copy theo bản thiết kế bạn gửi.
 const steps = [
@@ -27,6 +30,12 @@ const steps = [
   { n: "04", title: "LỰA CHỌN LẠI", desc: "Tạo một cách đáp lại mới.", icon: Split },
   { n: "05", title: "BƯỚC TỚI", desc: "Biến lựa chọn thành hành động.", icon: LogIn },
 ];
+
+// Nhịp "sáng lần lượt": thẻ i sáng ở  START + i * STEP (giây). Chấm nối sáng ngay sau thẻ đó.
+const LIGHT_START = 0.9;
+const LIGHT_STEP = 0.8;
+// Sau khi thẻ cuối bắt đầu sáng thì câu kết mới hiện (ms)
+const CLOSE_AT_MS = (LIGHT_START + LIGHT_STEP * (steps.length - 1) + 0.8) * 1000;
 
 // !important ở font-family/weight (và gắn cả vào span) để CSS chung của web không ghi đè.
 const css = `
@@ -71,6 +80,33 @@ const css = `
 
   .sol-root .sol-icon { width: 36px; height: 36px; }
 
+  /* Năm thẻ sáng lần lượt 01 → 05: viền chuyển sang vàng, toả sáng rồi giữ lại một vầng sáng nhẹ */
+  .sol-root .sol-lit .sol-card {
+    animation: sol-light 1.4s ease both;
+    animation-delay: calc(${LIGHT_START}s + var(--i) * ${LIGHT_STEP}s);
+  }
+  .sol-root .sol-lit .sol-icon {
+    animation: sol-icon 1.4s ease both;
+    animation-delay: calc(${LIGHT_START}s + var(--i) * ${LIGHT_STEP}s);
+  }
+  @keyframes sol-light {
+    0%   { border-color: ${BORDER}; box-shadow: 0 0 0 rgba(245,197,96,0); }
+    45%  { border-color: ${GOLD}; box-shadow: 0 0 30px rgba(245,197,96,.38), inset 0 0 26px rgba(245,197,96,.1); }
+    100% { border-color: rgba(245,197,96,.6); box-shadow: 0 0 16px rgba(245,197,96,.2), inset 0 0 14px rgba(245,197,96,.05); }
+  }
+  @keyframes sol-icon {
+    0%   { filter: drop-shadow(0 0 0 rgba(245,197,96,0)); }
+    45%  { filter: drop-shadow(0 0 10px rgba(245,197,96,.85)); }
+    100% { filter: drop-shadow(0 0 4px rgba(245,197,96,.4)); }
+  }
+  @keyframes sol-link-on { from { opacity: .22; } to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sol-root .sol-lit .sol-card { animation: none; border-color: rgba(245,197,96,.55); }
+    .sol-root .sol-lit .sol-icon { animation: none; }
+    .sol-root .sol-lit .sol-link { animation: none !important; opacity: 1 !important; }
+  }
+
   @media (min-width: 1024px) {
     /* Một đơn vị gốc duy nhất, co theo cả chiều rộng lẫn chiều cao khung nhìn (giống Hero dùng min(vw, vh)).
        Mọi cỡ chữ và khoảng cách bên dưới đều là bội số của --b, nên cả section vừa một màn hình. */
@@ -85,13 +121,56 @@ const css = `
     .sol-root .sol-head { margin-top: calc(var(--b) * 0.8); gap: 0.5em; }
     .sol-root .sol-n, .sol-root .sol-title { font-size: calc(var(--b) * 0.95); }
     .sol-root .sol-desc { font-size: calc(var(--b) * 0.88); margin-top: calc(var(--b) * 0.5); }
-    .sol-root .sol-link { display: block; position: absolute; top: 50%; left: 100%; width: var(--sol-gap); height: 1px; background: ${GOLD}66; }
+    .sol-root .sol-link { display: block; position: absolute; top: 50%; left: 100%; width: var(--sol-gap); height: 1px; background: ${GOLD}66; opacity: .22; }
     .sol-root .sol-link::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 9999px; background: ${GOLD}; transform: translate(-50%, -50%); box-shadow: 0 0 8px ${GOLD}aa; }
+    /* Chấm nối sáng ngay sau khi thẻ đứng trước nó sáng */
+    .sol-root .sol-lit .sol-link {
+      animation: sol-link-on .8s ease both;
+      animation-delay: calc(${LIGHT_START}s + var(--i) * ${LIGHT_STEP}s + .6s);
+    }
     .sol-root .sol-close { font-size: calc(var(--b) * 2.1); margin-top: calc(var(--b) * 0.9); }
     .sol-root .sol-close-wrap { margin-top: calc(var(--b) * 2.6); }
     .sol-root .sol-pad { padding-top: calc(var(--b) * 2.8); padding-bottom: calc(var(--b) * 2.8); }
   }
 `;
+
+function useIsDesktop() {
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setDesktop(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return desktop;
+}
+
+function useMotionKit() {
+  const reduce = !!useReducedMotion();
+  const desktop = useIsDesktop();
+  const kit = useMemo(() => {
+    const group = (delay: number, stagger: number): Variants => ({
+      hidden: {},
+      show: {
+        transition: {
+          delayChildren: !reduce && desktop ? delay : 0,
+          staggerChildren: reduce ? 0 : stagger,
+        },
+      },
+    });
+    const fadeUp: Variants = {
+      hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 18 },
+      show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.8, ease: EASE } },
+    };
+    const card: Variants = {
+      hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 22 },
+      show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.7, ease: EASE } },
+    };
+    return { group, fadeUp, card };
+  }, [reduce, desktop]);
+  return { ...kit, reduce };
+}
 
 function Rule({ w, glow = false }: { w: string; glow?: boolean }) {
   return (
@@ -119,48 +198,70 @@ function Star() {
 
 export function SolutionSection() {
   useSolutionFonts();
+  const k = useMotionKit();
+  const vp = { once: true, amount: 0.2 } as const;
+
+  // Năm thẻ: bắt đầu hiện + sáng lần lượt khi cuộn tới; câu kết hiện sau cùng
+  const gridRef = useRef<HTMLOListElement>(null);
+  const gridInView = useInView(gridRef, { once: true, amount: 0.35 });
+  const [closeShown, setCloseShown] = useState(false);
+  useEffect(() => {
+    if (!gridInView) return;
+    const t = window.setTimeout(() => setCloseShown(true), k.reduce ? 0 : CLOSE_AT_MS);
+    return () => window.clearTimeout(t);
+  }, [gridInView, k.reduce]);
+
   return (
     <section className="sol-root relative isolate w-full overflow-hidden text-white">
       <style>{css}</style>
 
       <div className="sol-pad px-5 py-16 sm:px-10 lg:px-12">
         <div className="mx-auto max-w-[1240px] text-center">
-          {/* Tên phương pháp */}
-          <div className="flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
-            <span aria-hidden="true" className="h-px w-10 sm:w-24 lg:w-32" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}99)` }} />
-            <span className="sol-sans sol-eyebrow">INNER SAFETY METHOD™</span>
-            <span aria-hidden="true" className="h-px w-10 sm:w-24 lg:w-32" style={{ background: `linear-gradient(90deg, ${GOLD}99, transparent)` }} />
-          </div>
+          {/* Nhóm đầu: tên phương pháp → tiêu đề → lời dẫn */}
+          <motion.div variants={k.group(0, 0.12)} initial="hidden" whileInView="show" viewport={vp}>
+            <motion.div variants={k.fadeUp} className="flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
+              <span aria-hidden="true" className="h-px w-10 sm:w-24 lg:w-32" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}99)` }} />
+              <span className="sol-sans sol-eyebrow">INNER SAFETY METHOD™</span>
+              <span aria-hidden="true" className="h-px w-10 sm:w-24 lg:w-32" style={{ background: `linear-gradient(90deg, ${GOLD}99, transparent)` }} />
+            </motion.div>
 
-          {/* Tiêu đề */}
-          <h2 className="sol-sans sol-h2">
-            <span className="block lg:whitespace-nowrap">
-              <span className="sol-cream">5 BƯỚC TỪ PHẢN ỨNG SINH TỒN</span>
-            </span>
-            <span className="block lg:whitespace-nowrap">
-              <span className="sol-gold">ĐẾN LỰA CHỌN CÓ Ý THỨC</span>
-            </span>
-          </h2>
+            <motion.h2 variants={k.fadeUp} className="sol-sans sol-h2">
+              <span className="block lg:whitespace-nowrap">
+                <span className="sol-cream">5 BƯỚC TỪ PHẢN ỨNG SINH TỒN</span>
+              </span>
+              <span className="block lg:whitespace-nowrap">
+                <span className="sol-gold">ĐẾN LỰA CHỌN CÓ Ý THỨC</span>
+              </span>
+            </motion.h2>
 
-          <div className="mt-5">
-            <Rule w="min(760px, 86%)" glow />
-          </div>
+            <motion.div variants={k.fadeUp} className="mt-5">
+              <Rule w="min(760px, 86%)" glow />
+            </motion.div>
 
-          <p className="sol-serif sol-tag [text-wrap:balance]">Bạn không cần đợi đến khi hết sợ mới bắt đầu sống.</p>
+            <motion.p variants={k.fadeUp} className="sol-serif sol-tag [text-wrap:balance]">
+              Bạn không cần đợi đến khi hết sợ mới bắt đầu sống.
+            </motion.p>
 
-          <p className="sol-lead mx-auto max-w-[56em] [text-wrap:balance]">
-            Trong 7 ngày, Beyond Fear đưa bạn đi qua một tiến trình giúp bạn nhận ra vòng lặp khi nó bắt đầu, hiểu điều nằm phía dưới và tạo ra một lựa chọn mới.
-          </p>
+            <motion.p variants={k.fadeUp} className="sol-lead mx-auto max-w-[56em] [text-wrap:balance]">
+              Trong 7 ngày, Beyond Fear đưa bạn đi qua một tiến trình giúp bạn nhận ra vòng lặp khi nó bắt đầu, hiểu điều nằm phía dưới và tạo ra một lựa chọn mới.
+            </motion.p>
+          </motion.div>
 
-          {/* 5 bước: thẻ chữ, nối với nhau bằng đường kẻ và chấm vàng */}
-          <ol
-            className="sol-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-7"
+          {/* 5 bước: thẻ chữ, nối với nhau bằng đường kẻ và chấm vàng. Sáng lần lượt 01 → 05. */}
+          <motion.ol
+            ref={gridRef}
+            variants={k.group(0.5, 0.1)}
+            initial="hidden"
+            animate={gridInView ? "show" : "hidden"}
+            className={`sol-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-7 ${gridInView ? "sol-lit" : ""}`}
             style={{ ["--sol-gap" as string]: "1.75rem" }}
             aria-label="5 bước từ phản ứng sinh tồn đến lựa chọn có ý thức"
           >
-            {steps.map(({ n, title, desc, icon: Icon }) => (
-              <li
+            {steps.map(({ n, title, desc, icon: Icon }, idx) => (
+              <motion.li
                 key={n}
+                variants={k.card}
+                style={{ ["--i" as string]: idx }}
                 className="sol-card sm:last:col-span-2 sm:last:w-[calc(50%-0.5rem)] sm:last:justify-self-center lg:last:col-span-1 lg:last:w-auto lg:last:justify-self-stretch"
               >
                 <span aria-hidden="true" className="sol-card-line" />
@@ -171,20 +272,27 @@ export function SolutionSection() {
                 </div>
                 <p className="sol-sans sol-desc [text-wrap:balance]">{desc}</p>
                 {n !== "05" && <span aria-hidden="true" className="sol-link" />}
-              </li>
+              </motion.li>
             ))}
-          </ol>
+          </motion.ol>
 
-          {/* Câu kết */}
-          <div className="sol-close-wrap">
-            <Star />
-            <p className="sol-serif sol-close [text-wrap:balance]">
+          {/* Câu kết: hiện cuối cùng, sau khi thẻ 05 đã sáng */}
+          <motion.div
+            className="sol-close-wrap"
+            variants={k.group(0, 0.3)}
+            initial="hidden"
+            animate={closeShown ? "show" : "hidden"}
+          >
+            <motion.div variants={k.fadeUp}>
+              <Star />
+            </motion.div>
+            <motion.p variants={k.fadeUp} className="sol-serif sol-close [text-wrap:balance]">
               Nỗi sợ có thể vẫn xuất hiện. Nhưng bạn vẫn là người cầm lái.
-            </p>
-            <div className="mt-5">
+            </motion.p>
+            <motion.div variants={k.fadeUp} className="mt-5">
               <Rule w="min(640px, 80%)" />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>
