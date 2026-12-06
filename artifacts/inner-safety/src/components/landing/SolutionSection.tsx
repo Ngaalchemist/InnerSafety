@@ -1,242 +1,184 @@
-import { useEffect } from 'react';
-import type { CSSProperties } from 'react';
-import backgroundImage from '@assets/Mystic Stairway to the Golden Portal.png';
+import { useEffect } from "react";
+import { Eye, Heart, LogIn, Split, Sprout } from "lucide-react";
 
-// ID mới để chắc chắn link font được nạp (tránh trùng ID của bản cũ)
-const FONT_ID = 'isc-solution-fonts-v4';
-function useFonts() {
+// Cùng hệ font và màu với Hero / Big Idea: Be Vietnam Pro + Source Serif 4, vàng #F5C560, nền #0D0916.
+const FONT_ID = "font-beyond-fear-solution";
+function useSolutionFonts() {
   useEffect(() => {
     if (document.getElementById(FONT_ID)) return;
-    const link = document.createElement('link');
+    const link = document.createElement("link");
     link.id = FONT_ID;
-    link.rel = 'stylesheet';
+    link.rel = "stylesheet";
     link.href =
-      'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap';
+      "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400;1,8..60,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap";
     document.head.appendChild(link);
   }, []);
 }
 
-const sans = "'Be Vietnam Pro', sans-serif";
-const serif = "'Cormorant Garamond', Georgia, serif";
-const ivory = '#F4EBDD';
-const cream = '#F7EBD3';
-const gold = '#E8B95E';
+const GOLD = "#F5C560";
+const INK = "#0D0916";
+const BORDER = "rgba(185,138,245,0.35)";
 
-const goldGradient: CSSProperties = {
-  background: 'linear-gradient(180deg, #FFE7AE 0%, #F3C65A 55%, #E2A92F 100%)',
-  WebkitBackgroundClip: 'text',
-  backgroundClip: 'text',
-  WebkitTextFillColor: 'transparent',
-};
-
-const softShadow = '0 2px 6px rgba(0,0,0,.8)';
-const titleShadow = '0 2px 10px rgba(0,0,0,.75)';
-
-/*
- * Toạ độ tính theo % của ảnh nền 1672 x 941.
- * Mỗi bước nằm trên mặt đứng (riser) của một bậc thang trong ảnh.
- * `scale` thu nhỏ nhẹ ở các bậc trên cùng vì chỗ trống hẹp hơn (và tránh tà áo nhân vật).
- */
+// Copy theo bản thiết kế bạn gửi.
 const steps = [
-  { n: '05', title: 'BƯỚC TỚI', desc: 'Từ hiểu mình → hành động ngoài đời', left: 53.0, top: 37.5, width: 21.5, height: 7.1, scale: 0.88 },
-  { n: '04', title: 'LỰA CHỌN LẠI', desc: 'Từ phản ứng quen thuộc → cách sống mới', left: 41.8, top: 45.0, width: 28.0, height: 7.5, scale: 0.95 },
-  { n: '03', title: 'TRỞ VỀ GỐC RỄ', desc: 'Từ luật cũ → nhìn ra điều đang vận hành', left: 32.6, top: 52.9, width: 30.0, height: 8.3, scale: 1 },
-  { n: '02', title: 'THẤU HIỂU', desc: 'Từ tự trách → hiểu điều bên trong đang cố bảo vệ', left: 21.8, top: 61.7, width: 36.0, height: 9.1, scale: 1 },
-  { n: '01', title: 'NHẬN BIẾT', desc: 'Từ phản ứng tự động → nhìn rõ điều đang xảy ra', left: 10.0, top: 71.4, width: 40.0, height: 9.9, scale: 1 },
+  { n: "01", title: "NHẬN BIẾT", desc: "Nhìn thấy phản ứng cũ.", icon: Eye },
+  { n: "02", title: "THẤU HIỂU", desc: "Hiểu điều đang bảo vệ bạn.", icon: Heart },
+  { n: "03", title: "TRỞ VỀ GỐC RỄ", desc: "Chạm vào niềm tin cũ.", icon: Sprout },
+  { n: "04", title: "LỰA CHỌN LẠI", desc: "Tạo một cách đáp lại mới.", icon: Split },
+  { n: "05", title: "BƯỚC TỚI", desc: "Biến lựa chọn thành hành động.", icon: LogIn },
 ];
 
-const divider: CSSProperties = {
-  background: 'linear-gradient(90deg, transparent, #DFAE4F, transparent)',
-};
+// !important ở font-family/weight (và gắn cả vào span) để CSS chung của web không ghi đè.
+const css = `
+  .sol-root {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background:
+      radial-gradient(55% 38% at 50% 8%, rgba(110,50,160,.3), transparent 72%),
+      radial-gradient(50% 30% at 50% 100%, rgba(110,50,160,.18), transparent 72%),
+      ${INK};
+  }
+  .sol-root .sol-sans, .sol-root .sol-sans span { font-family: 'Be Vietnam Pro', sans-serif !important; }
+  .sol-root .sol-serif, .sol-root .sol-serif span { font-family: 'Source Serif 4', Georgia, serif !important; }
+
+  .sol-cream, .sol-gold {
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    padding: 0.14em 0.14em 0.14em 0.02em; margin-right: -0.12em;
+  }
+  .sol-cream { background-image: linear-gradient(180deg, #FFFDF8 0%, #F3E3CF 100%); }
+  .sol-gold { background-image: linear-gradient(180deg, #FFE08A 0%, #E9A93A 100%); }
+
+  /* Mobile */
+  .sol-root .sol-eyebrow { font-size: 12px; font-weight: 500 !important; letter-spacing: 0.26em; color: rgba(245,197,96,.85); }
+  .sol-root .sol-h2 { font-size: clamp(24px, 6.4vw, 34px); line-height: 1.16; font-weight: 700 !important; letter-spacing: 0.005em; margin-top: 24px; }
+  .sol-root .sol-h2 span { font-weight: 700 !important; }
+  .sol-root .sol-tag { font-size: 20px; line-height: 1.4; font-style: italic; font-weight: 400 !important; color: #F6E9D2; margin-top: 28px; }
+  .sol-root .sol-lead { font-size: 15px; line-height: 1.65; font-weight: 300 !important; color: rgba(255,255,255,.82); margin-top: 16px; }
+  .sol-root .sol-grid { margin-top: 44px; }
+  .sol-root .sol-card {
+    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+    border: 1px solid ${BORDER}; border-radius: 18px; padding: 22px 16px 20px;
+    background: linear-gradient(180deg, rgba(45,27,70,.55), rgba(22,13,38,.7));
+  }
+  .sol-root .sol-card-line { position: absolute; top: -1px; left: 25%; right: 25%; height: 1px; background: linear-gradient(90deg, transparent, ${GOLD}, transparent); }
+  .sol-root .sol-head { margin-top: 14px; display: flex; align-items: baseline; justify-content: center; gap: 0.6em; flex-wrap: wrap; }
+  .sol-root .sol-n { font-size: 15px; font-weight: 600 !important; color: ${GOLD}; }
+  .sol-root .sol-title { font-size: 15px; line-height: 1.25; font-weight: 600 !important; letter-spacing: 0.04em; color: #F4EBDD; }
+  .sol-root .sol-desc { font-size: 14px; line-height: 1.5; font-weight: 300 !important; color: rgba(255,255,255,.78); margin-top: 8px; }
+  .sol-root .sol-link { display: none; }
+  .sol-root .sol-close { font-size: 24px; line-height: 1.35; font-style: italic; font-weight: 500 !important; color: #F3D98F; margin-top: 18px; }
+  .sol-root .sol-close-wrap { margin-top: 56px; }
+
+  @media (min-width: 1024px) {
+    .sol-root .sol-eyebrow { font-size: clamp(12px, 0.95vw, 15px); }
+    .sol-root .sol-h2 { font-size: clamp(36px, 3.7vw, 58px); margin-top: 28px; }
+    .sol-root .sol-tag { font-size: clamp(22px, 2vw, 32px); margin-top: 32px; }
+    .sol-root .sol-lead { font-size: clamp(15px, 1.3vw, 19px); margin-top: 18px; }
+    .sol-root .sol-grid { margin-top: clamp(52px, 4.4vw, 72px); }
+    .sol-root .sol-card { padding: clamp(22px, 1.8vw, 30px) clamp(12px, 1.1vw, 18px) clamp(20px, 1.6vw, 26px); }
+    .sol-root .sol-head { margin-top: 16px; gap: 0.5em; }
+    .sol-root .sol-n { font-size: clamp(13px, 1.1vw, 17px); }
+    .sol-root .sol-title { font-size: clamp(13px, 1.1vw, 17px); }
+    .sol-root .sol-desc { font-size: clamp(12.5px, 1vw, 16px); margin-top: 10px; }
+    .sol-root .sol-link { display: block; position: absolute; top: 50%; left: 100%; width: var(--sol-gap); height: 1px; background: ${GOLD}66; }
+    .sol-root .sol-link::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 9999px; background: ${GOLD}; transform: translate(-50%, -50%); box-shadow: 0 0 8px ${GOLD}aa; }
+    .sol-root .sol-close { font-size: clamp(28px, 2.7vw, 42px); margin-top: 22px; }
+    .sol-root .sol-close-wrap { margin-top: clamp(64px, 5.2vw, 88px); }
+    .sol-root .sol-pad { padding-top: clamp(100px, 8vw, 140px); padding-bottom: clamp(100px, 8vw, 140px); }
+  }
+`;
+
+function Rule({ w, glow = false }: { w: string; glow?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="mx-auto block h-px"
+      style={{
+        width: w,
+        background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)`,
+        boxShadow: glow ? `0 0 10px ${GOLD}66` : undefined,
+      }}
+    />
+  );
+}
+
+function Star() {
+  return (
+    <div aria-hidden="true" className="mx-auto flex w-[min(22em,75%)] items-center gap-[0.9em]">
+      <span className="h-px flex-1" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}aa)` }} />
+      <span style={{ color: GOLD, fontSize: "1em", lineHeight: 1 }}>✦</span>
+      <span className="h-px flex-1" style={{ background: `linear-gradient(90deg, ${GOLD}aa, transparent)` }} />
+    </div>
+  );
+}
 
 export function SolutionSection() {
-  useFonts();
-
+  useSolutionFonts();
   return (
-    <section className="isc-root bg-[#0b0705] px-4 py-10 text-[#F4EBDD] sm:px-6 lg:py-16" style={{ fontFamily: sans }}>
-      {/* Khoá font + độ đậm, tránh CSS global của site ghi đè */}
-      <style>{`
-        .isc-root .isc-sans { font-family: 'Be Vietnam Pro', sans-serif !important; font-synthesis: none; }
-        .isc-root .isc-serif { font-family: 'Cormorant Garamond', Georgia, serif !important; font-synthesis: none; font-variant-numeric: lining-nums; }
-        .isc-root .isc-w5 { font-weight: 500 !important; }
-        .isc-root .isc-w6 { font-weight: 600 !important; }
-        .isc-root .isc-w7 { font-weight: 700 !important; }
-      `}</style>
+    <section className="sol-root relative isolate w-full overflow-hidden text-white">
+      <style>{css}</style>
 
-      {/* ───────── Desktop ───────── */}
-      <div
-        className="relative mx-auto hidden w-full max-w-[1274px] overflow-hidden rounded-xl border border-white/10 lg:block"
-        style={{ aspectRatio: '1672 / 941', containerType: 'inline-size', background: '#100a06' }}
-      >
-        <img
-          src={backgroundImage}
-          alt="Người phụ nữ quay lưng bước lên những bậc thang hướng về cánh cổng ánh vàng"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+      <div className="sol-pad px-5 py-16 sm:px-10 lg:px-12">
+        <div className="mx-auto max-w-[1240px] text-center">
+          {/* Tên phương pháp */}
+          <div className="flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
+            <span aria-hidden="true" className="h-px w-10 sm:w-24 lg:w-32" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}99)` }} />
+            <span className="sol-sans sol-eyebrow">INNER SAFETY METHOD™</span>
+            <span aria-hidden="true" className="h-px w-10 sm:w-24 lg:w-32" style={{ background: `linear-gradient(90deg, ${GOLD}99, transparent)` }} />
+          </div>
 
-        {/* Làm tối nhẹ vùng chữ để dễ đọc */}
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(8,5,3,.3) 0%, rgba(8,5,3,.14) 45%, rgba(8,5,3,0) 78%)',
-          }}
-        />
-
-        {/* Tên phương pháp (biểu tượng đã có sẵn trong ảnh nền) */}
-        <div className="absolute text-center" style={{ left: '2.6%', top: '32.4%', width: '24%' }}>
-          <span
-            className="isc-serif isc-w6 inline-block whitespace-nowrap"
-            style={{ ...goldGradient, fontWeight: 600, fontSize: '2.95cqw', lineHeight: 1.1, letterSpacing: '.07em', paddingLeft: '.07em' }}
-          >
-            INNER SAFETY
-          </span>
-          <br />
-          <span
-            className="isc-serif inline-block whitespace-nowrap"
-            style={{ ...goldGradient, fontWeight: 600, fontSize: '2.4cqw', lineHeight: 1.2, letterSpacing: '.34em', paddingLeft: '.34em' }}
-          >
-            METHOD<sup style={{ fontSize: '.4em', letterSpacing: 0 }}>™</sup>
-          </span>
-          <span className="mx-auto mt-[1.2cqw] block h-px w-[84%]" style={divider} />
-        </div>
-
-        {/* Tiêu đề + lời dẫn */}
-        <div className="absolute text-center" style={{ left: '17%', top: '3.4%', width: '64%' }}>
-          <h2
-            className="isc-sans isc-w7 whitespace-nowrap"
-            style={{ fontSize: '3.3cqw', lineHeight: 1.2, letterSpacing: '-.005em', textShadow: titleShadow }}
-          >
-            <span style={{ color: cream }}>5 bước từ phản ứng sinh tồn</span>
-            <br />
-            <span className="inline-block" style={{ ...goldGradient, filter: 'drop-shadow(0 2px 6px rgba(0,0,0,.8))' }}>
-              đến lựa chọn có ý thức
+          {/* Tiêu đề */}
+          <h2 className="sol-sans sol-h2">
+            <span className="block lg:whitespace-nowrap">
+              <span className="sol-cream">5 BƯỚC TỪ PHẢN ỨNG SINH TỒN</span>
+            </span>
+            <span className="block lg:whitespace-nowrap">
+              <span className="sol-gold">ĐẾN LỰA CHỌN CÓ Ý THỨC</span>
             </span>
           </h2>
-          <span className="mx-auto mt-[1.1cqw] block h-px w-[54%]" style={divider} />
-          <p
-            className="isc-serif isc-w5 mt-[1cqw] whitespace-nowrap italic"
-            style={{ fontSize: '1.85cqw', lineHeight: 1.4, color: ivory, textShadow: softShadow }}
-          >
-            Một lối ra rõ ràng để bạn nhìn ra vòng lặp, hiểu điều đang vận hành
-            <br />
-            và bắt đầu lựa chọn khác đi.
-          </p>
-        </div>
 
-        {/* 5 bước nằm trực tiếp trên mặt bậc thang */}
-        <ol aria-label="5 bước từ phản ứng sinh tồn đến lựa chọn có ý thức">
-          {steps.map(({ n, title, desc, left, top, width, height, scale }) => (
-            <li
-              key={n}
-              className="absolute flex items-center"
-              style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }}
-            >
-              <span
-                className="isc-serif isc-w5 inline-block"
-                style={{
-                  ...goldGradient,
-                  fontSize: `${3.4 * scale}cqw`,
-                  lineHeight: 1,
-                  filter: 'drop-shadow(0 0 8px rgba(232,185,94,.35))',
-                }}
-              >
-                {n}
-              </span>
-              <div className="min-w-0" style={{ marginLeft: `${1 * scale}cqw` }}>
-                <p
-                  className="isc-serif isc-w6 whitespace-nowrap"
-                  style={{ fontSize: `${2.1 * scale}cqw`, lineHeight: 1.1, letterSpacing: '.05em', color: ivory, textShadow: softShadow }}
-                >
-                  <span style={{ color: gold, marginRight: `${0.55 * scale}cqw` }}>—</span>
-                  {title}
-                </p>
-                <p
-                  className="isc-serif isc-w5 whitespace-nowrap italic"
-                  style={{ marginTop: `${0.2 * scale}cqw`, fontSize: `${1.5 * scale}cqw`, lineHeight: 1.15, color: ivory, opacity: 0.95, textShadow: softShadow }}
-                >
-                  {desc}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-
-        {/* Câu kết */}
-        <div className="absolute text-center" style={{ left: '8%', width: '58%', top: '85.8%' }}>
-          <p
-            className="isc-serif isc-w5 whitespace-nowrap italic"
-            style={{ fontSize: '2.7cqw', lineHeight: 1.2, color: '#F3D98F', textShadow: softShadow }}
-          >
-            Bạn không cần đợi đến khi hết sợ mới bắt đầu sống.
-          </p>
-          <div className="mx-auto mt-[1cqw] flex w-[78%] items-center gap-[1.2cqw]">
-            <span className="h-px flex-1" style={{ background: 'linear-gradient(90deg, transparent, #DFAE4F)' }} />
-            <span style={{ color: gold, fontSize: '1.9cqw', lineHeight: 1 }}>✦</span>
-            <span className="h-px flex-1" style={{ background: 'linear-gradient(90deg, #DFAE4F, transparent)' }} />
+          <div className="mt-5 lg:mt-6">
+            <Rule w="min(760px, 86%)" glow />
           </div>
-        </div>
-      </div>
 
-      {/* ───────── Mobile / tablet ───────── */}
-      <div className="mx-auto overflow-hidden rounded-2xl border border-white/10 lg:hidden" style={{ maxWidth: 720, background: '#100a06' }}>
-        <div className="relative h-[280px] sm:h-[400px]">
-          <img
-            src={backgroundImage}
-            alt="Người phụ nữ quay lưng bước lên những bậc thang hướng về cánh cổng ánh vàng"
-            className="h-full w-full object-cover"
-            style={{ objectPosition: '72% center' }}
-          />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(8,5,3,.02) 30%, #100a06 100%)' }} />
-          <div className="absolute bottom-4 left-4 flex items-center gap-3" style={{ color: gold }}>
-            <svg viewBox="0 0 200 200" className="h-14 w-14" fill="none" aria-hidden>
-              <circle cx="100" cy="100" r="88" stroke="currentColor" strokeWidth="5" />
-              <path d="M100 31 167 147H33L100 31Z" stroke="currentColor" strokeWidth="5" />
-              <circle cx="100" cy="111" r="28" stroke="currentColor" strokeWidth="5" />
-              <circle cx="100" cy="177" r="6" fill="currentColor" />
-            </svg>
-            <span className="isc-serif isc-w6 text-lg leading-tight" style={{ letterSpacing: '.1em' }}>
-              INNER SAFETY
-              <br />
-              METHOD™
-            </span>
-          </div>
-        </div>
+          <p className="sol-serif sol-tag [text-wrap:balance]">Bạn không cần đợi đến khi hết sợ mới bắt đầu sống.</p>
 
-        <div className="px-5 pb-8 pt-2 text-center sm:px-8">
-          <h2 className="isc-sans isc-w7 text-[clamp(26px,6.4vw,38px)] leading-[1.2]">
-            <span className="text-[#F7EBD3]">5 bước từ phản ứng sinh tồn</span>
-            <br />
-            <span className="text-[#F3C65A]">đến lựa chọn có ý thức</span>
-          </h2>
-          <p className="isc-serif isc-w5 mt-4 text-lg italic leading-relaxed text-[#F4EBDD]/90 sm:text-xl">
-            Một lối ra rõ ràng để bạn nhìn ra vòng lặp, hiểu điều đang vận hành và bắt đầu lựa chọn khác đi.
+          <p className="sol-lead mx-auto max-w-[56em] [text-wrap:balance]">
+            Trong 7 ngày, Beyond Fear đưa bạn đi qua một tiến trình giúp bạn nhận ra vòng lặp khi nó bắt đầu, hiểu điều nằm phía dưới và tạo ra một lựa chọn mới.
           </p>
 
-          <ol className="mt-6 space-y-3 text-left">
-            {[...steps].reverse().map(({ n, title, desc }, i) => (
+          {/* 5 bước: thẻ chữ, nối với nhau bằng đường kẻ và chấm vàng */}
+          <ol
+            className="sol-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-7"
+            style={{ ["--sol-gap" as string]: "1.75rem" }}
+            aria-label="5 bước từ phản ứng sinh tồn đến lựa chọn có ý thức"
+          >
+            {steps.map(({ n, title, desc, icon: Icon }) => (
               <li
                 key={n}
-                className="flex items-center gap-4 rounded-lg border border-[#E8B95E]/30 bg-black/30 px-4 py-3"
-                style={{ marginLeft: `${i * 10}px` }}
+                className="sol-card sm:last:col-span-2 sm:last:w-[calc(50%-0.5rem)] sm:last:justify-self-center lg:last:col-span-1 lg:last:w-auto lg:last:justify-self-stretch"
               >
-                <span className="isc-serif isc-w5 text-3xl text-[#E8B95E]">{n}</span>
-                <div>
-                  <p className="isc-serif isc-w6 text-lg tracking-wide text-[#F4EBDD] sm:text-xl">— {title}</p>
-                  <p className="isc-serif isc-w5 text-base italic leading-snug text-[#F4EBDD]/90">{desc}</p>
+                <span aria-hidden="true" className="sol-card-line" />
+                <Icon className="h-9 w-9 lg:h-11 lg:w-11" style={{ color: GOLD }} strokeWidth={1.3} aria-hidden="true" />
+                <div className="sol-sans sol-head">
+                  <span className="sol-n">{n}</span>
+                  <span className="sol-title">{title}</span>
                 </div>
+                <p className="sol-sans sol-desc [text-wrap:balance]">{desc}</p>
+                {n !== "05" && <span aria-hidden="true" className="sol-link" />}
               </li>
             ))}
           </ol>
 
-          <p className="isc-serif isc-w5 mt-7 text-2xl italic leading-snug text-[#F3D98F] sm:text-3xl">
-            Bạn không cần đợi đến khi hết sợ mới bắt đầu sống.
-          </p>
-          <div className="mx-auto mt-3 flex w-3/4 items-center gap-3 text-[#E8B95E]">
-            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#E8B95E]" />
-            <span>✦</span>
-            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#E8B95E]" />
+          {/* Câu kết */}
+          <div className="sol-close-wrap">
+            <Star />
+            <p className="sol-serif sol-close [text-wrap:balance]">
+              Nỗi sợ có thể vẫn xuất hiện. Nhưng bạn vẫn là người cầm lái.
+            </p>
+            <div className="mt-5">
+              <Rule w="min(640px, 80%)" />
+            </div>
           </div>
         </div>
       </div>
