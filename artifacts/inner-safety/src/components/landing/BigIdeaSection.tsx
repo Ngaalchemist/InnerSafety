@@ -53,7 +53,7 @@ function InfinityGlow() {
       viewBox="0 0 1000 220"
       fill="none"
       aria-hidden="true"
-      className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[150%] max-w-none -translate-x-1/2 -translate-y-1/2 lg:w-[135%]"
+      className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[150%] max-w-none -translate-x-1/2 -translate-y-1/2 lg:w-[120%]"
     >
       <defs>
         <linearGradient id="bi-loop-grad" x1="0" y1="0" x2="1" y2="0">
@@ -110,7 +110,7 @@ export function BigIdeaSection() {
       />
 
       <div className="bi-content w-full px-5 py-16 sm:px-10 lg:px-12 lg:py-[1.4em]">
-        <div className="mx-auto max-w-[54em] text-center">
+        <div className="mx-auto max-w-[72em] text-center">
           {/* Eyebrow giống Hero, có đường kẻ hai bên */}
           <div className="flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
             <span aria-hidden="true" className="h-px w-[4em] sm:w-[6em]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}99)` }} />
@@ -123,15 +123,15 @@ export function BigIdeaSection() {
             <span className="bi-gold italic">thiếu kiến thức.</span>
           </h2>
 
-          <div className="mx-auto mt-[1.6em] max-w-[40em]">
-            <p className="bi-body leading-[1.7] text-white/70 [text-wrap:pretty]">
-              Bạn đã đọc. Đã thiền. Đã chữa lành. Đã hiểu về tiềm thức, năng lượng, manifestation.
+          <div className="mx-auto mt-[1.6em] max-w-[40em] lg:max-w-none">
+            <p className="bi-body text-[1.12em] leading-[1.7] text-white/70 [text-wrap:pretty] lg:whitespace-nowrap">
+              Bạn đã đọc. Đã thiền. Đã chữa lành. Đã hiểu rất nhiều về bản thân.
             </p>
-            <p className="bi-body mt-[1.5em] leading-[1.7] text-white/70 [text-wrap:pretty]">
-              Nhưng đến lúc thật sự phải bước tới…
-            </p>
-            <p className="bi-serif mt-[0.4em] text-[1.12em] leading-[1.65] [text-wrap:pretty]" style={{ color: "#F3D98F" }}>
-              bạn vẫn có thể trì hoãn, tự nghi ngờ, kiểm soát, thu mình hoặc quay về điều quen thuộc.
+            <p className="bi-body mt-[1.2em] text-[1.12em] leading-[1.7] text-white/70 [text-wrap:pretty] lg:whitespace-nowrap">
+              Nhưng đến lúc thật sự phải bước tới,{" "}
+              <span className="bi-serif text-[1.05em]" style={{ color: "#F3D98F" }}>
+                bạn vẫn có thể trì hoãn, tự nghi ngờ, kiểm soát, thu mình hoặc quay về điều quen thuộc.
+              </span>
             </p>
           </div>
 
@@ -140,14 +140,11 @@ export function BigIdeaSection() {
           </div>
 
           {/* Câu chốt + vòng vô cực */}
-          <div className="relative mt-[1.6em]">
+          <div className="relative mx-auto mt-[1.6em] max-w-[60em]">
             <InfinityGlow />
             <h3 className="bi-title bi-caps text-[1.5em] leading-[1.25] lg:text-[2.15em]">
               <span className="block lg:whitespace-nowrap">
-                <span className="bi-cream">HIỂU RẤT NHIỀU</span>
-              </span>
-              <span className="block lg:whitespace-nowrap">
-                <span className="bi-cream">KHÔNG CÓ NGHĨA</span>
+                <span className="bi-cream">HIỂU RẤT NHIỀU KHÔNG CÓ NGHĨA</span>
               </span>
               <span className="block lg:whitespace-nowrap">
                 <span className="bi-gold">NHỮNG PHẢN ỨNG CŨ ĐÃ NGỪNG CẦM LÁI.</span>
