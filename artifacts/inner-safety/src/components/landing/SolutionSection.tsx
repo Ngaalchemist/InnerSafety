@@ -20,11 +20,11 @@ const BODY_FONT = "'Be Vietnam Pro', sans-serif";
 const DISPLAY_FONT = "'Playfair Display', Georgia, serif";
 
 const steps = [
-  { icon: Eye, num: '01', title: 'Nhận biết', text: 'Nhận diện những phản ứng sinh tồn quen thuộc.' },
-  { icon: Search, num: '02', title: 'Thấu hiểu', text: 'Khám phá cảm xúc, nhu cầu và niềm tin phía sau.' },
-  { icon: RefreshCw, num: '03', title: 'Thay đổi', text: 'Nhìn lại niềm tin cũ và thử nghiệm góc nhìn mới.' },
-  { icon: Heart, num: '04', title: 'Kết nối', text: 'Trở về với giá trị và điều mình thật sự muốn.' },
-  { icon: Footprints, num: '05', title: 'Bước tới', text: 'Biến nhận thức mới thành hành động cụ thể.' },
+  { icon: Eye, num: '01', title: 'NHẬN BIẾT', from: 'Phản ứng tự động', to: 'Nhìn thấy điều đang xảy ra' },
+  { icon: Search, num: '02', title: 'THẤU HIỂU', from: 'Tự trách', to: 'Hiểu điều bên trong đang cố bảo vệ' },
+  { icon: RefreshCw, num: '03', title: 'TRỞ VỀ GỐC RỄ', from: 'Luật cũ', to: 'Nhìn ra điều vẫn đang vận hành' },
+  { icon: Heart, num: '04', title: 'LỰA CHỌN LẠI', from: 'Phản ứng quen thuộc', to: 'Cách sống mới' },
+  { icon: Footprints, num: '05', title: 'BƯỚC TỚI', from: 'Hiểu mình', to: 'Hành động ngoài đời' },
 ];
 
 const tools = [
@@ -48,25 +48,27 @@ export function SolutionSection() {
           <p className="mb-6 text-sm font-medium uppercase tracking-[0.4em] text-[#E6BE6A] sm:text-base">
             INNER SAFETY METHOD™
           </p>
-          <h2 className="mx-auto max-w-4xl text-4xl font-bold leading-[1.25] sm:text-5xl lg:text-[56px]">
+          <h2 className="mx-auto max-w-5xl text-4xl font-bold leading-[1.2] sm:text-6xl lg:text-[68px]">
             5 bước từ phản ứng sinh tồn
             <br />
             <span className="text-[#E6BE6A]">đến lựa chọn có ý thức</span>
           </h2>
-          <p className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed sm:text-xl">
-            Thay vì chỉ cố thay đổi hành vi trên bề mặt, Inner Safety Method™ giúp bạn nhìn lại những khuôn mẫu đang ảnh
-            hưởng đến cách mình sống.
+          <p
+            className="mx-auto mt-10 max-w-3xl text-2xl font-medium leading-snug sm:text-3xl"
+            style={{ textWrap: 'balance' }}
+          >
+            Bạn không cần đợi đến khi hết sợ mới bắt đầu sống.
           </p>
         </div>
 
         {/* ── Ảnh + 5 bước ── */}
         <div className="mt-14 border-t border-white/15 pt-12">
-          <div className="grid gap-10 md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] md:gap-14">
+          <div className="grid gap-10 md:grid-cols-[minmax(0,0.33fr)_minmax(0,0.67fr)] md:gap-14">
             <div className="overflow-hidden rounded-[20px] border border-white/10">
               <img
                 src={mazeImage}
                 alt="Một người bước đi trên lối mòn trong mê cung bụi cây hướng về cánh cổng ánh vàng"
-                className="h-full max-h-[460px] w-full object-cover md:max-h-none md:min-h-[520px]"
+                className="h-full max-h-[360px] w-full object-cover md:max-h-none md:min-h-[440px]"
                 style={{ objectPosition: '50% 60%' }}
               />
             </div>
@@ -78,10 +80,14 @@ export function SolutionSection() {
                     <s.icon aria-hidden className="h-6 w-6" strokeWidth={1.5} />
                   </span>
                   <div>
-                    <p className="text-2xl font-semibold leading-tight text-[#E6BE6A] sm:text-3xl">
+                    <p className="text-2xl font-semibold leading-tight tracking-[0.02em] text-[#E6BE6A] sm:text-3xl">
                       {s.num} — {s.title}
                     </p>
-                    <p className="mt-2 text-base leading-snug sm:text-lg">{s.text}</p>
+                    <p className="mt-2 text-base leading-snug sm:text-lg">
+                      <span className="text-[#F3ECE0]/60">{s.from}</span>
+                      <span aria-hidden className="mx-2 text-[#E6BE6A]">→</span>
+                      <span className="font-medium">{s.to}</span>
+                    </p>
                   </div>
                 </li>
               ))}
