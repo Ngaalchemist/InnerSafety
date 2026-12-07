@@ -41,8 +41,8 @@ const css = `
   .sol-root {
     font-family: 'Be Vietnam Pro', sans-serif;
     background:
-      radial-gradient(55% 38% at 50% 8%, rgba(110,50,160,.3), transparent 72%),
-      radial-gradient(50% 30% at 50% 100%, rgba(110,50,160,.18), transparent 72%);
+      radial-gradient(55% 38% at 50% 30%, rgba(110,50,160,.18), transparent 72%),
+      radial-gradient(50% 30% at 50% 76%, rgba(110,50,160,.1), transparent 72%);
   }
   .sol-root .sol-sans, .sol-root .sol-sans span { font-family: 'Be Vietnam Pro', sans-serif !important; }
   .sol-root .sol-serif, .sol-root .sol-serif span { font-family: 'Source Serif 4', Georgia, serif !important; }

@@ -22,7 +22,7 @@ const GOLD = '#F5C560';
 const css = `
   .rc-section {
     background:
-      radial-gradient(45% 40% at 85% 5%, rgba(110,50,160,.3), transparent 70%);
+      radial-gradient(45% 40% at 85% 30%, rgba(110,50,160,.18), transparent 70%);
   }
   .rc-section, .rc-section p { font-family: 'Be Vietnam Pro', sans-serif; }
   .rc-section h2 { font-family: 'Be Vietnam Pro', sans-serif !important; font-weight: 700 !important; letter-spacing: -0.01em; }

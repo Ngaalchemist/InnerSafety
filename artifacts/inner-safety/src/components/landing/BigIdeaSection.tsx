@@ -226,7 +226,7 @@ export function BigIdeaSection() {
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10"
-        style={{ background: "radial-gradient(60% 52% at 50% 46%, rgba(110,50,160,.3), transparent 72%)" }}
+        style={{ background: "radial-gradient(60% 52% at 50% 46%, rgba(110,50,160,.2), transparent 72%)" }}
       />
 
       <div className="bi-content bi-pad w-full px-5 py-16 sm:px-10 lg:px-12">

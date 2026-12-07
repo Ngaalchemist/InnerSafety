@@ -57,8 +57,8 @@ const cards = [
 const css = `
   .ps-section {
     background:
-      radial-gradient(60% 35% at 80% 0%, rgba(120,60,150,.28), transparent 70%),
-      radial-gradient(50% 40% at 0% 100%, rgba(90,40,120,.22), transparent 70%);
+      radial-gradient(60% 35% at 80% 30%, rgba(120,60,150,.16), transparent 70%),
+      radial-gradient(50% 40% at 5% 68%, rgba(90,40,120,.12), transparent 70%);
   }
   .ps-section, .ps-section p { font-family: 'Be Vietnam Pro', sans-serif; }
   .ps-section h2, .ps-section h3 { font-family: 'Be Vietnam Pro', sans-serif !important; letter-spacing: -0.01em; }
