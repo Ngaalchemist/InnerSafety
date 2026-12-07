@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import type { Variants } from "framer-motion";
+import { useEffect } from "react";
+import { motion, MotionConfig } from "framer-motion";
 
 // Cùng hệ font và màu với Hero: Be Vietnam Pro + Source Serif 4, vàng #F5C560, nền #0D0916.
 // ID riêng + đủ trọng lượng (kể cả chữ nghiêng thật cho Be Vietnam Pro), để không phụ thuộc link font mà Hero đã nạp.
@@ -18,8 +17,18 @@ function useHeroFonts() {
 }
 
 const GOLD = "#F5C560";
-const INK = "#0D0916";
+
+// Chuyển động: chậm, nhẹ, chỉ opacity/transform; tự tắt khi người dùng bật "giảm chuyển động".
 const EASE = [0.22, 1, 0.36, 1] as const;
+const inView = { once: true, margin: "0px 0px -12% 0px" };
+const rv = (delay = 0, y = 18) => ({
+  initial: { opacity: 0, y },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: inView,
+  transition: { duration: 0.9, delay, ease: EASE },
+});
+const listV = { hidden: {}, show: { transition: { staggerChildren: 0.09 } } };
+const itemV = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } };
 
 const symptoms = ["Trì hoãn", "Tự nghi ngờ", "Kiểm soát", "Làm hài lòng", "Thu mình", "Quay về điều quen thuộc"];
 
@@ -27,7 +36,7 @@ const symptoms = ["Trì hoãn", "Tự nghi ngờ", "Kiểm soát", "Làm hài l�
 // bám nhịp: hook → thở → body → thở lớn → insight → thở lớn → reveal.
 // !important ở font-family/weight để CSS chung của web không ghi đè (giống Hero).
 const css = `
-  .bi-section { font-family: 'Be Vietnam Pro', sans-serif; background: ${INK}; }
+  .bi-section { font-family: 'Be Vietnam Pro', sans-serif; }
   .bi-section p { font-family: 'Be Vietnam Pro', sans-serif !important; font-weight: 300; }
   .bi-section p.bi-body { font-weight: 400; }
   .bi-section .bi-display,
@@ -49,6 +58,11 @@ const css = `
   .bi-champ { background-image: linear-gradient(180deg, #FFF6E0 0%, #F4DDA6 100%); }
 
   .bi-content { font-size: 16px; }
+
+  /* Vòng vô cực "thở" rất chậm */
+  @keyframes bi-breathe { from { opacity: .55; transform: scale(.985); } to { opacity: 1; transform: scale(1.02); } }
+  .bi-breathe { transform-box: fill-box; transform-origin: center; animation: bi-breathe 7s ease-in-out infinite alternate; }
+  @media (prefers-reduced-motion: reduce) { .bi-breathe { animation: none; } }
 
   /* Eyebrow */
   .bi-section .bi-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.22em; color: rgba(245,197,96,.82); }
@@ -74,11 +88,6 @@ const css = `
   /* Câu kết */
   .bi-section .bi-close-wrap { margin-top: 30px; max-width: 840px; }
 
-  /* Vòng vô cực "thở": sáng mờ luân phiên, rất chậm */
-  .bi-section .bi-loop-g { transform-box: fill-box; transform-origin: center; animation: bi-loop-breathe 9s ease-in-out infinite alternate; }
-  @keyframes bi-loop-breathe { from { opacity: .45; transform: scale(.97); } to { opacity: 1; transform: scale(1.04); } }
-  @media (prefers-reduced-motion: reduce) { .bi-section .bi-loop-g { animation: none; } }
-
   @media (min-width: 1024px) {
     .bi-content { font-size: clamp(14px, 1.1vw, 18px); }
     .bi-section .bi-eyebrow { font-size: clamp(12px, 0.9vw, 14px); }
@@ -99,65 +108,6 @@ const css = `
     .bi-section .bi-pad { padding-top: clamp(110px, 8.5vw, 140px); padding-bottom: clamp(110px, 8.5vw, 140px); }
   }
 `;
-
-/** Trên desktop section vừa một màn hình nên các nhóm hiện nối tiếp nhau bằng độ trễ;
- *  trên mobile section dài hơn màn hình nên mỗi nhóm hiện ngay khi cuộn tới (không chờ). */
-function useIsDesktop() {
-  const [desktop, setDesktop] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const on = () => setDesktop(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  return desktop;
-}
-
-function useMotionKit() {
-  const reduce = !!useReducedMotion();
-  const desktop = useIsDesktop();
-  return useMemo(() => {
-    const group = (delay: number, stagger: number): Variants => ({
-      hidden: {},
-      show: {
-        transition: {
-          delayChildren: !reduce && desktop ? delay : 0,
-          staggerChildren: reduce ? 0 : stagger,
-        },
-      },
-    });
-    const fadeUp: Variants = {
-      hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 18 },
-      show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.8, ease: EASE } },
-    };
-    const pillList: Variants = {
-      hidden: {},
-      show: { transition: { delayChildren: reduce ? 0 : 0.15, staggerChildren: reduce ? 0 : 0.09 } },
-    };
-    const pill: Variants = {
-      hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 10, scale: 0.96 },
-      show: { opacity: 1, y: 0, scale: 1, transition: { duration: reduce ? 0 : 0.6, ease: EASE } },
-    };
-    // "SINH TỒN CHẠY NGẦM": hiện từ hơi mờ, phóng nhẹ về đúng cỡ
-    const reveal: Variants = {
-      hidden: reduce ? { opacity: 1 } : { opacity: 0, scale: 0.96, filter: "blur(4px)" },
-      show: {
-        opacity: 1,
-        scale: 1,
-        filter: "blur(0px)",
-        transitionEnd: { filter: "none" },
-        transition: { duration: reduce ? 0 : 0.75, ease: EASE },
-      },
-    };
-    // Đường kẻ vàng kéo ra từ giữa
-    const rule: Variants = {
-      hidden: reduce ? { opacity: 1 } : { opacity: 0, scaleX: 0 },
-      show: { opacity: 1, scaleX: 1, transition: { duration: reduce ? 0 : 0.9, ease: EASE } },
-    };
-    return { group, fadeUp, pillList, pill, reveal, rule };
-  }, [reduce, desktop]);
-}
 
 /** Vòng vô cực phát sáng phía sau câu chốt: hai lớp mờ, không có nét sắc, vùng giao nhau ở giữa được làm mờ để chữ luôn nổi rõ. */
 function InfinityGlow() {
@@ -194,11 +144,9 @@ function InfinityGlow() {
           <rect x="0" y="-40" width="1000" height="300" fill="url(#bi-loop-fade)" />
         </mask>
       </defs>
-      <g className="bi-loop-g">
-        <g mask="url(#bi-loop-mask)">
-          <path d={d} stroke="url(#bi-loop-grad)" strokeWidth="22" strokeOpacity="0.2" filter="url(#bi-loop-blur-wide)" />
-          <path d={d} stroke="url(#bi-loop-grad)" strokeWidth="3" strokeOpacity="0.3" filter="url(#bi-loop-blur-soft)" />
-        </g>
+      <g mask="url(#bi-loop-mask)" className="bi-breathe">
+        <path d={d} stroke="url(#bi-loop-grad)" strokeWidth="22" strokeOpacity="0.2" filter="url(#bi-loop-blur-wide)" />
+        <path d={d} stroke="url(#bi-loop-grad)" strokeWidth="3" strokeOpacity="0.3" filter="url(#bi-loop-blur-soft)" />
       </g>
     </svg>
   );
@@ -216,76 +164,74 @@ function Ornament() {
 
 export function BigIdeaSection() {
   useHeroFonts();
-  const k = useMotionKit();
-  const vp = { once: true, amount: 0.2 } as const;
-
   return (
-    <section className="bi-section relative isolate flex w-full flex-col items-center overflow-hidden text-white lg:min-h-[100svh] lg:justify-center">
-      <style>{css}</style>
+    <MotionConfig reducedMotion="user">
+      <section className="bi-section relative isolate flex w-full flex-col items-center overflow-hidden text-white lg:min-h-[100svh] lg:justify-center">
+        <style>{css}</style>
 
-      {/* Nền tím phát sáng ở giữa */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10"
-        style={{ background: "radial-gradient(60% 52% at 50% 46%, rgba(110,50,160,.3), transparent 72%)" }}
-      />
+        {/* Nền tím phát sáng ở giữa */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10"
+          style={{ background: "radial-gradient(60% 52% at 50% 46%, rgba(110,50,160,.3), transparent 72%)" }}
+        />
 
-      <div className="bi-content bi-pad w-full px-5 py-16 sm:px-10 lg:px-12">
-        <div className="mx-auto max-w-[1240px] text-center">
-          {/* Nhóm 1: hook → body */}
-          <motion.div variants={k.group(0, 0.18)} initial="hidden" whileInView="show" viewport={vp}>
+        <div className="bi-content bi-pad w-full px-5 py-16 sm:px-10 lg:px-12">
+          <div className="mx-auto max-w-[1240px] text-center">
             {/* Eyebrow có đường kẻ hai bên */}
-            <motion.div variants={k.fadeUp} className="flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
+            <motion.div {...rv(0, 10)} className="flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
               <span aria-hidden="true" className="h-px w-[4em] sm:w-[6em]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}99)` }} />
               <span className="bi-eyebrow uppercase">BEYOND FEAR™</span>
               <span aria-hidden="true" className="h-px w-[4em] sm:w-[6em]" style={{ background: `linear-gradient(90deg, ${GOLD}99, transparent)` }} />
             </motion.div>
 
             {/* Hook */}
-            <motion.h2 variants={k.fadeUp} className="bi-display bi-hook">
+            <motion.h2 {...rv(0.12)} className="bi-display bi-hook">
               <span className="bi-cream">Bạn không </span>
               <span className="bi-gold italic">thiếu kiến thức.</span>
             </motion.h2>
 
             {/* Nghịch lý: body rộng tối đa ~1050px, 1 dòng mỗi câu trên desktop */}
-            <motion.div variants={k.fadeUp} className="mx-auto max-w-[40em] lg:max-w-[1100px]">
-              <p className="bi-body bi-copy bi-b1 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
+            <div className="mx-auto max-w-[40em] lg:max-w-[1100px]">
+              <motion.p {...rv(0.3)} className="bi-body bi-copy bi-b1 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
                 Bạn đã đọc. Đã thiền. Đã chữa lành. Đã hiểu rất nhiều về bản thân.
-              </p>
-              <p className="bi-body bi-copy bi-b2 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
+              </motion.p>
+              <motion.p {...rv(0.48)} className="bi-body bi-copy bi-b2 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
                 Nhưng đến lúc thật sự phải bước tới,{" "}
                 <span className="bi-serif" style={{ color: "#F3D98F" }}>
                   bạn vẫn có thể trì hoãn, tự nghi ngờ, kiểm soát, thu mình hoặc quay về điều quen thuộc.
                 </span>
-              </p>
-            </motion.div>
+              </motion.p>
+            </div>
 
-            <motion.div variants={k.fadeUp} className="bi-orn">
+            <motion.div {...rv(0.6, 8)} className="bi-orn">
               <Ornament />
             </motion.div>
-          </motion.div>
 
-          {/* Nhóm 2: câu chốt + 6 pill (hiện lần lượt từng cái) */}
-          <motion.div variants={k.group(0.5, 0.16)} initial="hidden" whileInView="show" viewport={vp}>
-            <motion.div variants={k.fadeUp} className="bi-stmt relative mx-auto max-w-[1100px]">
+            {/* Câu chốt + vòng vô cực: hai dòng hiện lần lượt */}
+            <div className="bi-stmt relative mx-auto max-w-[1100px]">
               <InfinityGlow />
               <h3 className="bi-display">
-                <span className="bi-st1 block lg:whitespace-nowrap">
+                <motion.span {...rv(0, 14)} className="bi-st1 block lg:whitespace-nowrap">
                   <span className="bi-cream">HIỂU RẤT NHIỀU KHÔNG CÓ NGHĨA</span>
-                </span>
-                <span className="bi-st2 block lg:whitespace-nowrap">
+                </motion.span>
+                <motion.span {...rv(0.2, 14)} className="bi-st2 block lg:whitespace-nowrap">
                   <span className="bi-champ">NHỮNG PHẢN ỨNG CŨ ĐÃ NGỪNG CẦM LÁI.</span>
-                </span>
+                </motion.span>
               </h3>
-            </motion.div>
+            </div>
 
+            {/* 6 biểu hiện: hiện lần lượt từng pill */}
             <motion.ul
-              variants={k.pillList}
+              variants={listV}
+              initial="hidden"
+              whileInView="show"
+              viewport={inView}
               aria-label="Những biểu hiện của sinh tồn chạy ngầm"
               className="bi-pills flex flex-wrap items-center justify-center gap-x-[0.9em] gap-y-[0.7em]"
             >
               {symptoms.map((s, i) => (
-                <motion.li key={s} variants={k.pill} className="flex items-center gap-[0.9em]">
+                <motion.li variants={itemV} key={s} className="flex items-center gap-[0.9em]">
                   <span
                     className="rounded-full border px-[1.1em] py-[0.5em] text-[0.74em] font-medium uppercase tracking-[0.14em] text-white/90"
                     style={{ borderColor: `${GOLD}66` }}
@@ -298,21 +244,29 @@ export function BigIdeaSection() {
                 </motion.li>
               ))}
             </motion.ul>
-          </motion.div>
 
-          {/* Nhóm 3: đặt tên khái niệm → đường kẻ kéo ra → câu kết */}
-          <motion.div variants={k.group(0.6, 0.22)} initial="hidden" whileInView="show" viewport={vp}>
-            <motion.div variants={k.fadeUp} className="bi-intro-wrap flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
+            {/* Đặt tên khái niệm: lead-in nhỏ, reveal lớn nhất section */}
+            <motion.div {...rv(0, 10)} className="bi-intro-wrap flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
               <span aria-hidden="true" className="h-px w-[3em] sm:w-[5em]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}66)` }} />
               <span className="bi-serif bi-intro">Tôi gọi đó là</span>
               <span aria-hidden="true" className="h-px w-[3em] sm:w-[5em]" style={{ background: `linear-gradient(90deg, ${GOLD}66, transparent)` }} />
             </motion.div>
 
-            <motion.p variants={k.reveal} className="bi-reveal">
+            {/* Reveal: hiện từ hơi mờ và phóng nhẹ về đúng cỡ */}
+            <motion.p
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={inView}
+              transition={{ duration: 1.1, delay: 0.15, ease: EASE }}
+              className="bi-reveal"
+            >
               <span className="bi-gold">SINH TỒN CHẠY NGẦM</span>
             </motion.p>
             <motion.div
-              variants={k.rule}
+              initial={{ scaleX: 0, opacity: 0 }}
+              whileInView={{ scaleX: 1, opacity: 1 }}
+              viewport={inView}
+              transition={{ duration: 1, delay: 0.55, ease: EASE }}
               aria-hidden="true"
               className="bi-rule mx-auto h-px w-[min(34em,90%)]"
               style={{
@@ -321,7 +275,7 @@ export function BigIdeaSection() {
               }}
             />
 
-            <motion.div variants={k.fadeUp} className="bi-close-wrap mx-auto">
+            <motion.div {...rv(0.2)} className="bi-close-wrap mx-auto">
               <p className="bi-body bi-copy text-white/75 [text-wrap:pretty]">
                 Có thể vấn đề không phải bạn cần học thêm.
               </p>
@@ -329,9 +283,9 @@ export function BigIdeaSection() {
                 Có thể bạn cần nhìn rõ điều gì vẫn đang âm thầm quyết định thay mình.
               </p>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </MotionConfig>
   );
 }

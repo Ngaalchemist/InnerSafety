@@ -58,7 +58,8 @@ const facts = [
 const heroCss = `
   .bf-title, .bf-lead { font-family: 'Source Serif 4', 'Source Serif 4 Variable', Georgia, serif !important; }
   .bf-title { font-weight: 600 !important; }
-  .bf-bg { position: absolute; left: 0; right: 0; top: 0; height: 400px; overflow: hidden; }
+  .bf-bg { position: absolute; left: 0; right: 0; top: 0; height: 400px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); }
   .bf-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 80% center;
     transform-origin: 72% 50%; will-change: transform; animation: bf-zoom 24s ease-in-out infinite alternate; }
   /* Quầng sáng sau bộ não, chỉ hiện trên desktop */
@@ -66,19 +67,13 @@ const heroCss = `
   @keyframes bf-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
   @keyframes bf-breathe { from { opacity: .35; transform: scale(.94); } to { opacity: .9; transform: scale(1.08); } }
   @media (prefers-reduced-motion: reduce) { .bf-bg img, .bf-glow { animation: none !important; } }
-  /* Ánh sáng quét ngang nút Đăng ký ngay: quét một lần rồi nghỉ, lặp lại thỉnh thoảng */
-  .bf-shine { position: relative; overflow: hidden; isolation: isolate; }
-  .bf-shine::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
-    transform: translateX(-160%) skewX(-18deg); animation: bf-shine 7s ease-in-out 2.5s infinite; }
-  @keyframes bf-shine { 0% { transform: translateX(-160%) skewX(-18deg); } 22%, 100% { transform: translateX(380%) skewX(-18deg); } }
-  @media (prefers-reduced-motion: reduce) { .bf-shine::after { animation: none; display: none; } }
   .bf-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, #0D0916 100%); }
   @media (min-width: 1024px) {
     .bf-glow { display: block; position: absolute; right: 3%; top: 20%; width: 34%; height: 60%; pointer-events: none;
       background: radial-gradient(closest-side, rgba(255,170,60,.38), rgba(255,140,40,.12) 55%, transparent 75%);
       mix-blend-mode: screen; animation: bf-breathe 7s ease-in-out infinite alternate; }
-    .bf-bg { top: 52px; height: calc(100% - 52px); }
+    .bf-bg { top: 52px; height: calc(100% - 52px);
+      -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 80%, transparent 100%); }
     .bf-bg img { position: absolute; right: 0; top: 0; width: auto; max-width: none; height: 100%;
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
     .bf-bg::after { background: linear-gradient(180deg, transparent 85%, #0D0916 100%); }
@@ -94,7 +89,7 @@ export function Hero() {
 
   return (
     // overflow-clip (thay cho overflow-hidden) để thanh menu sticky hoạt động
-    <section className="relative flex flex-col overflow-clip lg:min-h-[100svh]" style={{ backgroundColor: INK }}>
+    <section className="relative flex flex-col overflow-clip lg:min-h-[100svh]">
       {/* Ảnh nền */}
       <style>{heroCss}</style>
       <div className="bf-bg" aria-hidden="true">
@@ -200,7 +195,7 @@ export function Hero() {
             >
               <button
                 onClick={scrollToCTA}
-                className="bf-shine group inline-flex items-center justify-center gap-3 rounded-full px-12 py-4 text-base sm:text-lg font-bold transition-transform hover:scale-[1.03]"
+                className="group inline-flex items-center justify-center gap-3 rounded-full px-12 py-4 text-base sm:text-lg font-bold transition-transform hover:scale-[1.03]"
                 style={{ background: BUTTON_BG, color: INK, boxShadow: '0 0 28px rgba(245,197,96,0.4)' }}
                 data-testid="button-hero-cta"
               >
