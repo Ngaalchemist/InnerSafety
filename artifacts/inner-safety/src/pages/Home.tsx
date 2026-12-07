@@ -13,6 +13,7 @@ import { CheckoutSection } from '@/components/landing/CheckoutSection';
 import { Footer } from '@/components/landing/Footer';
 import { InlineCTA } from '@/components/landing/InlineCTA';
 import { PageAmbient } from '@/components/landing/PageAmbient';
+import { SectionBridge } from '@/components/landing/SectionBridge';
 import { StickyCTA } from '@/components/landing/StickyCTA';
 export default function Home() {
   return (
@@ -20,9 +21,13 @@ export default function Home() {
       <PageAmbient />
       <Hero />
       <BigIdeaSection />
+      <SectionBridge align="right" />
       <ProblemSection />
+      <SectionBridge align="left" />
       <RootCauseSection />
+      <SectionBridge />
       <SolutionSection />
+      <SectionBridge align="right" />
       <CurriculumSection />
       <IncludedSection />
       <InlineCTA
