@@ -113,7 +113,7 @@ const css = `
     .sol-root .sol-h2 { font-size: calc(var(--b) * 2.75); margin-top: calc(var(--b) * 1.2); }
     .sol-root .sol-tag { font-size: calc(var(--b) * 1.5); margin-top: calc(var(--b) * 1.3); }
     .sol-root .sol-lead { font-size: calc(var(--b) * 0.98); margin-top: calc(var(--b) * 0.8); }
-    .sol-root .sol-grid { margin-top: calc(var(--b) * 2.2); }
+    .sol-root .sol-grid { margin-top: calc(var(--b) * 3.2); }
     .sol-root .sol-card { padding: calc(var(--b) * 1.2) calc(var(--b) * 0.8) calc(var(--b) * 1.1); }
     .sol-root .sol-icon { width: calc(var(--b) * 2.4); height: calc(var(--b) * 2.4); }
     .sol-root .sol-head { margin-top: calc(var(--b) * 0.8); gap: 0.5em; }
@@ -127,8 +127,8 @@ const css = `
       animation-delay: calc(${LIGHT_START}s + var(--i) * ${LIGHT_STEP}s + .6s);
     }
     .sol-root .sol-close { font-size: calc(var(--b) * 2.1); margin-top: calc(var(--b) * 0.9); }
-    .sol-root .sol-close-wrap { margin-top: calc(var(--b) * 2.6); }
-    .sol-root .sol-pad { padding-top: calc(var(--b) * 2.8); padding-bottom: calc(var(--b) * 2.8); }
+    .sol-root .sol-close-wrap { margin-top: calc(var(--b) * 3.6); }
+    .sol-root .sol-pad { padding-top: clamp(96px, 8vw, 150px); padding-bottom: clamp(96px, 8vw, 150px); }
   }
 `;
 
@@ -158,8 +158,8 @@ function useMotionKit() {
       },
     });
     const fadeUp: Variants = {
-      hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 18 },
-      show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.8, ease: EASE } },
+      hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 26 },
+      show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.95, ease: EASE } },
     };
     const card: Variants = {
       hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 22 },
@@ -213,10 +213,10 @@ export function SolutionSection() {
     <section className="sol-root relative isolate w-full overflow-hidden text-white">
       <style>{css}</style>
 
-      <div className="sol-pad px-5 py-16 sm:px-10 lg:px-12">
+      <div className="sol-pad px-5 py-20 sm:px-10 lg:px-12">
         <div className="mx-auto max-w-[1240px] text-center">
           {/* Nhóm đầu: tên phương pháp → tiêu đề → lời dẫn */}
-          <motion.div variants={k.group(0, 0.12)} initial="hidden" whileInView="show" viewport={vp}>
+          <motion.div variants={k.group(0, 0.3)} initial="hidden" whileInView="show" viewport={vp}>
             <motion.div variants={k.fadeUp} className="flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
               <span aria-hidden="true" className="h-px w-10 sm:w-24 lg:w-32" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}99)` }} />
               <span className="sol-sans sol-eyebrow">INNER SAFETY METHOD™</span>

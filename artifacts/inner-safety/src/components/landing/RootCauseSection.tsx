@@ -72,8 +72,8 @@ function useMotionKit(reduce: boolean) {
     },
   });
   const fadeUp = {
-    hidden: { opacity: 0, y: reduce ? 0 : 22 },
-    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0.01 : 0.75, ease: EASE } },
+    hidden: { opacity: 0, y: reduce ? 0 : 28 },
+    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0.01 : 0.9, ease: EASE } },
   };
   const rule = {
     hidden: { scaleX: reduce ? 1 : 0, opacity: reduce ? 1 : 0 },
@@ -88,14 +88,14 @@ export function RootCauseSection() {
   const { group, fadeUp, rule } = useMotionKit(reduce);
 
   return (
-    <section className="rc-section relative overflow-hidden px-5 py-14 text-[#F6EFE6] sm:px-10 lg:px-12 lg:py-16">
+    <section className="rc-section relative overflow-hidden px-5 py-20 text-[#F6EFE6] sm:px-10 sm:py-24 lg:px-12 lg:py-[clamp(96px,8.5vw,150px)]">
       <style>{css}</style>
 
       <div className="rc-wrap mx-auto max-w-[1274px]">
         <div className="rc-body">
           <div className="grid items-start gap-10 lg:grid-cols-[44fr_56fr] lg:gap-0">
             {/* ── Cột chữ ── */}
-            <motion.div {...group(0, 0.16)} className="lg:pt-[1.2em] lg:pr-[1.5em]">
+            <motion.div {...group(0, 0.3)} className="lg:pt-[1.2em] lg:pr-[1.5em]">
               <motion.div variants={fadeUp} className="flex items-center gap-[1.4em]">
                 <p className="text-[0.82em] font-semibold uppercase tracking-[0.2em]" style={{ color: GOLD }}>
                   Gốc rễ của vòng lặp sinh tồn
@@ -123,7 +123,7 @@ export function RootCauseSection() {
             </motion.div>
 
             {/* ── Cột ảnh + hai nhãn ── */}
-            <motion.div {...group(0.25, 0.5)} className="">
+            <motion.div {...group(0.5, 0.7)} className="">
               <motion.div
                 variants={{
                   hidden: { opacity: 0, scale: reduce ? 1 : 1.05 },
@@ -155,7 +155,7 @@ export function RootCauseSection() {
           </div>
 
           {/* ── Câu kết ── */}
-          <motion.div {...group(0, 0.2)} className="mt-[3em] flex items-center gap-[1.5em]">
+          <motion.div {...group(0.15, 0.4)} className="mt-[4.5em] flex items-center gap-[1.5em]">
             <motion.span variants={rule} aria-hidden="true" className="hidden h-px flex-1 origin-right lg:block" style={{ background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
             <motion.p variants={fadeUp} className="text-center text-[1em] italic leading-[1.6] text-white/90 lg:whitespace-nowrap">
               Thay vì chỉ cố thay đổi những gì diễn ra trên bề mặt, Beyond Fear hướng bạn nhìn lại những khuôn mẫu nằm bên dưới.

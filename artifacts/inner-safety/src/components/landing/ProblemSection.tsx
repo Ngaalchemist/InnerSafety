@@ -87,7 +87,7 @@ const css = `
       linear-gradient(180deg, #FFE08A 0%, #E9A93A 100%);
     background-size: 260% 100%, 100% 100%;
     background-repeat: no-repeat;
-    animation: ps-sweep 1.8s ease-out 0.3s 1 both;
+    animation: ps-sweep 1.8s ease-out 1.2s 1 both;
   }
   @keyframes ps-sweep { from { background-position: 100% 0, 0 0; } to { background-position: 0% 0, 0 0; } }
   @media (prefers-reduced-motion: reduce) {
@@ -100,6 +100,8 @@ const css = `
     background: linear-gradient(180deg, transparent, #1B0F1E);
   }
 `;
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -132,34 +134,42 @@ export function ProblemSection() {
   const cols = useColumns();
   const [swept, setSwept] = useState(false);
 
+  // Mỗi khối hiện riêng, theo thứ tự đọc: tiêu đề → đoạn mở → từng thẻ → từng câu kết
+  const rv = (delay = 0, y = 26) => ({
+    initial: { opacity: 0, y: reduce ? 0 : y },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.2 },
+    transition: { duration: reduce ? 0.01 : 0.9, delay: reduce ? 0 : delay, ease: EASE },
+  });
+
   return (
-    <section className="ps-section relative px-5 py-14 text-[#F6EFE6] sm:px-10 lg:px-12 lg:py-16">
+    <section className="ps-section relative px-5 py-20 text-[#F6EFE6] sm:px-10 sm:py-24 lg:px-12 lg:py-[clamp(96px,8.5vw,150px)]">
       <style>{css}</style>
 
       <div className="ps-wrap mx-auto max-w-[1274px]">
         <div className="ps-body">
-          <motion.div {...reveal}>
-            <h2 className="text-[2.1em] font-bold leading-[1.22] lg:text-[3.1em]">
+          <div>
+            <motion.h2 {...rv(0)} className="text-[2.1em] font-bold leading-[1.22] lg:text-[3.1em]">
               <span className="lg:block">
                 <span className="ps-cream">Khi chế độ sinh tồn trở thành </span>
               </span>
               <span className="lg:block">
                 <span className="ps-gold">một cách sống</span>
               </span>
-            </h2>
-            <p className="mt-[0.8em] text-[1.1em] leading-[1.5] text-white/90 lg:text-justify [text-align-last:left] [text-wrap:pretty]">
+            </motion.h2>
+            <motion.p {...rv(0.5)} className="mt-[1.1em] text-[1.1em] leading-[1.5] text-white/90 lg:text-justify [text-align-last:left] [text-wrap:pretty]">
               Không phải lúc nào sự mắc kẹt cũng trông giống một cuộc khủng hoảng. Đôi khi, nó xuất hiện ngay trong những cách rất quen thuộc mà ta làm việc, kết nối và đưa ra lựa chọn mỗi ngày.
-            </p>
-          </motion.div>
+            </motion.p>
+          </div>
 
-          <ol className="mt-[1.9em] grid grid-cols-1 gap-[0.9em] sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-[3.2em] grid grid-cols-1 gap-[1.3em] sm:grid-cols-2 lg:grid-cols-3 lg:gap-[1.7em]">
             {cards.map((card, i) => (
               <motion.li
                 {...reveal}
                 whileInView={{
                   opacity: 1,
                   y: 0,
-                  transition: { duration: 0.7, delay: reduce ? 0 : (i % cols) * 0.12 },
+                  transition: { duration: 0.7, delay: reduce ? 0 : (i % cols) * 0.2 },
                 }}
                 whileHover={reduce ? undefined : { y: -4, transition: { duration: 0.25 } }}
                 key={card.title}
@@ -169,14 +179,14 @@ export function ProblemSection() {
                 <div className="ps-fade relative aspect-[409/226]">
                   <img src={card.img} alt="" loading="lazy" className="ps-img h-full w-full object-cover" />
                 </div>
-                <div className="px-[1em] pb-[1.1em] pt-[0.3em]">
-                  <div className="flex items-center gap-[0.8em]">
+                <div className="px-[1.25em] pb-[1.6em] pt-[0.7em]">
+                  <div className="flex items-center gap-[0.9em]">
                     <span className="shrink-0 rounded-lg border border-[#D9A866] px-[0.7em] py-[0.25em] text-[1em] font-medium leading-snug text-[#F3D3A0]">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <h3 className="text-[1.25em] font-semibold leading-snug text-[#F5D9AC]">{card.title}</h3>
                   </div>
-                  <p className="mt-[0.7em] text-[0.95em] leading-[1.55] text-white/90 [text-wrap:pretty]">
+                  <p className="mt-[1em] text-[0.95em] leading-[1.65] text-white/90 [text-wrap:pretty]">
                     {card.desc}
                   </p>
                 </div>
@@ -184,24 +194,26 @@ export function ProblemSection() {
             ))}
           </ol>
 
-          <motion.div {...reveal} className="mt-[2em]">
-            <p className="mx-auto max-w-[60em] text-[1.3em] italic leading-[1.45] text-[#F3CB8E] lg:text-center lg:text-[1.45em] [text-wrap:pretty]">
+          <div className="mt-[5em]">
+            <motion.p {...rv(0)} className="mx-auto max-w-[60em] text-[1.3em] italic leading-[1.5] text-[#F3CB8E] lg:text-center lg:text-[1.45em] [text-wrap:pretty]">
               Bạn có thể muốn một cuộc sống khác — nhưng những phản ứng cũ<br className="hidden lg:block" />{' '}vẫn kéo bạn về điều quen thuộc.
-            </p>
-            <p className="mx-auto mt-[0.9em] max-w-[60em] leading-[1.55] text-white/90 lg:text-center [text-wrap:pretty]">
+            </motion.p>
+            <motion.p {...rv(0.35)} className="mx-auto mt-[1.7em] max-w-[60em] leading-[1.7] text-white/90 lg:text-center [text-wrap:pretty]">
               Trì hoãn, kiểm soát, làm hài lòng người khác hay thu mình có thể trông rất khác nhau.<br className="hidden lg:block" />{' '}Nhưng đôi khi, phía sau chúng là cùng một xu hướng:
-            </p>
+            </motion.p>
+            <motion.div {...rv(0.35)} className="mt-[2.8em]">
             <motion.p
               viewport={{ once: true, amount: 0.8 }}
               onViewportEnter={() => setSwept(true)}
-              className="mx-auto mt-[1.4em] max-w-[44em] text-[1.35em] font-bold leading-[1.35] tracking-[0.01em] lg:text-center lg:text-[1.55em] [text-wrap:balance]"
+              className="mx-auto max-w-[44em] text-[1.35em] font-bold leading-[1.35] tracking-[0.01em] lg:text-center lg:text-[1.55em] [text-wrap:balance]"
             >
               <span className={swept && !reduce ? 'ps-gold ps-sweep' : 'ps-gold'}>CHỌN ĐIỀU QUEN THUỘC THAY VÌ ĐIỀU BẠN THẬT SỰ MUỐN.</span>
             </motion.p>
-            <p className="mt-[1.2em] text-[1.1em] italic leading-[1.5] text-[#F3CB8E] lg:text-center">
+            </motion.div>
+            <motion.p {...rv(0.2)} className="mt-[2em] text-[1.1em] italic leading-[1.6] text-[#F3CB8E] lg:text-center">
               Đó là lúc những khuôn mẫu sinh tồn bắt đầu quyết định thay bạn.
-            </p>
-          </motion.div>
+            </motion.p>
+          </div>
         </div>
       </div>
     </section>
