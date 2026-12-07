@@ -3,8 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 // Nền liền mạch cho toàn trang, cố định phía sau mọi section.
 // Các section để nền trong suốt nên thấy chung một "không gian": quầng sáng, vòng tròn mảnh,
 // biểu tượng vô cực và vài đốm sáng, trôi chậm và dịch khác tốc độ khi cuộn (parallax).
-// Đặt <PageAmbient /> làm phần tử ĐẦU TIÊN của trang.
-const INK = "#0D0916";
+// Nền trong suốt, nằm dưới mọi nội dung: màu nền và ngôi sao của site vẫn hiện bình thường.
 const GOLD = "#F5C560";
 
 const css = `
@@ -39,7 +38,7 @@ export function PageAmbient() {
   const fast = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "-95%"]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden" style={{ background: INK }}>
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <style>{css}</style>
 
       {/* Lớp xa: quầng sáng lớn */}
