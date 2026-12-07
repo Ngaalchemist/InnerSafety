@@ -13,22 +13,16 @@ import { CheckoutSection } from '@/components/landing/CheckoutSection';
 import { Footer } from '@/components/landing/Footer';
 import { InlineCTA } from '@/components/landing/InlineCTA';
 import { PageAmbient } from '@/components/landing/PageAmbient';
-import { SectionDivider } from '@/components/landing/SectionDivider';
 import { StickyCTA } from '@/components/landing/StickyCTA';
 export default function Home() {
   return (
     <div className="min-h-[100dvh] w-full relative noise-texture">
       <PageAmbient />
       <Hero />
-      <SectionDivider variant="wave" />
       <BigIdeaSection />
-      <SectionDivider variant="orbit" />
       <ProblemSection />
-      <SectionDivider variant="arc" />
       <RootCauseSection />
-      <SectionDivider variant="wave" flip />
       <SolutionSection />
-      <SectionDivider variant="orbit" />
       <CurriculumSection />
       <IncludedSection />
       <InlineCTA
