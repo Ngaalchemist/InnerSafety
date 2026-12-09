@@ -56,15 +56,8 @@ const steps = [
 const css = `
   .sol-root {
     position: relative;
-    background-color: #100817;
-    background-image:
-      radial-gradient(70% 56% at 50% 42%, rgba(92,36,116,.38), transparent 74%),
-      radial-gradient(54% 35% at 50% 93%, rgba(149,81,43,.22), transparent 75%),
-      linear-gradient(180deg, #12091b 0%, #170b20 58%, #100817 100%);
+    background: transparent;
     font-family: 'Be Vietnam Pro', sans-serif;
-    background:
-      radial-gradient(55% 38% at 50% 8%, rgba(110,50,160,.3), transparent 72%),
-      radial-gradient(50% 30% at 50% 100%, rgba(110,50,160,.18), transparent 72%);
   }
   .sol-root .sol-sans, .sol-root .sol-sans span { font-family: 'Be Vietnam Pro', sans-serif !important; }
   .sol-root .sol-serif, .sol-root .sol-serif span { font-family: 'Source Serif 4', Georgia, serif !important; }
@@ -86,12 +79,12 @@ const css = `
     border-radius: 50%; transform: translateX(-50%);
     box-shadow: 0 0 24px rgba(245,197,96,.07), inset 0 0 32px rgba(170,87,189,.08);
   }
-  .sol-root .sol-arch-outer { width: min(94vw, 1500px); height: min(94vw, 1500px); top: -59%; }
-  .sol-root .sol-arch-inner { width: min(78vw, 1240px); height: min(78vw, 1240px); top: -49%; border-color: rgba(186,112,210,.18); }
+  .sol-root .sol-arch-outer { width: min(94vw, 1500px); height: min(94vw, 1500px); top: -59%; border-color: rgba(245,197,96,.11); box-shadow: none; }
+  .sol-root .sol-arch-inner { width: min(78vw, 1240px); height: min(78vw, 1240px); top: -49%; border-color: rgba(186,112,210,.06); box-shadow: none; }
   .sol-root .sol-horizon {
     position: absolute; left: 8%; right: 8%; top: 70%; height: 1px;
     background: linear-gradient(90deg, transparent, rgba(245,197,96,.34), transparent);
-    box-shadow: 0 0 22px rgba(245,197,96,.22);
+    box-shadow: 0 0 12px rgba(245,197,96,.08);
   }
   .sol-root .sol-platform { display: none; }
   /* Mobile */
@@ -125,7 +118,7 @@ const css = `
     .sol-root { --b: clamp(12px, min(1.05vw, 2.05svh), 19px); }
     .sol-root .sol-arch-outer { width: min(94vw, 1500px); height: min(94vw, 1500px); top: -67%; }
     .sol-root .sol-arch-inner { width: min(78vw, 1240px); height: min(78vw, 1240px); top: -56%; }
-    .sol-root .sol-horizon { top: 67%; }
+    .sol-root .sol-horizon { display: none; }
     .sol-root .sol-platform {
       display: block; position: relative; height: calc(var(--b) * 6.1); margin: calc(var(--b) * .1) auto 0;
       width: min(100%, 1180px); isolation: isolate;
@@ -177,7 +170,7 @@ const css = `
     .sol-root .sol-link::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 9999px; background: ${GOLD}; transform: translate(-50%, -50%); box-shadow: 0 0 8px ${GOLD}aa; }
     .sol-root .sol-close { font-size: calc(var(--b) * 2.1); margin-top: calc(var(--b) * 0.9); }
     .sol-root .sol-close-wrap { margin-top: calc(var(--b) * 2.6); }
-    .sol-root .sol-pad { padding-top: calc(var(--b) * 2.8); padding-bottom: calc(var(--b) * 2.8); }
+    .sol-root .sol-pad { padding-top: calc(var(--b) * 0.8); padding-bottom: calc(var(--b) * 1.2); }
   }
 `;
 
@@ -223,7 +216,7 @@ export function SolutionSection() {
           <span className="sol-horizon" />
         </div>
 
-        <div className="sol-pad px-5 py-16 sm:px-10 lg:px-12">
+        <div className="sol-pad px-5 py-8 sm:px-10 lg:px-12">
           <div className="mx-auto max-w-[1240px] text-center">
             {/* Tên phương pháp */}
             <motion.div {...rv(0, 10)} className="flex items-center justify-center gap-[1.2em]" style={{ color: GOLD }}>
