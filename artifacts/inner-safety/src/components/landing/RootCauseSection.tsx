@@ -64,10 +64,11 @@ function At({ pos, custom, className, as = "div", children }: { pos: React.CSSPr
 }
 
 const css = `
-  .rc-root { font-family: 'Be Vietnam Pro', sans-serif; background: #0D0916; }
-  /* Kéo poster lên lấp khoảng đệm lớn để nó nối liền với section phía trên. */
+  .rc-root { font-family: 'Be Vietnam Pro', sans-serif; }
+  /* Kéo poster lên một chút để nối với section phía trên, nhưng luôn nhỏ hơn khoảng đệm dưới của
+     Problem (tối thiểu 96px) nên không bao giờ chạm vào chữ. */
   @media (min-width: 1024px) {
-    .rc-root { margin-top: clamp(-180px, -9vw, -110px); }
+    .rc-root { margin-top: clamp(-72px, -4vw, -48px); }
   }
   .rc-root .rc-sans { font-family: 'Be Vietnam Pro', sans-serif !important; }
   .rc-root .rc-serif, .rc-root .rc-serif span { font-family: 'Source Serif 4', Georgia, serif !important; }
