@@ -205,26 +205,24 @@ const css = `
   .cur-divider::after { transform: scaleX(-1); }
   .cur-divider span { color: var(--curriculum-gold); font-size: 18px; text-shadow: 0 0 14px rgba(245,197,96,.8); }
 
+  .cur-path-wrap { position: relative; isolation: isolate; }
   .cur-road {
-    position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+    position: absolute; left: 0; bottom: 0; width: 100%; height: calc(clamp(20px, 1.6vw, 28px) * 6 + 28px); overflow: visible;
     pointer-events: none; z-index: 0;
   }
   .cur-road path { fill: none; stroke: url(#curRoadGold); stroke-width: 1.15; opacity: .62; }
   .cur-grid {
-    --rise: clamp(15px, 1.35vw, 23px);
+    --rise: clamp(20px, 1.6vw, 28px);
     position: relative; z-index: 1; display: grid; grid-template-columns: repeat(7, minmax(0,1fr));
-    align-items: end; gap: 10px; margin: 0 auto; padding: 0 0 12px;
+    align-items: stretch; gap: 10px; margin: 0 auto; padding: 0 8px 22px;
   }
-  .cur-card-wrap { position: relative; min-width: 0; list-style: none; }
-  .cur-card-wrap:nth-child(1) { margin-bottom: 0; }
-  .cur-card-wrap:nth-child(2) { margin-bottom: var(--rise); }
-  .cur-card-wrap:nth-child(3) { margin-bottom: calc(var(--rise) * 2); }
-  .cur-card-wrap:nth-child(4) { margin-bottom: calc(var(--rise) * 3); }
-  .cur-card-wrap:nth-child(5) { margin-bottom: calc(var(--rise) * 4); }
-  .cur-card-wrap:nth-child(6) { margin-bottom: calc(var(--rise) * 5); }
-  .cur-card-wrap:nth-child(7) { margin-bottom: calc(var(--rise) * 6); }
+  .cur-card-wrap {
+    position: relative; min-width: 0; list-style: none; display: flex;
+    margin-top: calc((6 - var(--day-index)) * var(--rise));
+    margin-bottom: calc(var(--day-index) * var(--rise));
+  }
   .cur-card {
-    position: relative; display: flex; height: 100%; min-height: 440px; flex-direction: column;
+    position: relative; display: flex; flex: 1; min-width: 0; min-height: 440px; flex-direction: column;
     padding: 17px 14px 20px; border: 1px solid rgba(245,197,96,.62); border-radius: 25px;
     background:
       radial-gradient(ellipse at 50% 0%, rgba(116,64,104,.22), transparent 68%),
@@ -291,7 +289,7 @@ const css = `
 
   @media (max-width: 1439px) {
     .cur-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
-    .cur-card-wrap:nth-child(n) { margin-bottom: 0; }
+    .cur-card-wrap { margin-top: 0; margin-bottom: 0; }
     .cur-card { min-height: 390px; }
     .cur-road { display: none; }
   }
@@ -400,7 +398,7 @@ export function CurriculumSection() {
                   <stop offset="100%" stopColor="#F5C560" stopOpacity=".1" />
                 </linearGradient>
               </defs>
-              <path d="M1 91 C10 90 11 89 15 87 S27 82 30 79 S42 74 45 71 S57 66 60 63 S72 58 75 55 S87 50 99 47" />
+              <path d="M1 95 H14 L16 82 H28 L30 69 H42 L44 56 H56 L58 43 H70 L72 30 H84 L86 17 H99" />
             </svg>
             <motion.ol
               className="cur-grid"
