@@ -87,7 +87,7 @@ function At({ pos, custom, className, as = "div", children }: { pos: React.CSSPr
 }
 
 const css = `
-  .sol-root { font-family: 'Be Vietnam Pro', sans-serif; background: ${INK}; }
+  .sol-root { font-family: 'Be Vietnam Pro', sans-serif; }
   .sol-root .sol-sans, .sol-root .sol-sans span { font-family: 'Be Vietnam Pro', sans-serif !important; }
   .sol-root .sol-serif, .sol-root .sol-serif span { font-family: 'Source Serif 4', Georgia, serif !important; }
   .sol-cream, .sol-gold {
@@ -102,8 +102,8 @@ const css = `
   .sol-poster { position: relative; width: 100%; aspect-ratio: 1672 / 941; container-type: inline-size; overflow: hidden; }
   .sol-poster img.sol-bg {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 90%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%);
   }
   .sol-poster .abs { position: absolute; white-space: nowrap; text-align: center; }
   .sol-p-eyebrow { font-size: 1.02cqw; font-weight: 500 !important; letter-spacing: 0.3em; color: rgba(245,197,96,.92); }
@@ -117,7 +117,7 @@ const css = `
 
   /* ── Mobile: thẻ xếp dọc, cùng bảng màu ── */
   .sol-m { padding: 56px 20px 64px; text-align: center;
-    background: radial-gradient(70% 38% at 50% 12%, rgba(118,60,170,.42), transparent 75%), radial-gradient(60% 30% at 50% 100%, rgba(255,190,100,.1), transparent 75%), ${INK}; }
+    background: radial-gradient(70% 38% at 50% 12%, rgba(118,60,170,.42), transparent 75%), radial-gradient(60% 30% at 50% 100%, rgba(255,190,100,.1), transparent 75%); }
   .sol-m .sol-eyebrow { font-size: 12px; font-weight: 500 !important; letter-spacing: 0.26em; color: rgba(245,197,96,.9); }
   .sol-m .sol-h2 { font-size: clamp(24px, 6.4vw, 34px); line-height: 1.16; font-weight: 700 !important; margin-top: 20px; }
   .sol-m .sol-tag { font-size: 20px; line-height: 1.4; font-style: italic; color: #F6E9D2; margin-top: 24px; }
