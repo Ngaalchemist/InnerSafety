@@ -205,7 +205,7 @@ const css = `
   .cur-divider::after { transform: scaleX(-1); }
   .cur-divider span { color: var(--curriculum-gold); font-size: 18px; text-shadow: 0 0 14px rgba(245,197,96,.8); }
 
-  .cur-path-wrap { position: relative; isolation: isolate; }
+  .cur-path-wrap { position: relative; isolation: isolate; width: calc(100% - clamp(48px, 6vw, 96px)); margin-inline: auto; }
   .cur-road {
     position: absolute; left: 0; bottom: 0; width: 100%; height: calc(clamp(20px, 1.6vw, 28px) * 6 + 28px); overflow: visible;
     pointer-events: none; z-index: 0;
@@ -289,6 +289,7 @@ const css = `
 
   @media (max-width: 1439px) {
     .cur-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+    .cur-path-wrap { width: 100%; }
     .cur-card-wrap { margin-top: 0; margin-bottom: 0; }
     .cur-card { min-height: 390px; }
     .cur-road { display: none; }
