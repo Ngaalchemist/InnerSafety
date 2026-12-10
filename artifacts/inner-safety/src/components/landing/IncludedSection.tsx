@@ -30,12 +30,12 @@ const benefits = [
 const css = `
   .bf-included {
     position: relative; isolation: isolate; overflow: hidden; color: #fff8ed;
-    background: radial-gradient(ellipse at 39% 47%, #42233d 0%, #201322 35%, #130c19 72%);
+    background: linear-gradient(180deg, #130c19 0%, transparent 16%), radial-gradient(ellipse at 39% 47%, #42233d 0%, #201322 35%, #130c19 72%);
     font-family: 'Be Vietnam Pro', system-ui, sans-serif;
     padding: clamp(26px, 3vw, 48px) 0 28px;
   }
   .bf-included *, .bf-included *::before, .bf-included *::after { box-sizing: border-box; }
-  .bf-included-inner { width: min(100% - 72px, 1536px); margin-inline: auto; position: relative; }
+  .bf-included-inner { width: min(100% - 168px, 1536px); margin-inline: auto; position: relative; }
   .bf-included-grid { display: grid; grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr); gap: clamp(24px, 2.5vw, 44px); align-items: center; }
   .bf-included-showcase { min-width: 0; position: relative; align-self: center; }
   .bf-included-heading { position: relative; text-align: center; z-index: 2; margin: 0 auto 21px; }
@@ -46,7 +46,7 @@ const css = `
   .bf-included-art { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 1240 / 616; width: 100%; margin: 0 auto; border-radius: 0 0 25px 25px; }
   .bf-included-art img { position: absolute; display: block; width: 134.84%; height: auto; max-width: none; top: 0; left: 0; transform: translateY(-23.38%); }
   .bf-included-art::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,#211322 0%,transparent 3%,transparent 97%,#211322 100%), linear-gradient(0deg,#1c1120 0%,transparent 7%,transparent 95%,#27182b 100%); }
-  .bf-included-halo { position: absolute; z-index: -1; width: 78%; aspect-ratio: 1; border: 1px solid #ffc36a80; border-radius: 50%; left: 11%; top: -14%; box-shadow: 0 0 48px #edaa5c3b, inset 0 0 50px #e6a05c20; pointer-events: none; animation: bf-halo 5s ease-in-out infinite; }
+  .bf-included-halo { position: absolute; z-index: -1; width: 78%; aspect-ratio: 1; border: 1px solid #ffc36a80; border-radius: 50%; left: 11%; top: 0; box-shadow: 0 0 48px #edaa5c3b, inset 0 0 50px #e6a05c20; pointer-events: none; animation: bf-halo 5s ease-in-out infinite; }
   .bf-included-sparkle { position: absolute; pointer-events: none; width: 5px; height: 5px; border-radius: 50%; z-index: 1; background: #ffdd96; box-shadow: 0 0 12px 4px #fcb2548c; animation: bf-sparkle 4s ease-in-out infinite; }
   .bf-included-panel { min-width: 0; position: relative; }
   .bf-included-pill { display: table; text-align: center; color: #ffdb98; border: 1.5px solid #eeb76e; padding: 8px 22px; border-radius: 100px; margin: 0 auto 8px; font-size: clamp(17px, 1.6vw, 26px); font-weight: 700; background: #2b1824; box-shadow: inset 0 0 15px #e9a85038, 0 0 14px #e9a85029; }
