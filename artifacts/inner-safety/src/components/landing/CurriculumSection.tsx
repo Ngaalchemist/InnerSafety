@@ -150,6 +150,7 @@ const css = `
   .cur-sky {
     position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
     background:
+      linear-gradient(0deg, #130c19 0%, transparent 16%),
       radial-gradient(ellipse 35% 18% at 5% 12%, rgba(147,74,145,.27), transparent 72%),
       radial-gradient(ellipse 34% 20% at 96% 9%, rgba(120,61,143,.28), transparent 72%),
       radial-gradient(ellipse 50% 36% at 50% 100%, rgba(170,87,46,.16), transparent 75%),
