@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import {
-  Coins,
+  Heart,
   Compass,
   DoorOpen,
   Eye,
-  Pause,
+  Shield,
   TreeDeciduous,
-  UserRound,
+  PencilLine,
 } from "lucide-react";
 import { motion, MotionConfig } from "framer-motion";
 
@@ -28,67 +28,73 @@ const cards = [
   {
     day: 1,
     Icon: Eye,
-    title: "Nhận ra vòng lặp",
-    milestone: "Nhận diện",
+    title: "Trở về cơ thể",
+    milestone: "Nhận biết",
     points: [
-      "Những tình huống thường khiến bạn do dự hoặc trì hoãn",
-      "4 kiểu phản ứng quen thuộc khi đối diện nỗi sợ",
-      "Nỗi sợ đang ảnh hưởng đến quyết định hằng ngày ra sao",
+      "Nhận ra những phản ứng bảo vệ quen thuộc của cơ thể",
+      "Phân biệt cảm giác bị kích hoạt với nguy hiểm đang thực sự xảy ra",
+      "Học cách trở về cơ thể và tạo khoảng dừng trước khi phản ứng",
     ],
+    note: ["→ Cơ thể trước, câu chuyện sau."],
   },
   {
     day: 2,
-    Icon: Pause,
-    title: "Tạo khoảng dừng",
-    milestone: "Tạm dừng",
+    Icon: Shield,
+    title: "Xây điểm tựa an toàn",
+    milestone: "An toàn",
     points: [
-      "Dừng lại vài nhịp trước khi phản ứng",
-      "Quan sát cảm xúc và sự chú ý mà không vội đánh giá",
-      "Một bài thực hành ngắn có thể dùng lại bất cứ lúc nào",
+      "Khám phá những nỗi sợ liên quan đến nguồn lực và sự thuộc về",
+      "Nhận ra điều gì khiến bạn cảm thấy không có chỗ hoặc không đủ an toàn",
+      "Bắt đầu xây cảm giác có điểm tựa từ bên trong",
     ],
+    note: ["“Tôi an toàn.”"],
   },
   {
     day: 3,
-    Icon: Compass,
-    title: "Hiểu điều đang cầm lái",
-    milestone: "Phân biệt",
+    Icon: Heart,
+    title: "Cho phép mình cảm nhận",
+    milestone: "Cảm nhận",
     points: [
-      "Phân biệt cảm xúc, suy nghĩ và hành động",
-      "Nhận ra cảm xúc nào đang dẫn dắt trong một tình huống cụ thể",
-      "Làm việc với cảm xúc thay vì để nó dẫn đường",
+      "Nhận ra cảm xúc không phải là con người bạn hay một mệnh lệnh phải làm theo",
+      "Lắng nghe điều cảm xúc đang muốn cho bạn biết",
+      "Khám phá mong muốn, khả năng đón nhận và điều mình thật sự cần",
     ],
+    note: ["Tôi được phép cảm.", "Tôi được phép muốn.", "Tôi được phép đón nhận."],
   },
   {
     day: 4,
-    Icon: TreeDeciduous,
-    title: "Trở về gốc rễ",
-    milestone: "Khám phá",
+    Icon: Compass,
+    title: "Lấy lại quyền lựa chọn",
+    milestone: "Lựa chọn",
     points: [
-      "Những niềm tin quen thuộc về bản thân mà bạn chưa từng kiểm chứng",
-      "Niềm tin nào đang thu hẹp lựa chọn của bạn",
-      "Thử một góc nhìn khác và quan sát điều gì thay đổi",
+      "Nhận ra nơi bạn đang trao quyền quyết định cho người khác",
+      "Thấy cách nỗi sợ bị phán xét ảnh hưởng đến lựa chọn của mình",
+      "Thực hành ranh giới và một lựa chọn nhỏ thực sự thuộc về bạn",
     ],
   },
   {
     day: 5,
-    Icon: Coins,
-    title: "Vòng lặp trong tiền bạc",
-    milestone: "Tìm hiểu",
+    Icon: TreeDeciduous,
+    title: "Hiểu gốc của vòng lặp",
+    milestone: "Thấu hiểu",
     points: [
-      "Quan điểm cá nhân về tiền bạc của bạn đến từ đâu",
-      "Cách chúng ảnh hưởng đến thói quen chi tiêu, tiết kiệm và kiếm tiền",
-      "Một lựa chọn mới bạn có thể bắt đầu thử nghiệm",
+      "Theo dấu một phản ứng từ kích hoạt → cơ thể → cảm xúc → câu chuyện → niềm tin",
+      "Nhận ra phần nào trong bạn đang cố bảo vệ mình",
+      "Khám phá nhu cầu chưa được đáp ứng phía sau vòng lặp",
+      "Tìm một cách trưởng thành hơn để đáp ứng nhu cầu đó",
     ],
+    note: ["Ứng dụng sâu: mối quan hệ với tiền"],
   },
   {
     day: 6,
-    Icon: UserRound,
-    title: "Lựa chọn lại con người bạn muốn trở thành",
-    milestone: "Làm rõ",
+    Icon: PencilLine,
+    title: "Viết lại luật cũ",
+    milestone: "Thay đổi",
     points: [
-      "Những “cài đặt mặc định” trong cách bạn vẫn nghĩ về bản thân",
-      "Điều nào còn phù hợp để giữ, điều nào đã đến lúc cập nhật",
-      "Hình ảnh bản thân và những lựa chọn bạn muốn phát triển tiếp",
+      "Nhận ra những “luật ngầm” bạn đã sống theo",
+      "Kiểm tra xem chúng còn đúng với mình hôm nay không",
+      "Chọn một niềm tin / nguyên tắc mới",
+      "Thử lựa chọn mới bằng một hành động thực tế",
     ],
   },
   {
@@ -97,10 +103,12 @@ const cards = [
     title: "Bước tới",
     milestone: "Hành động",
     points: [
-      "Tổng kết những gì bạn nhận ra trong 6 ngày trước",
-      "Một cam kết thực hành rõ ràng cho bản thân",
-      "Kế hoạch tiếp tục sau khi khóa học kết thúc",
+      "Tổng hợp những gì bạn nhận ra trong 6 ngày trước",
+      "Chuyển insight thành một lựa chọn và hành động thật",
+      "Cam kết một bước cụ thể trong 72 giờ",
+      "Tiếp tục bước tới ngay cả khi nỗi sợ vẫn còn",
     ],
+    note: ["Bắt đầu dù còn sợ."],
   },
 ];
 
@@ -314,7 +322,7 @@ const css = `
   }
 `;
 
-function DayCard({ day, Icon, title, milestone, points, index }: (typeof cards)[number] & { index: number }) {
+function DayCard({ day, Icon, title, milestone, points, note, index }: (typeof cards)[number] & { index: number }) {
   return (
     <motion.li
       className="cur-card-wrap"
@@ -332,6 +340,7 @@ function DayCard({ day, Icon, title, milestone, points, index }: (typeof cards)[
         <span className="cur-milestone">{milestone}</span>
         <ul className="cur-points">
           {points.map((point) => <li key={point}><span>{point}</span></li>)}
+          {note && <li><strong>{note.map((line) => <span key={line} style={{ display: "block" }}>{line}</span>)}</strong></li>}
         </ul>
       </article>
     </motion.li>
