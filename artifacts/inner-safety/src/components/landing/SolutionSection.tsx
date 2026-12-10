@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { Eye, Heart, LogIn, Split, Sprout } from "lucide-react";
-import { motion, MotionConfig } from "framer-motion";
+import { motion, MotionConfig, useInView } from "framer-motion";
 // Nền poster đã xoá chữ (chỉ còn vòm, khung thẻ, chùm sáng, bệ trưng bày). Đặt file solution_bg.jpg vào thư mục @assets.
 import bg from "@assets/solution_bg.jpg";
 
@@ -115,6 +115,59 @@ const css = `
   .sol-p-desc { font-size: 1.02cqw; line-height: 1.55; font-weight: 300 !important; color: rgba(255,255,255,.86); }
   .sol-p-close { font-size: 2.45cqw; line-height: 1.2; font-style: italic; font-weight: 400 !important; color: #F3D98F; text-shadow: 0 0 22px rgba(245,197,96,.28); }
 
+  /* ── Lớp "sống": chạy lặp vô hạn sau khi phần mở màn xong (class sol-live bật khi section vào khung nhìn) ──
+     Tất cả là lớp phủ trong suốt đặt trên ảnh nền, không dịch chuyển chữ hay khung thẻ nên không bao giờ lệch. */
+  .sol-poster .sol-fx { position: absolute; pointer-events: none; opacity: 0; }
+  .sol-poster .abs, .sol-poster .sol-fx { pointer-events: none; }
+  .sol-live .sol-fx { animation-fill-mode: both; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+
+  /* Chùm sáng và điểm chạm trên bệ thở nhẹ, lệch nhịp từng cái */
+  .sol-live .sol-fx-beam { animation-name: sol-breathe; animation-duration: 5.2s; animation-direction: alternate; animation-delay: calc(5s + var(--i) * 0.7s); }
+  .sol-live .sol-fx-pool { animation-name: sol-breathe; animation-duration: 4.2s; animation-direction: alternate; animation-delay: calc(5s + var(--i) * 0.55s); }
+  @keyframes sol-breathe { from { opacity: .15; transform: scale(.92); } to { opacity: .95; transform: scale(1.08); } }
+
+  /* Vệt sáng chạy qua 5 thẻ 01 → 05, lặp lại mỗi 11 giây */
+  .sol-live .sol-fx-wave { animation-name: sol-wave; animation-duration: 11s; animation-delay: calc(6.5s + var(--i) * 0.55s); animation-timing-function: ease-out; }
+  @keyframes sol-wave {
+    0% { opacity: 0; box-shadow: 0 0 0 rgba(245,197,96,0); border-color: rgba(255,224,150,0); }
+    5% { opacity: 1; box-shadow: 0 0 38px rgba(245,197,96,.5), inset 0 0 26px rgba(245,197,96,.14); border-color: rgba(255,224,150,.95); }
+    16% { opacity: 0; box-shadow: 0 0 0 rgba(245,197,96,0); border-color: rgba(255,224,150,0); }
+    100% { opacity: 0; }
+  }
+
+  /* Bụi vàng bay lên từ các chùm sáng */
+  .sol-live .sol-fx-dust { width: .42cqw; height: .42cqw; border-radius: 9999px; background: #FFE6A8; box-shadow: 0 0 .7cqw .15cqw rgba(255,214,130,.8);
+    animation-name: sol-rise; animation-duration: var(--dur); animation-delay: calc(5.5s + var(--d)); animation-timing-function: ease-out; }
+  @keyframes sol-rise {
+    0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+    15% { opacity: .95; }
+    100% { opacity: 0; transform: translate(var(--dx), -3.3cqw) scale(1); }
+  }
+
+  /* Ngôi sao giữa bệ đập nhẹ như nhịp thở */
+  .sol-live .sol-fx-star { animation-name: sol-star; animation-duration: 3.6s; animation-direction: alternate; animation-delay: 5s; }
+  @keyframes sol-star { from { opacity: .25; transform: scale(.75); } to { opacity: 1; transform: scale(1.35); } }
+
+  /* Hạt sáng lấp lánh trong vòm */
+  .sol-live .sol-fx-twinkle { width: .3cqw; height: .3cqw; border-radius: 9999px; background: #FFE6A8; box-shadow: 0 0 .5cqw .1cqw rgba(255,214,130,.7);
+    animation-name: sol-twinkle; animation-duration: 3.8s; animation-delay: calc(4.5s + var(--d)); }
+  @keyframes sol-twinkle { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: .95; transform: scale(1.3); } }
+
+  /* Đèn rọi theo con trỏ chuột */
+  .sol-poster .sol-spot { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; mix-blend-mode: screen;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(245,197,96,.14), rgba(160,90,210,.07) 14cqw, transparent 26cqw); }
+  .sol-poster:hover .sol-spot { opacity: 1; }
+
+  /* Rê chuột vào thẻ: thẻ sáng lên */
+  .sol-poster .sol-hit { position: absolute; pointer-events: auto; border-radius: 1.1cqw; border: 1px solid transparent;
+    transition: box-shadow .45s ease, border-color .45s ease, background .45s ease; cursor: default; }
+  .sol-poster .sol-hit:hover { border-color: rgba(255,224,150,.9); box-shadow: 0 0 34px rgba(245,197,96,.42), inset 0 0 26px rgba(245,197,96,.12); background: rgba(245,197,96,.05); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sol-poster .sol-fx, .sol-poster .sol-spot { display: none !important; }
+    .sol-poster .sol-hit { transition: none; }
+  }
+
   /* ── Mobile: thẻ xếp dọc, cùng bảng màu ── */
   .sol-m { padding: 56px 20px 64px; text-align: center;
     background: radial-gradient(70% 38% at 50% 12%, rgba(118,60,170,.42), transparent 75%), radial-gradient(60% 30% at 50% 100%, rgba(255,190,100,.1), transparent 75%); }
@@ -172,8 +225,28 @@ function Mobile() {
   );
 }
 
+const BEAM_X = [316.5, 581, 839.5, 1098.5, 1359.5];
+// Bụi vàng: [chỉ số chùm, lệch x (px ảnh), độ trễ (s), thời lượng (s), trôi ngang (cqw)]
+const DUST: [number, number, number, number, number][] = [
+  [0, -20, 0, 6.5, 0.8], [0, 18, 3.1, 7.5, -0.6], [1, 0, 1.2, 7, 0.5], [1, -26, 4.4, 6.2, -0.9], [2, 14, 0.4, 7.8, -0.5],
+  [2, -18, 2.9, 6.6, 0.9], [2, 26, 5.2, 7.2, 0.4], [3, -10, 1.8, 6.8, 0.7], [3, 22, 4.8, 7.4, -0.8], [4, 0, 0.9, 7.1, -0.6], [4, -22, 3.7, 6.4, 0.8],
+];
+// Hạt lấp lánh trong vòm: [x, y (px ảnh), độ trễ]
+const TWINKLE: [number, number, number][] = [
+  [140, 120, 0], [260, 300, 1.4], [420, 40, 2.6], [1250, 90, 0.8], [1420, 250, 2.1], [1540, 140, 3.3], [90, 520, 1.9], [1590, 560, 0.5], [700, 30, 3.0], [1010, 22, 1.1],
+];
+
 export function SolutionSection() {
   useSolutionFonts();
+  const posterRef = useRef<HTMLDivElement>(null);
+  const live = useInView(posterRef, { once: true, amount: 0.35 });
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = posterRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+    el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+  };
   return (
     <MotionConfig reducedMotion="user">
       <section className="sol-root relative isolate w-full overflow-hidden text-white">
@@ -181,13 +254,43 @@ export function SolutionSection() {
 
         {/* Desktop: ảnh poster làm nền, chữ và icon thật đặt lên đúng vị trí. */}
         <motion.div
-          className="sol-poster hidden lg:block"
+          ref={posterRef}
+          onMouseMove={onMove}
+          className={`sol-poster hidden lg:block${live ? " sol-live" : ""}`}
           variants={root}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.35 }}
         >
           <motion.img variants={bgV} className="sol-bg" src={bg} alt="" aria-hidden="true" draggable={false} />
+
+          {/* Lớp "sống": chùm sáng thở, vệt sáng chạy qua thẻ, bụi vàng bay lên, sao đập, hạt lấp lánh */}
+          <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+            <span className="sol-spot" />
+            {BEAM_X.map((x, i) => (
+              <React.Fragment key={x}>
+                <span className="sol-fx sol-fx-beam" style={{ ["--i" as string]: i, left: px(x - 90), top: py(575), width: `${(180 / W) * 100}%`, height: `${(110 / H) * 100}%`,
+                  background: "radial-gradient(closest-side, rgba(255,205,120,.5), transparent)", filter: "blur(8px)" }} />
+                <span className="sol-fx sol-fx-pool" style={{ ["--i" as string]: i, left: px(x - 75), top: py(652), width: `${(150 / W) * 100}%`, height: `${(30 / H) * 100}%`,
+                  background: "radial-gradient(closest-side, rgba(255,232,170,.95), rgba(255,190,90,.3) 60%, transparent)", filter: "blur(3px)" }} />
+                <span className="sol-fx sol-fx-wave" style={{ ["--i" as string]: i, left: px(FRAMES[i][0]), top: py(FRAMES[i][1]), width: `${(FRAMES[i][2] / W) * 100}%`, height: `${(FRAMES[i][3] / H) * 100}%`,
+                  borderRadius: "1.1cqw", border: "1px solid rgba(255,224,150,0)" }} />
+              </React.Fragment>
+            ))}
+            {DUST.map(([bi, dx, d, dur, drift], k) => (
+              <span key={k} className="sol-fx sol-fx-dust" style={{ ["--d" as string]: `${d}s`, ["--dur" as string]: `${dur}s`, ["--dx" as string]: `${drift}cqw`, left: px(BEAM_X[bi] + dx), top: py(655) }} />
+            ))}
+            <span className="sol-fx sol-fx-star" style={{ left: px(838 - 55), top: py(722 - 55), width: `${(110 / W) * 100}%`, height: `${(110 / H) * 100}%`,
+              background: "radial-gradient(closest-side, rgba(255,226,150,.85), rgba(255,190,90,.25) 55%, transparent)", filter: "blur(4px)" }} />
+            {TWINKLE.map(([x, y, d], k) => (
+              <span key={k} className="sol-fx sol-fx-twinkle" style={{ ["--d" as string]: `${d}s`, left: px(x), top: py(y) }} />
+            ))}
+          </div>
+
+          {/* Vùng rê chuột trên từng thẻ */}
+          {FRAMES.map(([fx, fy, fw, fh], i) => (
+            <span key={i} className="sol-hit" style={{ left: px(fx), top: py(fy), width: `${(fw / W) * 100}%`, height: `${(fh / H) * 100}%` }} />
+          ))}
 
           {/* Tên phương pháp */}
           <At as="p" pos={centerAt(838, 58)} custom={T.eyebrow} className="sol-sans sol-p-eyebrow">
