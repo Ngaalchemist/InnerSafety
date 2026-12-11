@@ -197,7 +197,7 @@ export function TestimonialsSection() {
               ['Học online', 'mọi lúc, mọi nơi'],
               ['Truy cập ngay', 'sau khi đăng ký'],
               ['Hoàn tiền 7 ngày', 'nếu không phù hợp'],
-              ['Cộng đồng riêng', 'hỗ trợ 24/7'],
+              ['Cộng đồng riêng', 'truy cập bất cứ lúc nào'],
               ['Bài học ngắn gọn', 'dễ hiểu, dễ áp dụng'],
             ].map(([title, sub]) => (
               <div key={title} className="text-center">
