@@ -47,7 +47,7 @@ const PARTICLES = Array.from({ length: 16 }, (_, i) => ({
 const css = `
   .instructor-section {
     position: relative; overflow: hidden; isolation: isolate; color: #F5EFE7;
-    padding: clamp(36px, 4.5vw, 64px) 0; background: transparent;
+    padding: clamp(20px, 3vh, 36px) 0 clamp(40px, 5vw, 64px); background: transparent;
     font-family: 'Be Vietnam Pro', sans-serif;
   }
   .instructor-section, .instructor-section * { box-sizing: border-box; }
@@ -68,16 +68,22 @@ const css = `
     box-shadow: 0 0 8px rgba(255,220,150,.8); animation: ins-rise linear infinite; will-change: transform, opacity;
   }
 
-  /* HERO: text left, portrait right */
-  .ins-hero { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,.65fr); gap: clamp(20px, 3.5vw, 52px); align-items: center; }
-  .ins-hero-text { order: 1; min-width: 0; text-align: center; }
-  .ins-hero-photo { order: 2; min-width: 0; }
-  .ins-portrait-wrap {
-    position: relative; aspect-ratio: 4 / 4.8; overflow: hidden; border-radius: 28px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+  /* ===== MỘT MÀN HÌNH: hero + câu chuyện ===== */
+  .ins-screen {
+    display: flex; flex-direction: column; justify-content: center;
+    gap: clamp(14px, 2.6vh, 28px); min-height: min(calc(100svh - 64px), 760px);
   }
-  .ins-portrait { width: 100%; height: 110%; display: block; object-fit: cover; object-position: center 18%; will-change: transform; }
+
+  /* HERO: chữ trái, ảnh phải */
+  .ins-hero { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: clamp(20px, 3.5vw, 52px); align-items: center; }
+  .ins-hero-text { order: 1; min-width: 0; text-align: center; }
+  .ins-hero-photo { order: 2; width: min(clamp(170px, 19vw, 250px), 36vh); }
+  .ins-portrait-wrap {
+    position: relative; aspect-ratio: 5 / 6; overflow: hidden; border-radius: 24px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  }
+  .ins-portrait { width: 100%; height: 108%; display: block; object-fit: cover; object-position: center 18%; will-change: transform; }
 
   .ins-eyebrow {
     display: flex; align-items: center; justify-content: center; gap: 14px;
@@ -86,46 +92,49 @@ const css = `
   .ins-eyebrow i { display: block; flex: none; width: clamp(30px, 6vw, 90px); height: 1px; background: linear-gradient(90deg, transparent, rgba(245,197,96,.9)); transform-origin: right; }
   .ins-eyebrow i:last-child { transform: scaleX(-1); transform-origin: left; }
   .ins-name {
-    margin: 18px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500;
-    font-size: clamp(30px, 4.5vw, 62px); line-height: 1; letter-spacing: .04em; color: #F2CB7E;
+    margin: clamp(6px, 1.4vh, 14px) 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500;
+    font-size: clamp(28px, min(4.2vw, 7.2vh), 58px); line-height: 1; letter-spacing: .04em; color: #F2CB7E;
     animation: ins-glow 5s ease-in-out infinite;
   }
-  .ins-creds { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; text-align: left; }
+  .ins-midrow { display: grid; grid-template-columns: auto minmax(0,1fr); gap: clamp(14px, 2vw, 28px); align-items: center; margin-top: clamp(10px, 1.9vh, 20px); }
+  .ins-creds { display: flex; align-items: center; gap: 12px; text-align: left; }
   .ins-creds svg { flex: none; color: #F5C560; }
-  .ins-creds div { display: grid; gap: 6px; }
-  .ins-creds span { border-left: 1px solid rgba(245,197,96,.65); padding-left: 12px; color: #F6EAD8; font-size: clamp(14px, 1.15vw, 18px); line-height: 1.35; }
+  .ins-creds div { display: grid; gap: 5px; }
+  .ins-creds span { border-left: 1px solid rgba(245,197,96,.65); padding-left: 11px; color: #F6EAD8; font-size: clamp(12.5px, min(1.05vw, 2.2vh), 16px); line-height: 1.35; }
   .ins-stats {
-    display: grid; grid-template-columns: 1fr 1fr; margin-top: 22px; padding: 4px;
-    border: 1px solid rgba(245,197,96,.34); border-radius: 16px;
+    display: grid; grid-template-columns: 1fr 1fr; padding: 3px;
+    border: 1px solid rgba(245,197,96,.34); border-radius: 14px;
     background: linear-gradient(120deg, rgba(245,197,96,.07), rgba(245,197,96,.02));
   }
-  .ins-stat { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px 16px; text-align: left; }
+  .ins-stat { display: flex; align-items: center; justify-content: center; gap: 12px; padding: clamp(6px, 1.2vh, 11px) 12px; text-align: left; }
   .ins-stat + .ins-stat { border-left: 1px solid rgba(245,197,96,.3); }
   .ins-stat svg { flex: none; color: #F5C560; }
-  .ins-stat-number { display: block; color: #F5C560; font: 600 clamp(26px, 2.5vw, 34px)/1.05 'Be Vietnam Pro', sans-serif; }
-  .ins-stat-copy { display: block; margin-top: 3px; color: rgba(255,255,255,.85); font-size: 13px; line-height: 1.4; }
+  .ins-stat-number { display: block; color: #F5C560; font: 600 clamp(22px, min(2.1vw, 4vh), 30px)/1.05 'Be Vietnam Pro', sans-serif; }
+  .ins-stat-copy { display: block; margin-top: 2px; color: rgba(255,255,255,.85); font-size: clamp(11.5px, 1vw, 13px); line-height: 1.35; }
   .ins-hero-quote {
-    margin: 22px auto 0; max-width: 640px; color: #F3DFB8;
-    font: italic 400 clamp(16px, 1.5vw, 20px)/1.55 'Source Serif 4', Georgia, serif;
+    margin: clamp(8px, 1.7vh, 16px) auto 0; max-width: 720px; color: #F3DFB8;
+    font: italic 400 clamp(14px, min(1.35vw, 2.5vh), 18px)/1.5 'Source Serif 4', Georgia, serif;
   }
 
   /* STORY */
-  .ins-story { max-width: 1000px; margin-top: clamp(28px, 3.5vw, 48px); }
+  .ins-story { max-width: none; }
+  .ins-story-grid { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
   .ins-story-title {
-    position: relative; margin: 0; padding-left: clamp(18px, 2.4vw, 30px);
-    color: #F4D288; font: italic 600 clamp(24px, 2.7vw, 38px)/1.3 'Source Serif 4', Georgia, serif;
+    position: relative; margin: 0; padding-left: clamp(16px, 2.2vw, 26px);
+    color: #F4D288; font: italic 600 clamp(21px, min(2.5vw, 4.3vh), 34px)/1.3 'Source Serif 4', Georgia, serif;
     text-wrap: balance;
   }
   .ins-story-line { position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; transform-origin: top; background: linear-gradient(180deg, #F5C560, rgba(245,197,96,.25)); }
-  .ins-story p { margin: 18px 0 0; max-width: 900px; color: rgba(255,255,255,.86); font-size: clamp(15px, 1.15vw, 18px); line-height: 1.78; }
+  .ins-story-paras p { margin: 0; color: rgba(255,255,255,.86); font-size: clamp(13.5px, min(1.05vw, 2.2vh), 16px); line-height: 1.65; }
+  .ins-story-paras p + p { margin-top: clamp(8px, 1.4vh, 12px); }
   .ins-slant {
-    display: inline-block; max-width: 100%; margin-top: 24px; padding: 14px 38px; transform: skewX(-8deg);
+    display: inline-block; max-width: 100%; margin-top: clamp(12px, 2vh, 20px); padding: clamp(8px, 1.4vh, 12px) 34px; transform: skewX(-8deg);
     border: 1px solid rgba(245,197,96,.5); background: linear-gradient(90deg, rgba(245,197,96,.18), rgba(245,197,96,.04));
     box-shadow: 0 0 34px rgba(245,197,96,.08);
   }
   .ins-slant > div { transform: skewX(8deg); }
-  .ins-slant .small { display: block; margin: 0 0 4px; color: rgba(246,218,155,.85); font: italic 400 clamp(15px, 1.3vw, 18px)/1.4 'Source Serif 4', Georgia, serif; }
-  .ins-slant .lead { display: block; margin: 0; color: #F6DA9B; font: italic 500 clamp(18px, 1.9vw, 26px)/1.45 'Source Serif 4', Georgia, serif; }
+  .ins-slant .small { display: block; margin: 0 0 3px; color: rgba(246,218,155,.85); font: italic 400 clamp(13px, 1.15vw, 16px)/1.4 'Source Serif 4', Georgia, serif; }
+  .ins-slant .lead { display: block; margin: 0; color: #F6DA9B; font: italic 500 clamp(16px, min(1.7vw, 3.2vh), 23px)/1.4 'Source Serif 4', Georgia, serif; }
 
   /* METHOD */
   .ins-method { margin-top: clamp(40px, 5vw, 68px); text-align: center; }
@@ -201,10 +210,16 @@ const css = `
   @keyframes ins-glow { 0%,100% { text-shadow: 0 0 16px rgba(245,197,96,.2); } 50% { text-shadow: 0 0 36px rgba(245,197,96,.55); } }
   @keyframes ins-sheen { 0%,55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
 
+  @media (max-width: 1080px) {
+    .ins-midrow { grid-template-columns: 1fr; justify-items: center; }
+    .ins-stats { width: 100%; }
+  }
   @media (max-width: 960px) {
     .ins-shell { width: min(100% - 40px, 760px); }
+    .ins-screen { min-height: 0; }
     .ins-hero { grid-template-columns: 1fr; }
-    .ins-hero-photo { order: -1; max-width: 420px; width: 100%; margin-inline: auto; }
+    .ins-hero-photo { order: -1; width: min(260px, 70%); margin-inline: auto; }
+    .ins-story-grid { grid-template-columns: 1fr; gap: 16px; }
     .ins-bottom { grid-template-columns: 1fr; }
     .ins-title { white-space: normal; text-align: center; }
   }
@@ -216,7 +231,7 @@ const css = `
     .ins-title-row i { display: none; }
   }
   @media (max-width: 600px) {
-    .instructor-section { padding: 44px 0; }
+    .instructor-section { padding: 28px 0 44px; }
     .ins-shell { width: calc(100% - 28px); }
     .ins-eyebrow { gap: 9px; font-size: 10px; letter-spacing: .16em; }
     .ins-stats { grid-template-columns: 1fr; }
@@ -305,7 +320,7 @@ export function InstructorSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, margin: "-80px" });
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  const portraitY = useTransform(scrollYProgress, [0, 1], ["-8%", "0%"]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], ["-7%", "0%"]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -330,129 +345,132 @@ export function InstructorSection() {
         </div>
 
         <div className="ins-shell">
-          {/* ===== HERO: tên + thống kê bên trái, ảnh bên phải ===== */}
-          <div className="ins-hero">
-            <div className="ins-hero-text">
-              <motion.div
-                className="ins-eyebrow"
-                initial={{ opacity: 0, y: 10 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8 }}
-              >
-                <DrawLine />
-                <span>Người đồng hành cùng bạn</span>
-                <DrawLine />
-              </motion.div>
+          {/* ===== MỘT MÀN HÌNH: hero + câu chuyện ===== */}
+          <div className="ins-screen">
+            <div className="ins-hero">
+              <div className="ins-hero-text">
+                <motion.div
+                  className="ins-eyebrow"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.8 }}
+                >
+                  <DrawLine />
+                  <span>Người đồng hành cùng bạn</span>
+                  <DrawLine />
+                </motion.div>
 
-              <h1 className="ins-name" aria-label="NGA ALCHEMIST">
-                {NAME_LETTERS.map((ch, i) => (
-                  <motion.span
-                    key={i}
-                    aria-hidden="true"
-                    initial={{ opacity: 0, y: 22, filter: "blur(10px)" }}
-                    animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-                    transition={{ duration: 0.8, delay: 0.3 + i * 0.05, ease: EASE }}
-                    style={{ display: "inline-block", whiteSpace: "pre" }}
-                  >
-                    {ch === " " ? "\u00A0" : ch}
-                  </motion.span>
-                ))}
-              </h1>
+                <h1 className="ins-name" aria-label="NGA ALCHEMIST">
+                  {NAME_LETTERS.map((ch, i) => (
+                    <motion.span
+                      key={i}
+                      aria-hidden="true"
+                      initial={{ opacity: 0, y: 22, filter: "blur(10px)" }}
+                      animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+                      transition={{ duration: 0.8, delay: 0.3 + i * 0.05, ease: EASE }}
+                      style={{ display: "inline-block", whiteSpace: "pre" }}
+                    >
+                      {ch === " " ? "\u00A0" : ch}
+                    </motion.span>
+                  ))}
+                </h1>
+
+                <motion.div
+                  className="ins-midrow"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.9, delay: 1.0, ease: EASE }}
+                >
+                  <div className="ins-creds">
+                    <Award size={28} aria-hidden="true" />
+                    <div>
+                      <span>Founder of Inner Safety Method™</span>
+                      <span>Certified Hypnotherapist (CTAA Accredited)</span>
+                    </div>
+                  </div>
+
+                  <div className="ins-stats">
+                    <motion.div className="ins-stat" whileHover={{ y: -3 }}>
+                      <Users size={30} aria-hidden="true" />
+                      <div>
+                        <span className="ins-stat-number"><CountUp to={500} suffix="+" /></span>
+                        <span className="ins-stat-copy">khách hàng &amp; học viên<br />đã đồng hành</span>
+                      </div>
+                    </motion.div>
+                    <motion.div className="ins-stat" whileHover={{ y: -3 }}>
+                      <CalendarDays size={30} aria-hidden="true" />
+                      <div>
+                        <span className="ins-stat-number"><CountUp to={4} suffix="+ năm" /></span>
+                        <span className="ins-stat-copy">thực hành &amp;<br />đồng hành 1:1</span>
+                      </div>
+                    </motion.div>
+                  </div>
+                </motion.div>
+
+                <Reveal delay={0.1}>
+                  <p className="ins-hero-quote">
+                    “Tôi không tạo ra Beyond Fear từ lý thuyết. Nó được hình thành từ hành trình cá nhân và hơn 4 năm đồng hành 1:1.”
+                  </p>
+                </Reveal>
+              </div>
 
               <motion.div
-                className="ins-creds"
-                initial={{ opacity: 0, y: 12 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8, delay: 1.0, ease: EASE }}
+                className="ins-hero-photo"
+                initial={{ opacity: 0, x: 36 }}
+                animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 1, ease: EASE }}
               >
-                <Award size={30} aria-hidden="true" />
-                <div>
-                  <span>Founder of Inner Safety Method™</span>
-                  <span>Certified Hypnotherapist (CTAA Accredited)</span>
+                <div className="ins-portrait-wrap">
+                  <motion.img
+                    src={HERO_IMAGE}
+                    alt="Nga Alchemist, người sáng lập Inner Safety Method"
+                    className="ins-portrait"
+                    style={{ y: portraitY }}
+                  />
                 </div>
               </motion.div>
-
-              <motion.div
-                className="ins-stats"
-                initial={{ opacity: 0, y: 18 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.9, delay: 1.2, ease: EASE }}
-              >
-                <motion.div className="ins-stat" whileHover={{ y: -3 }}>
-                  <Users size={34} aria-hidden="true" />
-                  <div>
-                    <span className="ins-stat-number"><CountUp to={500} suffix="+" /></span>
-                    <span className="ins-stat-copy">khách hàng &amp; học viên<br />đã đồng hành</span>
-                  </div>
-                </motion.div>
-                <motion.div className="ins-stat" whileHover={{ y: -3 }}>
-                  <CalendarDays size={34} aria-hidden="true" />
-                  <div>
-                    <span className="ins-stat-number"><CountUp to={4} suffix="+ năm" /></span>
-                    <span className="ins-stat-copy">thực hành &amp;<br />đồng hành 1:1</span>
-                  </div>
-                </motion.div>
-              </motion.div>
-
-              <Reveal delay={0.1}>
-                <p className="ins-hero-quote">
-                  “Tôi không tạo ra Beyond Fear từ lý thuyết. Nó được hình thành từ hành trình cá nhân và hơn 4 năm đồng hành 1:1.”
-                </p>
-              </Reveal>
             </div>
 
-            <motion.div
-              className="ins-hero-photo"
-              initial={{ opacity: 0, x: 36 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 1, ease: EASE }}
-            >
-              <div className="ins-portrait-wrap">
-                <motion.img
-                  src={HERO_IMAGE}
-                  alt="Nga Alchemist, người sáng lập Inner Safety Method"
-                  className="ins-portrait"
-                  style={{ y: portraitY }}
-                />
-              </div>
-            </motion.div>
-          </div>
-
-          {/* ===== STORY ===== */}
-          <div className="ins-story">
-            <Reveal>
-              <h3 className="ins-story-title">
-                <motion.span
-                  className="ins-story-line"
-                  initial={{ scaleY: 0 }}
-                  whileInView={{ scaleY: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.4, ease: EASE }}
-                  aria-hidden="true"
-                />
-                Tôi cũng từng biết rất rõ mình muốn gì, nhưng vẫn chưa thể bước tới.
-              </h3>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <p>
-                Sau những đổ vỡ trong gia đình, phá sản, nợ nần và những lần phải bắt đầu lại, tôi dành nhiều năm để tìm hiểu về bản thân và cách những khuôn mẫu bên trong ảnh hưởng đến lựa chọn của mình.
-              </p>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <p>
-                Nhưng ngay cả khi đã hiểu rất nhiều, tôi vẫn trì hoãn, tự nghi ngờ, né tránh việc xuất hiện và quay lại những lựa chọn mà tôi biết không còn phù hợp.
-              </p>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <div className="ins-slant">
-                <div>
-                  <span className="small">Tôi dần nhận ra:</span>
-                  <span className="lead">
-                    Khoảng cách giữa điều mình hiểu và cuộc sống mình thực sự sống thường nằm ở những khuôn mẫu mình vẫn đang lặp lại.
-                  </span>
+            <div className="ins-story">
+              <div className="ins-story-grid">
+                <Reveal>
+                  <h3 className="ins-story-title">
+                    <motion.span
+                      className="ins-story-line"
+                      initial={{ scaleY: 0 }}
+                      whileInView={{ scaleY: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1.4, ease: EASE }}
+                      aria-hidden="true"
+                    />
+                    Tôi cũng từng biết rất rõ mình muốn gì, nhưng vẫn chưa thể bước tới.
+                  </h3>
+                </Reveal>
+                <div className="ins-story-paras">
+                  <Reveal delay={0.05}>
+                    <p>
+                      Sau những đổ vỡ trong gia đình, phá sản, nợ nần và những lần phải bắt đầu lại, tôi dành nhiều năm để tìm hiểu về bản thân và cách những khuôn mẫu bên trong ảnh hưởng đến lựa chọn của mình.
+                    </p>
+                  </Reveal>
+                  <Reveal delay={0.1}>
+                    <p>
+                      Nhưng ngay cả khi đã hiểu rất nhiều, tôi vẫn trì hoãn, tự nghi ngờ, né tránh việc xuất hiện và quay lại những lựa chọn mà tôi biết không còn phù hợp.
+                    </p>
+                  </Reveal>
                 </div>
               </div>
-            </Reveal>
+
+              <Reveal delay={0.05}>
+                <div className="ins-slant">
+                  <div>
+                    <span className="small">Tôi dần nhận ra:</span>
+                    <span className="lead">
+                      Khoảng cách giữa điều mình hiểu và cuộc sống mình thực sự sống thường nằm ở những khuôn mẫu mình vẫn đang lặp lại.
+                    </span>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
           </div>
 
           {/* ===== METHOD ===== */}
