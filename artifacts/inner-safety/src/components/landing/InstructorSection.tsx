@@ -2,7 +2,7 @@ import { motion, MotionConfig, useInView } from "framer-motion";
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { Award, CalendarDays, Layers, Lightbulb, Mountain, Search, Split, Users } from "lucide-react";
-import ngaPortrait from "@assets/nga-portrait.png";
+import ngaPortrait from "@assets/nga-hero.png";
 import ngaEvent from "@assets/nga-event.jpg";
 
 const FONT_ID = "font-beyond-fear-instructor";
@@ -67,7 +67,7 @@ const css = `
     position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 24px;
     border: 1px solid rgba(245,197,96,.55); box-shadow: 0 18px 54px rgba(0,0,0,.44), 0 0 28px rgba(245,197,96,.12);
   }
-  .ins-portrait { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 22%; filter: saturate(.92); }
+  .ins-portrait { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 74% center; filter: saturate(.95); }
   .ins-portrait-frame::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, transparent 60%, rgba(12,8,17,.55));
