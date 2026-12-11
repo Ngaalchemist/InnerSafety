@@ -116,25 +116,85 @@ const css = `
     font: italic 400 clamp(14px, min(1.35vw, 2.5vh), 18px)/1.5 'Source Serif 4', Georgia, serif;
   }
 
-  /* STORY */
-  .ins-story { max-width: none; }
-  .ins-story-grid { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  /* STORY — simple premium editorial */
+  .ins-story {
+    max-width: 980px;
+    margin: clamp(26px, 4vh, 44px) auto 0;
+  }
+  .ins-story-grid {
+    display: block;
+  }
   .ins-story-title {
-    position: relative; margin: 0; padding-left: clamp(16px, 2.2vw, 26px);
-    color: #F4D288; font: italic 600 clamp(21px, min(2.5vw, 4.3vh), 34px)/1.3 'Source Serif 4', Georgia, serif;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    max-width: 820px;
+    color: #F4D288;
+    font: 500 clamp(24px, min(2.7vw, 4.4vh), 36px)/1.35 'Source Serif 4', Georgia, serif;
     text-wrap: balance;
   }
-  .ins-story-line { position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; transform-origin: top; background: linear-gradient(180deg, #F5C560, rgba(245,197,96,.25)); }
-  .ins-story-paras p { margin: 0; color: rgba(255,255,255,.86); font-size: clamp(13.5px, min(1.05vw, 2.2vh), 16px); line-height: 1.65; }
-  .ins-story-paras p + p { margin-top: clamp(8px, 1.4vh, 12px); }
-  .ins-slant {
-    display: inline-block; max-width: 100%; margin-top: clamp(12px, 2vh, 20px); padding: clamp(8px, 1.4vh, 12px) 34px; transform: skewX(-8deg);
-    border: 1px solid rgba(245,197,96,.5); background: linear-gradient(90deg, rgba(245,197,96,.18), rgba(245,197,96,.04));
-    box-shadow: 0 0 34px rgba(245,197,96,.08);
+  .ins-story-line { display: none; }
+
+  .ins-story-paras {
+    max-width: 820px;
+    margin-top: clamp(18px, 2.5vh, 26px);
   }
-  .ins-slant > div { transform: skewX(8deg); }
-  .ins-slant .small { display: block; margin: 0 0 3px; color: rgba(246,218,155,.85); font: italic 400 clamp(13px, 1.15vw, 16px)/1.4 'Source Serif 4', Georgia, serif; }
-  .ins-slant .lead { display: block; margin: 0; color: #F6DA9B; font: italic 500 clamp(16px, min(1.7vw, 3.2vh), 23px)/1.4 'Source Serif 4', Georgia, serif; }
+  .ins-story-paras p {
+    margin: 0;
+    color: rgba(255,255,255,.82);
+    font-size: clamp(14px, min(1.08vw, 2.15vh), 16px);
+    line-height: 1.8;
+  }
+  .ins-story-paras p + p {
+    margin-top: 12px;
+  }
+
+  .ins-slant {
+    display: block;
+    width: 100%;
+    margin-top: clamp(22px, 3vh, 30px);
+    padding: clamp(18px, 2.5vh, 24px) clamp(20px, 3vw, 34px);
+    transform: none;
+    border: 1px solid rgba(245,197,96,.28);
+    border-left: 3px solid #E9BD62;
+    border-radius: 12px;
+    background: rgba(245,197,96,.045);
+    box-shadow: none;
+  }
+  .ins-slant > div { transform: none; }
+  .ins-slant .small {
+    display: block;
+    margin: 0 0 7px;
+    color: rgba(246,218,155,.72);
+    font: 500 12px/1.4 'Be Vietnam Pro', sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .ins-slant .lead {
+    display: block;
+    margin: 0;
+    max-width: 900px;
+    color: #F6DA9B;
+    font: 500 clamp(18px, min(1.7vw, 3vh), 23px)/1.55 'Source Serif 4', Georgia, serif;
+  }
+
+  .ins-story-bridge {
+    margin-top: clamp(24px, 3.2vh, 34px);
+    padding-top: clamp(20px, 2.6vh, 28px);
+    border-top: 1px solid rgba(245,197,96,.20);
+    max-width: 820px;
+  }
+  .ins-story-bridge p {
+    margin: 0;
+    color: rgba(255,255,255,.80);
+    font-size: clamp(14px, 1.05vw, 16px);
+    line-height: 1.75;
+  }
+  .ins-story-bridge p + p { margin-top: 8px; }
+  .ins-story-bridge strong {
+    color: #F3D28C;
+    font-weight: 600;
+  }
 
   /* METHOD */
   .ins-method { margin-top: clamp(40px, 5vw, 68px); text-align: center; }
@@ -236,8 +296,7 @@ const css = `
     .ins-eyebrow { gap: 9px; font-size: 10px; letter-spacing: .16em; }
     .ins-stats { grid-template-columns: 1fr; }
     .ins-stat + .ins-stat { border-left: 0; border-top: 1px solid rgba(245,197,96,.3); }
-    .ins-slant { transform: skewX(-4deg); padding: 12px 22px; }
-    .ins-slant > div { transform: skewX(4deg); }
+    .ins-slant { padding: 16px 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .instructor-section *, .instructor-section *::before, .instructor-section *::after {
@@ -472,13 +531,11 @@ export function InstructorSection() {
               </Reveal>
 
               <Reveal delay={0.08}>
-                <p className="ins-method-intro">
-                  <strong>Có một thời điểm, học thêm không còn là câu trả lời.</strong>
-                  <br />
-                  Điều cần thiết có thể chỉ đơn giản là nhìn rõ điều gì vẫn đang kéo mình về lựa chọn quen thuộc.
-                  <br />
-                  <strong>Beyond Fear bắt đầu từ chính nơi đó.</strong>
-                </p>
+                <div className="ins-story-bridge">
+                  <p><strong>Có một thời điểm, học thêm không còn là câu trả lời.</strong></p>
+                  <p>Điều cần thiết có thể chỉ đơn giản là nhìn rõ điều gì vẫn đang kéo mình về lựa chọn quen thuộc.</p>
+                  <p><strong>Beyond Fear bắt đầu từ chính nơi đó.</strong></p>
+                </div>
               </Reveal>
             </div>
           </div>
