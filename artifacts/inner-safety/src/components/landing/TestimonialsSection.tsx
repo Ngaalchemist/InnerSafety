@@ -136,7 +136,7 @@ export function TestimonialsSection() {
             {' '}Trải Nghiệm Beyond Fear?
           </h2>
 
-          <p className="mt-5 text-sm sm:text-base md:text-lg text-foreground/68 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-5 text-sm sm:text-base md:text-lg text-foreground/68 max-w-3xl mx-auto sm:whitespace-nowrap">
             Chia sẻ chân thực từ những học viên đã trải nghiệm và thực hành cùng Beyond Fear™.
           </p>
         </motion.header>
