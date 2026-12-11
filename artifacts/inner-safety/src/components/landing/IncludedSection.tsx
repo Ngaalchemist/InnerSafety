@@ -93,11 +93,12 @@ const TWK: [number, number, number][] = [
 ];
 
 const css = `
-  .inc { position: relative; isolation: isolate; overflow: hidden; color: #fff8ed; font-family: 'Be Vietnam Pro', system-ui, sans-serif; padding: 64px 0 88px; }
+  .inc { position: relative; isolation: isolate; overflow: hidden; color: #fff8ed; font-family: 'Be Vietnam Pro', system-ui, sans-serif; padding: clamp(96px, 10vw, 170px) 0 clamp(88px, 9vw, 150px); }
   .inc *, .inc *::before, .inc *::after { box-sizing: border-box; }
   .inc-in { position: relative; z-index: 1; width: min(100% - 48px, 1120px); margin-inline: auto; }
 
   /* Khói tím trôi chậm phía sau, trong suốt để hoà với nền chung */
+  .inc-bgfx { position: absolute; inset: 0; z-index: 0; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%, #000 76%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 24%, #000 76%, transparent 100%); }
   .inc-wisp { position: absolute; z-index: 0; pointer-events: none; border-radius: 50%; filter: blur(70px); opacity: .55; animation: inc-drift 26s ease-in-out infinite alternate; }
   .inc-wisp.a { width: 46vw; height: 30vw; left: -10vw; top: -6vw; background: radial-gradient(closest-side, rgba(150,60,150,.55), transparent); }
   .inc-wisp.b { width: 40vw; height: 26vw; right: -12vw; top: 34%; background: radial-gradient(closest-side, rgba(120,60,170,.45), transparent); animation-duration: 32s; animation-delay: -9s; }
@@ -214,7 +215,7 @@ const css = `
   .inc-ben span.d { display: block; margin-top: 5px; font-size: clamp(12.5px, 1.35vw, 15.5px); line-height: 1.4; font-weight: 300; color: rgba(255,255,255,.75); }
 
   @media (max-width: 900px) {
-    .inc { padding: 48px 0 64px; }
+    .inc { padding: 72px 0 72px; }
     .inc-cols { grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
     .inc-ben { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
     .inc-ben li + li::before { display: none; }
@@ -246,9 +247,12 @@ export function IncludedSection({ ctaHref = "#final-cta", onCtaClick }: { ctaHre
     <MotionConfig reducedMotion="user">
       <section className="inc" aria-labelledby="inc-show-title">
         <style>{css}</style>
-        <span className="inc-wisp a" aria-hidden="true" />
-        <span className="inc-wisp b" aria-hidden="true" />
-        <span className="inc-wisp c" aria-hidden="true" />
+        {/* Khói tím nằm trong một lớp có mặt nạ mờ dần ở mép trên và dưới, để không bị cắt cứng ở ranh giới section */}
+        <div className="inc-bgfx" aria-hidden="true">
+          <span className="inc-wisp a" />
+          <span className="inc-wisp b" />
+          <span className="inc-wisp c" />
+        </div>
 
         <div className="inc-in">
           {/* Mở đầu: headline hiện TRƯỚC, rồi poster bộ công cụ sáng dần lên */}
