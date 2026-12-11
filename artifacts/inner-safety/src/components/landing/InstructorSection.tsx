@@ -70,19 +70,43 @@ const css = `
 
   /* ===== MỘT MÀN HÌNH: hero + câu chuyện ===== */
   .ins-screen {
-    display: flex; flex-direction: column; justify-content: flex-start;
-    gap: clamp(12px, 2vh, 22px); min-height: min(calc(100svh - 64px), 760px);
-    padding-top: clamp(8px, 1.5vh, 14px);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+    padding-top: 0;
   }
 
   /* HERO: chữ trái, ảnh phải */
-  .ins-hero { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(280px,.75fr); gap: clamp(24px, 3.2vw, 48px); align-items: start; }
-  .ins-hero-text { order: 1; min-width: 0; text-align: left; }
-  .ins-hero-photo { order: 2; width: 100%; max-width: 350px; justify-self: end; }
+  .ins-hero {
+    display: grid;
+    grid-template-columns: minmax(0,1.18fr) minmax(360px,.82fr);
+    gap: clamp(24px, 3vw, 42px);
+    align-items: stretch;
+  }
+  .ins-hero-text {
+    order: 1;
+    min-width: 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .ins-hero-photo {
+    order: 2;
+    width: 100%;
+    max-width: 430px;
+    justify-self: end;
+    align-self: stretch;
+  }
   .ins-portrait-wrap {
-    position: relative; aspect-ratio: 5 / 6; overflow: hidden; border-radius: 24px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(245,197,96,.24);
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .ins-portrait { width: 100%; height: 108%; display: block; object-fit: cover; object-position: center 18%; will-change: transform; }
 
@@ -97,23 +121,28 @@ const css = `
     font-size: clamp(28px, min(4.2vw, 7.2vh), 58px); line-height: 1; letter-spacing: .04em; color: #F2CB7E;
     animation: ins-glow 5s ease-in-out infinite;
   }
-  .ins-midrow { margin-top: clamp(16px, 2.2vh, 24px); }
+  .ins-midrow { margin-top: clamp(14px, 1.8vh, 18px); }
   .ins-creds {
-    display: flex; align-items: flex-start; gap: 10px; text-align: left;
-    margin-top: 14px; padding-top: 14px;
-    border-top: 1px solid rgba(245,197,96,.24);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    margin-top: 12px;
   }
   .ins-creds svg { flex: none; color: #F5C560; margin-top: 2px; }
-  .ins-creds div { display: grid; gap: 6px; }
+  .ins-creds div { display: grid; gap: 4px; }
   .ins-creds span {
-    color: rgba(255,255,255,.82);
-    font-size: clamp(11.5px, .95vw, 13.5px);
-    line-height: 1.45;
+    color: #F6EAD8;
+    font-size: clamp(12.5px, 1vw, 15px);
+    line-height: 1.35;
   }
   .ins-stats {
-    display: grid; grid-template-columns: 1fr 1fr; padding: 3px;
-    max-width: 680px;
-    border: 1px solid rgba(245,197,96,.28); border-radius: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3px;
+    max-width: 620px;
+    border: 1px solid rgba(245,197,96,.30);
+    border-radius: 14px;
     background: rgba(245,197,96,.035);
   }
   .ins-stat { display: flex; align-items: center; justify-content: center; gap: 12px; padding: clamp(6px, 1.2vh, 11px) 12px; text-align: left; }
@@ -122,92 +151,100 @@ const css = `
   .ins-stat-number { display: block; color: #F5C560; font: 600 clamp(22px, min(2.1vw, 4vh), 30px)/1.05 'Be Vietnam Pro', sans-serif; }
   .ins-stat-copy { display: block; margin-top: 2px; color: rgba(255,255,255,.85); font-size: clamp(11.5px, 1vw, 13px); line-height: 1.35; }
   .ins-hero-quote {
-    margin: clamp(16px, 2.2vh, 22px) 0 0;
-    max-width: 720px;
+    margin: clamp(16px, 2vh, 20px) auto 0;
+    max-width: 620px;
     color: #F6E0B6;
-    font: italic 500 clamp(15px, min(1.45vw, 2.6vh), 19px)/1.55 'Source Serif 4', Georgia, serif;
-    text-shadow: 0 0 14px rgba(245,197,96,.08);
+    text-align: center;
+    font: italic 500 clamp(14px, min(1.25vw, 2.3vh), 18px)/1.5 'Source Serif 4', Georgia, serif;
+    text-shadow: 0 0 12px rgba(245,197,96,.06);
   }
 
-  /* STORY — simple premium editorial */
+  /* STORY — dense two-column editorial block */
   .ins-story {
-    max-width: 980px;
-    margin: clamp(12px, 2.2vh, 24px) auto 0;
+    max-width: none;
+    margin: 24px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(245,197,96,.20);
   }
   .ins-story-grid {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);
+    gap: clamp(28px, 3.5vw, 50px);
+    align-items: start;
   }
   .ins-story-title {
     position: relative;
     margin: 0;
-    padding: 0;
-    max-width: 820px;
+    padding-left: 22px;
+    max-width: 100%;
     color: #F4D288;
-    font: 500 clamp(24px, min(2.7vw, 4.4vh), 36px)/1.35 'Source Serif 4', Georgia, serif;
+    font: italic 600 clamp(24px, min(2.4vw, 4vh), 34px)/1.32 'Source Serif 4', Georgia, serif;
     text-wrap: balance;
   }
-  .ins-story-line { display: none; }
-
+  .ins-story-line {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    transform-origin: top;
+    background: linear-gradient(180deg, #F5C560, rgba(245,197,96,.18));
+  }
   .ins-story-paras {
-    max-width: 820px;
-    margin-top: clamp(18px, 2.5vh, 26px);
+    max-width: none;
+    margin-top: 0;
+    padding-left: 22px;
+    border-left: 1px solid rgba(245,197,96,.22);
   }
   .ins-story-paras p {
     margin: 0;
-    color: rgba(255,255,255,.82);
-    font-size: clamp(14px, min(1.08vw, 2.15vh), 16px);
-    line-height: 1.8;
+    color: rgba(255,255,255,.84);
+    font-size: clamp(13.5px, min(1vw, 2vh), 15.5px);
+    line-height: 1.68;
   }
-  .ins-story-paras p + p {
-    margin-top: 12px;
-  }
-
+  .ins-story-paras p + p { margin-top: 10px; }
   .ins-slant {
     display: block;
     width: 100%;
-    margin-top: clamp(22px, 3vh, 30px);
-    padding: clamp(18px, 2.5vh, 24px) clamp(20px, 3vw, 34px);
+    margin-top: 20px;
+    padding: 15px 22px;
     transform: none;
-    border: 1px solid rgba(245,197,96,.28);
+    border: 1px solid rgba(245,197,96,.25);
     border-left: 3px solid #E9BD62;
-    border-radius: 12px;
-    background: rgba(245,197,96,.045);
+    border-radius: 10px;
+    background: rgba(245,197,96,.035);
     box-shadow: none;
   }
   .ins-slant > div { transform: none; }
   .ins-slant .small {
     display: block;
-    margin: 0 0 7px;
-    color: rgba(246,218,155,.72);
-    font: 500 12px/1.4 'Be Vietnam Pro', sans-serif;
+    margin: 0 0 5px;
+    color: rgba(246,218,155,.7);
+    font: 500 11px/1.4 'Be Vietnam Pro', sans-serif;
     letter-spacing: .08em;
     text-transform: uppercase;
   }
   .ins-slant .lead {
     display: block;
     margin: 0;
-    max-width: 900px;
     color: #F6DA9B;
-    font: 500 clamp(18px, min(1.7vw, 3vh), 23px)/1.55 'Source Serif 4', Georgia, serif;
+    font: italic 500 clamp(17px, min(1.5vw, 2.8vh), 21px)/1.45 'Source Serif 4', Georgia, serif;
   }
-
   .ins-story-bridge {
-    margin-top: clamp(24px, 3.2vh, 34px);
-    padding-top: clamp(20px, 2.6vh, 28px);
-    border-top: 1px solid rgba(245,197,96,.20);
-    max-width: 820px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(245,197,96,.16);
+    max-width: 860px;
   }
   .ins-story-bridge p {
     margin: 0;
-    color: rgba(255,255,255,.80);
-    font-size: clamp(14px, 1.05vw, 16px);
-    line-height: 1.75;
+    color: rgba(255,255,255,.78);
+    font-size: clamp(13.5px, 1vw, 15px);
+    line-height: 1.7;
   }
-  .ins-story-bridge p + p { margin-top: 8px; }
-  .ins-story-bridge strong {
-    color: #F3D28C;
-    font-weight: 600;
-  }
+  .ins-story-bridge p + p { margin-top: 6px; }
+  .ins-story-bridge strong { color: #F3D28C; font-weight: 600; }
 
   /* METHOD */
   .ins-method { margin-top: clamp(40px, 5vw, 68px); text-align: center; }
@@ -292,10 +329,11 @@ const css = `
     .ins-hero { grid-template-columns: 1fr; }
     .ins-hero-text { text-align: center; }
     .ins-eyebrow { justify-content: center; }
-    .ins-hero-photo { order: -1; width: min(280px, 78%); margin-inline: auto; justify-self: center; }
-    .ins-creds { text-align: left; }
+    .ins-creds { justify-content: center; text-align: left; }
+    .ins-hero-photo { order: -1; width: min(320px, 82%); margin-inline: auto; justify-self: center; }
     .ins-stats { margin-inline: auto; }
-    .ins-story-grid { grid-template-columns: 1fr; gap: 16px; }
+    .ins-story-grid { grid-template-columns: 1fr; gap: 18px; }
+    .ins-story-paras { padding-left: 0; border-left: 0; }
     .ins-bottom { grid-template-columns: 1fr; }
     .ins-title { white-space: normal; text-align: center; }
   }
@@ -450,6 +488,14 @@ export function InstructorSection() {
                   ))}
                 </h1>
 
+                <div className="ins-creds">
+                  <Award size={22} aria-hidden="true" />
+                  <div>
+                    <span>Founder of Inner Safety Method™</span>
+                    <span>Certified Hypnotherapist (CTAA Accredited)</span>
+                  </div>
+                </div>
+
                 <motion.div
                   className="ins-midrow"
                   initial={{ opacity: 0, y: 14 }}
@@ -496,13 +542,6 @@ export function InstructorSection() {
                   />
                 </div>
 
-                <div className="ins-creds">
-                  <Award size={22} aria-hidden="true" />
-                  <div>
-                    <span>Founder of Inner Safety Method™</span>
-                    <span>Certified Hypnotherapist (CTAA Accredited)</span>
-                  </div>
-                </div>
               </motion.div>
             </div>
 
@@ -518,7 +557,7 @@ export function InstructorSection() {
                       transition={{ duration: 1.4, ease: EASE }}
                       aria-hidden="true"
                     />
-                    Tôi cũng từng biết rất rõ mình muốn gì, nhưng vẫn chưa thể bước tới.
+                    <Words text="Tôi cũng từng biết rất rõ mình muốn gì, nhưng vẫn chưa thể bước tới." />
                   </h3>
                 </Reveal>
                 <div className="ins-story-paras">
