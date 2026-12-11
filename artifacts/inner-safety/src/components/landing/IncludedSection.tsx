@@ -38,7 +38,7 @@ const benefits = [
   { Icon: Laptop, title: "Học online", desc: "mọi lúc, mọi nơi" },
   { Icon: Zap, title: "Truy cập ngay", desc: "sau khi đăng ký" },
   { Icon: ShieldCheck, title: "Hoàn tiền 7 ngày", desc: "nếu không phù hợp" },
-  { Icon: Users, title: "Cộng đồng riêng", desc: "hỗ trợ 24/7" },
+  { Icon: Users, title: "Cộng đồng riêng", desc: "truy cập bất cứ lúc nào" },
   { Icon: Layers, title: "Bài học ngắn gọn", desc: "dễ hiểu, dễ áp dụng" },
 ];
 
