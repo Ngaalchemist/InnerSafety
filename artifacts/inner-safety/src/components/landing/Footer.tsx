@@ -11,10 +11,10 @@ export function Footer() {
           className="font-serif font-black text-primary text-3xl sm:text-4xl tracking-wide mb-2"
           style={{ textShadow: '0 0 40px hsl(var(--primary) / 0.35)' }}
         >
-          BEYOND FEAR
+          BEYOND FEAR™
         </p>
         <p className="font-serif italic font-medium text-foreground text-base sm:text-lg mb-5">
-          7 Ngày Từ Sợ Hãi Đến Bình An · Nga Alchemist
+          7 ngày bước ra khỏi vòng lặp sinh tồn · Nga Alchemist
         </p>
 
         {/* Divider */}
@@ -34,7 +34,7 @@ export function Footer() {
           <p className="text-muted-foreground text-sm leading-relaxed">
             Kết quả chia sẻ trong trang này không đại diện cho kết quả điển hình. Kết quả của bạn
             sẽ khác nhau tùy thuộc vào hoàn cảnh cá nhân, mức độ cam kết thực hành và nhiều yếu tố
-            khác. Khóa học mang tính chất giáo dục và hỗ trợ phát triển bản thân, không thay thế
+            khác. Khóa học mang tính giáo dục và phát triển cá nhân, không thay thế
             cho tham vấn hoặc điều trị tâm lý/y tế chuyên sâu khi cần thiết.
           </p>
 
