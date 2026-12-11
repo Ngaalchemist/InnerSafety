@@ -3,6 +3,8 @@ import { motion, MotionConfig } from "framer-motion";
 import {
   ArrowRight, BookOpen, CalendarDays, Gift, Headphones, Laptop, Layers, RefreshCw, Scale, ShieldCheck, Sprout, Users, Zap,
 } from "lucide-react";
+// Ảnh bộ sản phẩm: giữ nguyên file cũ beyond-fear-included-bundle.png cùng thư mục với file này.
+import bundleImage from "./beyond-fear-included-bundle.png";
 
 // Cùng hệ font và màu với các section khác: Be Vietnam Pro, vàng #F5C560, nền dùng chung của trang (không tô nền riêng để không lộ đường ngăn giữa các section).
 const FONT_ID = "font-beyond-fear-included";
@@ -71,6 +73,31 @@ const css = `
   .inc-gold { background-image: linear-gradient(180deg, #FFE08A 0%, #E9A93A 100%); }
   .inc-gold.shimmer { background-image: linear-gradient(105deg, #FFE08A 0%, #E9A93A 38%, #FFF6D0 50%, #E9A93A 62%, #FFE08A 100%); background-size: 260% 100%; background-position: 100% 0; animation: inc-shimmer 9s ease-in-out 3s infinite; }
   @keyframes inc-shimmer { 0% { background-position: 100% 0; } 22%, 100% { background-position: 0% 0; } }
+
+
+  /* ── Phần mở đầu: tiêu đề "Bộ Công Cụ BEYOND FEAR™" + ảnh bộ sản phẩm ── */
+  .inc-show { position: relative; text-align: center; margin-bottom: clamp(56px, 8vw, 104px); }
+  .inc-show-h { position: relative; z-index: 2; margin: 0; color: #FFDCAA; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(30px, 4.3vw, 58px); line-height: 1.06; font-weight: 500; text-shadow: 0 2px 18px rgba(240,180,108,.28); }
+  .inc-show-h strong { display: block; font-size: 1.1em; font-weight: 600; letter-spacing: -.025em; }
+  .inc-ribbon { display: inline-flex; align-items: center; gap: 16px; margin-top: 18px; padding: 10px clamp(16px, 2.2vw, 36px); border-radius: 100px; position: relative; overflow: hidden;
+    background: linear-gradient(100deg, #E5A05F, #FFD18B, #E6A15D); color: #21121B; font-size: clamp(12px, 1.6vw, 23px); font-weight: 800; letter-spacing: .02em; box-shadow: 0 2px 26px rgba(238,177,92,.35); }
+  .inc-ribbon i { font-style: normal; font-size: .65em; animation: inc-twinkle 2.8s ease-in-out infinite; }
+  .inc-ribbon i:last-child { animation-delay: -1.4s; }
+  .inc-ribbon::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; left: -40%; background: linear-gradient(105deg, transparent, rgba(255,255,255,.6), transparent); transform: skewX(-18deg); animation: inc-shine 6s ease-in-out 2.5s infinite; }
+  @keyframes inc-twinkle { 0%, 100% { opacity: .45; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.35) rotate(18deg); } }
+  .inc-art { position: relative; z-index: 1; margin: clamp(10px, 2vw, 26px) auto 0; width: 100%; aspect-ratio: 1672 / 941; }
+  .inc-halo { position: absolute; z-index: -1; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid rgba(255,195,106,.45); border-radius: 50%;
+    box-shadow: 0 0 60px rgba(237,170,92,.22), inset 0 0 60px rgba(230,160,92,.12); pointer-events: none; animation: inc-halo 5.5s ease-in-out infinite; }
+  @keyframes inc-halo { 0%, 100% { opacity: .45; transform: translate(-50%, -50%) scale(.97); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
+  .inc-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; user-select: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-composite: intersect; }
+  .inc-spark { position: absolute; z-index: 2; width: 5px; height: 5px; border-radius: 50%; pointer-events: none; background: #FFDD96; box-shadow: 0 0 12px 4px rgba(252,178,84,.55); opacity: 0; animation: inc-spark 5s ease-in-out infinite; animation-delay: calc(var(--i) * -.9s); }
+  @keyframes inc-spark { 0%, 100% { opacity: 0; transform: translateY(10px) scale(.7); } 50% { opacity: 1; transform: translateY(-14px) scale(1.25); } }
+  /* Ánh sáng lướt nhẹ qua màn hình laptop */
+  .inc-scan { position: absolute; z-index: 2; left: 30.5%; top: 4.5%; width: 37%; height: 43%; overflow: hidden; pointer-events: none; border-radius: 1.2%; }
+  .inc-scan::after { content: ""; position: absolute; top: 0; bottom: 0; width: 25%; left: -30%; background: linear-gradient(100deg, transparent, rgba(255,205,140,.16), transparent); transform: skewX(-14deg); animation: inc-scan 7s ease-in-out 2s infinite; }
+  @keyframes inc-scan { 0% { left: -30%; } 35%, 100% { left: 120%; } }
 
   .inc-eyebrow { text-align: center; font-size: 13px; font-weight: 500; letter-spacing: .55em; padding-left: .55em; color: rgba(245,197,96,.95); margin: 0; }
   .inc-h, .inc-cta h2 { text-wrap: balance; }
@@ -146,13 +173,38 @@ export function IncludedSection({ ctaHref = "#final-cta", onCtaClick }: { ctaHre
   useIncludedFonts();
   return (
     <MotionConfig reducedMotion="user">
-      <section className="inc" aria-labelledby="inc-title">
+      <section className="inc" aria-labelledby="inc-show-title">
         <style>{css}</style>
         <span className="inc-wisp a" aria-hidden="true" />
         <span className="inc-wisp b" aria-hidden="true" />
         <span className="inc-wisp c" aria-hidden="true" />
 
         <div className="inc-in">
+          {/* Mở đầu: tiêu đề + ảnh bộ sản phẩm */}
+          <div className="inc-show">
+            <motion.h2 className="inc-show-h" id="inc-show-title" {...reveal(0)}>
+              Bộ Công Cụ<strong>BEYOND FEAR™</strong>
+            </motion.h2>
+            <motion.div {...reveal(0.3, 12)}>
+              <motion.div className="inc-ribbon" whileHover={{ scale: 1.03 }}><i>✦</i> TRỌN BỘ 7 CÔNG CỤ THỰC HÀNH <i>✦</i></motion.div>
+            </motion.div>
+            <motion.div
+              className="inc-art"
+              initial={{ opacity: 0, y: 26, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 1.1, delay: 0.1, ease: EASE }}
+              whileHover={{ scale: 1.012 }}
+            >
+              <span className="inc-halo" aria-hidden="true" />
+              {[{ left: "9%", top: "30%" }, { left: "90%", top: "18%" }, { left: "84%", top: "80%" }, { left: "20%", top: "86%" }, { left: "62%", top: "10%" }, { left: "47%", top: "60%" }].map((pos, i) => (
+                <span key={i} className="inc-spark" aria-hidden="true" style={{ ...pos, ["--i" as string]: i }} />
+              ))}
+              <span className="inc-scan" aria-hidden="true" />
+              <img src={bundleImage} alt="Minh họa bộ sản phẩm Beyond Fear™: máy tính, sổ thực hành, audio và các thẻ công cụ." width={1672} height={941} loading="lazy" decoding="async" data-testid="img-included-bundle" />
+            </motion.div>
+          </div>
+
           {/* Headline hiện trước, chữ nhỏ phía trên theo sau */}
           <motion.p className="inc-eyebrow" {...reveal(0.5, 8)}>BEYOND FEAR™</motion.p>
           <motion.h2 className="inc-h" id="inc-title" {...reveal(0.1)}>
