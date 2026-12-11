@@ -1,10 +1,10 @@
-import React, { useEffect } from "react";
-import { motion, MotionConfig } from "framer-motion";
+import React, { useEffect, useRef } from "react";
+import { motion, MotionConfig, useInView } from "framer-motion";
 import {
   ArrowRight, BookOpen, CalendarDays, Gift, Headphones, Laptop, Layers, RefreshCw, Scale, ShieldCheck, Sprout, Users, Zap,
 } from "lucide-react";
-// Ảnh bộ sản phẩm: giữ nguyên file cũ beyond-fear-included-bundle.png cùng thư mục với file này.
-import bundleImage from "./beyond-fear-included-bundle.png";
+// Ảnh bộ sản phẩm: giữ nguyên file cũ beyond-fear-included-bundle.jpg cùng thư mục với file này.
+import bundleImage from "./beyond-fear-included-bundle.jpg";
 
 // Cùng hệ font và màu với các section khác: Be Vietnam Pro, vàng #F5C560, nền dùng chung của trang (không tô nền riêng để không lộ đường ngăn giữa các section).
 const FONT_ID = "font-beyond-fear-included";
@@ -14,7 +14,7 @@ function useIncludedFonts() {
     const link = document.createElement("link");
     link.id = FONT_ID;
     link.rel = "stylesheet";
-    link.href = "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap";
+    link.href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400;1,8..60,500&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap";
     document.head.appendChild(link);
   }, []);
 }
@@ -56,6 +56,42 @@ const slide = (fromX: number, delay: number) => ({
   transition: { duration: 0.9, delay, ease: EASE },
 });
 
+
+// Toạ độ trên poster 1672x941.
+const W = 1672;
+const H = 941;
+const px = (x: number) => `${(x / W) * 100}%`;
+const py = (y: number) => `${(y / H) * 100}%`;
+const pw = (w: number) => `${(w / W) * 100}%`;
+const ph = (h: number) => `${(h / H) * 100}%`;
+const centerAt = (x: number, y: number) => ({ left: px(x), top: py(y), transform: "translate(-50%,-50%)" } as const);
+const itemV = {
+  hidden: { opacity: 0, y: 14, filter: "blur(6px)" },
+  show: (d: number) => ({ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" }, transition: { duration: 1.0, delay: d, ease: EASE } }),
+};
+// Lớp ngoài chỉ định vị, lớp trong chạy chuyển động để framer không ghi đè translate.
+function PAt({ pos, custom, className, as = "div", children }: { pos: React.CSSProperties; custom: number; className?: string; as?: "div" | "p" | "span"; children: React.ReactNode }) {
+  const M = motion[as] as typeof motion.div;
+  return (
+    <div className="abs" style={pos}>
+      <M variants={itemV} custom={custom} className={className} style={{ margin: 0 }}>{children}</M>
+    </div>
+  );
+}
+// Điểm phát sáng [x, y, rộng, cao]: sổ trái, bìa 21 ngày, hộp 5 phút, điện thoại, tai nghe, hai cuốn bên phải, phiếu thực hành, tablet
+const GLOWS: [number, number, number, number][] = [
+  [330, 590, 260, 200], [520, 600, 200, 160], [430, 690, 260, 180], [700, 700, 200, 240], [840, 690, 170, 150], [1090, 700, 280, 260], [1290, 690, 260, 260], [1050, 850, 280, 120],
+];
+const THUMBS = [642, 708, 773, 838, 902, 967, 1030];
+// Bụi vàng: [x, y (px poster), trễ, thời lượng, trôi ngang (cqw)]
+const DUST: [number, number, number, number, number][] = [
+  [330, 640, 0, 7, .8], [520, 650, 2.2, 7.6, -.7], [700, 760, 1.1, 6.8, .6], [860, 740, 3.4, 7.2, -.5], [1050, 760, 0.6, 7.4, .7], [1250, 750, 2.8, 6.6, -.8], [1400, 560, 4.0, 7.8, .5], [200, 560, 3.1, 7.2, .7],
+];
+// Hạt lấp lánh: [x, y, trễ]
+const TWK: [number, number, number][] = [
+  [930, 340, 0], [985, 360, .8], [905, 395, 1.6], [850, 330, 2.4], [1200, 330, 1.2], [260, 330, 2.0], [1500, 420, .4], [120, 480, 3.0], [1570, 260, 1.9],
+];
+
 const css = `
   .inc { position: relative; isolation: isolate; overflow: hidden; color: #fff8ed; font-family: 'Be Vietnam Pro', system-ui, sans-serif; padding: 64px 0 88px; }
   .inc *, .inc *::before, .inc *::after { box-sizing: border-box; }
@@ -75,29 +111,55 @@ const css = `
   @keyframes inc-shimmer { 0% { background-position: 100% 0; } 22%, 100% { background-position: 0% 0; } }
 
 
-  /* ── Phần mở đầu: tiêu đề "Bộ Công Cụ BEYOND FEAR™" + ảnh bộ sản phẩm ── */
-  .inc-show { position: relative; text-align: center; margin-bottom: clamp(56px, 8vw, 104px); }
-  .inc-show-h { position: relative; z-index: 2; margin: 0; color: #FFDCAA; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(30px, 4.3vw, 58px); line-height: 1.06; font-weight: 500; text-shadow: 0 2px 18px rgba(240,180,108,.28); }
-  .inc-show-h strong { display: block; font-size: 1.1em; font-weight: 600; letter-spacing: -.025em; }
-  .inc-ribbon { display: inline-flex; align-items: center; gap: 16px; margin-top: 18px; padding: 10px clamp(16px, 2.2vw, 36px); border-radius: 100px; position: relative; overflow: hidden;
-    background: linear-gradient(100deg, #E5A05F, #FFD18B, #E6A15D); color: #21121B; font-size: clamp(12px, 1.6vw, 23px); font-weight: 800; letter-spacing: .02em; box-shadow: 0 2px 26px rgba(238,177,92,.35); }
-  .inc-ribbon i { font-style: normal; font-size: .65em; animation: inc-twinkle 2.8s ease-in-out infinite; }
-  .inc-ribbon i:last-child { animation-delay: -1.4s; }
-  .inc-ribbon::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; left: -40%; background: linear-gradient(105deg, transparent, rgba(255,255,255,.6), transparent); transform: skewX(-18deg); animation: inc-shine 6s ease-in-out 2.5s infinite; }
-  @keyframes inc-twinkle { 0%, 100% { opacity: .45; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.35) rotate(18deg); } }
-  .inc-art { position: relative; z-index: 1; margin: clamp(10px, 2vw, 26px) auto 0; width: 100%; aspect-ratio: 1672 / 941; }
-  .inc-halo { position: absolute; z-index: -1; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid rgba(255,195,106,.45); border-radius: 50%;
-    box-shadow: 0 0 60px rgba(237,170,92,.22), inset 0 0 60px rgba(230,160,92,.12); pointer-events: none; animation: inc-halo 5.5s ease-in-out infinite; }
-  @keyframes inc-halo { 0%, 100% { opacity: .45; transform: translate(-50%, -50%) scale(.97); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
-  .inc-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; user-select: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-    -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-composite: intersect; }
-  .inc-spark { position: absolute; z-index: 2; width: 5px; height: 5px; border-radius: 50%; pointer-events: none; background: #FFDD96; box-shadow: 0 0 12px 4px rgba(252,178,84,.55); opacity: 0; animation: inc-spark 5s ease-in-out infinite; animation-delay: calc(var(--i) * -.9s); }
-  @keyframes inc-spark { 0%, 100% { opacity: 0; transform: translateY(10px) scale(.7); } 50% { opacity: 1; transform: translateY(-14px) scale(1.25); } }
-  /* Ánh sáng lướt nhẹ qua màn hình laptop */
-  .inc-scan { position: absolute; z-index: 2; left: 30.5%; top: 4.5%; width: 37%; height: 43%; overflow: hidden; pointer-events: none; border-radius: 1.2%; }
-  .inc-scan::after { content: ""; position: absolute; top: 0; bottom: 0; width: 25%; left: -30%; background: linear-gradient(100deg, transparent, rgba(255,205,140,.16), transparent); transform: skewX(-14deg); animation: inc-scan 7s ease-in-out 2s infinite; }
-  @keyframes inc-scan { 0% { left: -30%; } 35%, 100% { left: 120%; } }
+  /* ── Phần mở đầu: headline + poster bộ công cụ (ảnh đã xoá chữ, chữ thật đặt lên) ──
+     Tràn rộng hơn khung nội dung để ảnh to và rõ như poster, kích thước chữ theo cqw của khung ảnh. */
+  .inc-show { position: relative; width: 100vw; max-width: 1672px; margin: 0 0 clamp(56px, 8vw, 104px) 50%; transform: translateX(-50%); }
+  .inc-poster { position: relative; width: 100%; aspect-ratio: 1672 / 941; container-type: inline-size; }
+  .inc-poster .abs { position: absolute; white-space: nowrap; text-align: center; pointer-events: none; }
+  .inc-poster img.inc-bg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 90%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 90%, transparent 100%); mask-composite: intersect; }
+  .inc-p-eye { font-size: 1.12cqw; font-weight: 500 !important; letter-spacing: .45em; padding-left: .45em; color: rgba(245,197,96,.95); }
+  .inc-p-h { font-size: 2.72cqw; line-height: 1.2; font-weight: 700 !important; letter-spacing: -.003em; }
+  .inc-p-sub { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.43cqw; line-height: 1.4; font-style: italic; font-weight: 400; color: #F6E9D2; text-shadow: 0 0 18px rgba(245,197,96,.22); }
+
+  /* Lớp sáng sống động: chỉ là ánh sáng phủ lên ảnh, bắt đầu sau khi ảnh đã hiện */
+  .inc-poster .fx { position: absolute; pointer-events: none; opacity: 0; mix-blend-mode: screen; }
+  .inc-live .fx { animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-fill-mode: both; }
+  .inc-live .fx-ray { animation-name: inc-ray; animation-duration: 7s; animation-direction: alternate; animation-delay: calc(2s + var(--i) * 1.3s); }
+  @keyframes inc-ray { from { opacity: .15; transform: rotate(var(--r)) scale(.96); } to { opacity: .9; transform: rotate(var(--r)) scale(1.06); } }
+  .inc-live .fx-glow { animation-name: inc-breathe; animation-duration: 4.6s; animation-direction: alternate; animation-delay: calc(2s + var(--i) * .8s); }
+  @keyframes inc-breathe { from { opacity: .2; transform: scale(.88); } to { opacity: 1; transform: scale(1.1); } }
+  .inc-live .fx-brain { animation-name: inc-brain; animation-duration: 3.2s; animation-direction: alternate; animation-delay: 2s; }
+  @keyframes inc-brain { from { opacity: .25; transform: scale(.92); } to { opacity: 1; transform: scale(1.12); } }
+  .inc-live .fx-dust { width: .4cqw; height: .4cqw; border-radius: 9999px; background: #FFE6A8; box-shadow: 0 0 .7cqw .15cqw rgba(255,214,130,.85); mix-blend-mode: normal;
+    animation-name: inc-rise; animation-duration: var(--dur); animation-delay: calc(2.4s + var(--d)); animation-timing-function: ease-out; }
+  @keyframes inc-rise { 0% { opacity: 0; transform: translate(0,0) scale(.6); } 15% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--dx), -7cqw) scale(1); } }
+  .inc-live .fx-twk { width: .32cqw; height: .32cqw; border-radius: 9999px; background: #FFE9B8; box-shadow: 0 0 .55cqw .12cqw rgba(255,214,130,.8); mix-blend-mode: normal;
+    animation-name: inc-twk; animation-duration: 3.4s; animation-delay: calc(2s + var(--d)); }
+  @keyframes inc-twk { 0%, 100% { opacity: 0; transform: scale(.5); } 50% { opacity: 1; transform: scale(1.4); } }
+  /* Ánh sáng lướt qua màn hình laptop và tablet */
+  .inc-poster .fx-scan { overflow: hidden; border-radius: .6cqw; opacity: 1; mix-blend-mode: normal; }
+  .inc-poster .fx-scan::after { content: ""; position: absolute; top: 0; bottom: 0; width: 24%; left: -30%; background: linear-gradient(100deg, transparent, rgba(255,205,140,.2), transparent); transform: skewX(-14deg); }
+  .inc-live .fx-scan::after { animation: inc-scan 7.5s ease-in-out calc(2.5s + var(--d)) infinite; }
+  @keyframes inc-scan { 0% { left: -30%; } 38%, 100% { left: 125%; } }
+  /* Viền sáng chạy lần lượt qua 7 bài học 01 → 07 trên màn hình laptop */
+  .inc-live .fx-thumb { border: 1px solid rgba(255,225,160,0); border-radius: .35cqw; mix-blend-mode: normal; animation-name: inc-thumb; animation-duration: 8.4s; animation-delay: calc(3s + var(--i) * 1.2s); animation-timing-function: ease-out; }
+  @keyframes inc-thumb { 0% { opacity: 0; box-shadow: 0 0 0 rgba(245,197,96,0); border-color: rgba(255,225,160,0); } 4% { opacity: 1; box-shadow: 0 0 1.3cqw rgba(245,197,96,.7), inset 0 0 .9cqw rgba(245,197,96,.3); border-color: rgba(255,225,160,.95); } 12% { opacity: 0; } 100% { opacity: 0; } }
+  /* Đèn rọi theo con trỏ */
+  .inc-poster .inc-spot { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; mix-blend-mode: screen;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,190,100,.16), rgba(160,90,210,.06) 14cqw, transparent 26cqw); }
+  .inc-poster:hover .inc-spot { opacity: 1; }
+
+  /* Mobile: headline thường + ảnh cắt bỏ phần trống phía trên */
+  .inc-show-m { display: none; text-align: center; }
+  .inc-show-m h2 { margin: 14px 0 0; font-size: clamp(25px, 6.6vw, 40px); line-height: 1.22; font-weight: 700; text-wrap: balance; }
+  .inc-show-m p.sub { margin: 16px auto 0; max-width: 34em; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.5; color: #F6E9D2; text-wrap: balance; }
+  .inc-art-m { position: relative; width: 100%; aspect-ratio: 1672 / 700; margin-top: 12px; overflow: hidden; }
+  .inc-art-m img { position: absolute; left: 0; top: -34.2%; width: 100%; height: 134.2%; object-fit: cover;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+  @media (max-width: 900px) { .inc-show { display: none; } .inc-show-m { display: block; margin-bottom: 52px; } }
+  @media (prefers-reduced-motion: reduce) { .inc-poster .fx, .inc-poster .inc-spot { display: none !important; } }
 
   .inc-eyebrow { text-align: center; font-size: 13px; font-weight: 500; letter-spacing: .55em; padding-left: .55em; color: rgba(245,197,96,.95); margin: 0; }
   .inc-h, .inc-cta h2 { text-wrap: balance; }
@@ -171,6 +233,15 @@ const css = `
 
 export function IncludedSection({ ctaHref = "#final-cta", onCtaClick }: { ctaHref?: string; onCtaClick?: () => void }) {
   useIncludedFonts();
+  const posterRef = useRef<HTMLDivElement>(null);
+  const live = useInView(posterRef, { once: true, amount: 0.3 });
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = posterRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+    el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+  };
   return (
     <MotionConfig reducedMotion="user">
       <section className="inc" aria-labelledby="inc-show-title">
@@ -180,28 +251,75 @@ export function IncludedSection({ ctaHref = "#final-cta", onCtaClick }: { ctaHre
         <span className="inc-wisp c" aria-hidden="true" />
 
         <div className="inc-in">
-          {/* Mở đầu: tiêu đề + ảnh bộ sản phẩm */}
-          <div className="inc-show">
-            <motion.h2 className="inc-show-h" id="inc-show-title" {...reveal(0)}>
-              Bộ Công Cụ<strong>BEYOND FEAR™</strong>
-            </motion.h2>
-            <motion.div {...reveal(0.3, 12)}>
-              <motion.div className="inc-ribbon" whileHover={{ scale: 1.03 }}><i>✦</i> TRỌN BỘ 7 CÔNG CỤ THỰC HÀNH <i>✦</i></motion.div>
-            </motion.div>
+          {/* Mở đầu: headline hiện TRƯỚC, rồi poster bộ công cụ sáng dần lên */}
+          <div className="inc-show" aria-labelledby="inc-show-title" role="group">
             <motion.div
-              className="inc-art"
-              initial={{ opacity: 0, y: 26, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 1.1, delay: 0.1, ease: EASE }}
-              whileHover={{ scale: 1.012 }}
+              ref={posterRef}
+              onMouseMove={onMove}
+              className={`inc-poster${live ? " inc-live" : ""}`}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={{ hidden: {}, show: {} }}
             >
-              <span className="inc-halo" aria-hidden="true" />
-              {[{ left: "9%", top: "30%" }, { left: "90%", top: "18%" }, { left: "84%", top: "80%" }, { left: "20%", top: "86%" }, { left: "62%", top: "10%" }, { left: "47%", top: "60%" }].map((pos, i) => (
-                <span key={i} className="inc-spark" aria-hidden="true" style={{ ...pos, ["--i" as string]: i }} />
-              ))}
-              <span className="inc-scan" aria-hidden="true" />
-              <img src={bundleImage} alt="Minh họa bộ sản phẩm Beyond Fear™: máy tính, sổ thực hành, audio và các thẻ công cụ." width={1672} height={941} loading="lazy" decoding="async" data-testid="img-included-bundle" />
+              <motion.div
+                className="abs"
+                style={{ inset: 0 }}
+                variants={{ hidden: { opacity: 0, scale: 1.035, filter: "brightness(.55)" }, show: { opacity: 1, scale: 1, filter: "brightness(1)", transition: { duration: 2.2, delay: 1.1, ease: "easeOut" } } }}
+              >
+                <img className="inc-bg" src={bundleImage} alt="Bộ công cụ Beyond Fear™: máy tính bài học, sổ thực hành, audio, bộ thẻ và các công cụ ra quyết định." width={1672} height={941} decoding="async" data-testid="img-included-bundle" />
+              </motion.div>
+
+              <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+                <span className="inc-spot" />
+                {/* tia sáng thở ở hai góc trên */}
+                <span className="fx fx-ray" style={{ ["--i" as string]: 0, ["--r" as string]: "-24deg", left: px(40), top: py(90), width: pw(420), height: ph(170), background: "radial-gradient(closest-side, rgba(255,160,90,.32), transparent)", filter: "blur(14px)" }} />
+                <span className="fx fx-ray" style={{ ["--i" as string]: 1, ["--r" as string]: "28deg", left: px(1250), top: py(60), width: pw(420), height: ph(180), background: "radial-gradient(closest-side, rgba(255,160,90,.26), transparent)", filter: "blur(14px)" }} />
+                {/* ánh đèn vàng quanh các món */}
+                {GLOWS.map(([x, y, w, h], i) => (
+                  <span key={i} className="fx fx-glow" style={{ ["--i" as string]: i, left: px(x - w / 2), top: py(y - h / 2), width: pw(w), height: ph(h), background: "radial-gradient(closest-side, rgba(255,190,100,.5), rgba(255,150,70,.14) 62%, transparent)", filter: "blur(8px)" }} />
+                ))}
+                {/* bộ não phát sáng */}
+                <span className="fx fx-brain" style={{ left: px(930 - 130), top: py(370 - 100), width: pw(260), height: ph(200), background: "radial-gradient(closest-side, rgba(255,175,90,.55), rgba(255,140,60,.15) 60%, transparent)", filter: "blur(10px)" }} />
+                {/* nút play và nút pause */}
+                <span className="fx fx-glow" style={{ ["--i" as string]: 7, left: px(632 - 22), top: py(423 - 22), width: pw(44), height: ph(44), background: "radial-gradient(closest-side, rgba(255,210,140,.7), transparent)", filter: "blur(4px)" }} />
+                <span className="fx fx-glow" style={{ ["--i" as string]: 8, left: px(714 - 28), top: py(766 - 28), width: pw(56), height: ph(56), background: "radial-gradient(closest-side, rgba(255,205,130,.75), transparent)", filter: "blur(5px)" }} />
+                {/* ánh sáng lướt qua màn hình laptop và tablet */}
+                <span className="fx fx-scan" style={{ ["--d" as string]: "0s", left: px(592), top: py(278), width: pw(478), height: ph(262) }} />
+                <span className="fx fx-scan" style={{ ["--d" as string]: "2.2s", left: px(1130), top: py(318), width: pw(300), height: ph(200) }} />
+                {/* 7 bài học sáng lần lượt */}
+                {THUMBS.map((x, i) => (
+                  <span key={i} className="fx fx-thumb" style={{ ["--i" as string]: i, left: px(x - 31), top: py(449), width: pw(62), height: ph(72) }} />
+                ))}
+                {DUST.map(([x, y, d, dur, dx], k) => (
+                  <span key={k} className="fx fx-dust" style={{ ["--d" as string]: `${d}s`, ["--dur" as string]: `${dur}s`, ["--dx" as string]: `${dx}cqw`, left: px(x), top: py(y) }} />
+                ))}
+                {TWK.map(([x, y, d], k) => (
+                  <span key={k} className="fx fx-twk" style={{ ["--d" as string]: `${d}s`, left: px(x), top: py(y) }} />
+                ))}
+              </div>
+
+              {/* Chữ: headline đầu tiên, rồi chữ nhỏ, rồi câu mô tả */}
+              <h2 id="inc-show-title" aria-label="Không chỉ là 7 bài học. Là bộ công cụ để bạn tiếp tục bước tới.">
+                <PAt pos={centerAt(836, 108)} custom={0.1} className="inc-p-h"><span className="inc-cream">Không chỉ là 7 bài học.</span></PAt>
+                <PAt pos={centerAt(836, 166)} custom={0.35} className="inc-p-h"><span className="inc-cream">Là bộ công cụ để bạn</span> <span className="inc-gold shimmer">tiếp tục bước tới.</span></PAt>
+              </h2>
+              <PAt as="p" pos={centerAt(836, 48)} custom={0.75} className="inc-p-eye">BEYOND FEAR™</PAt>
+              <PAt as="p" pos={centerAt(836, 217)} custom={1.0} className="inc-p-sub">
+                Hiểu rõ những khuôn mẫu cũ, xây dựng sự vững vàng bên trong và thực hành những lựa chọn mới — ngay cả sau khi khóa học kết thúc.
+              </PAt>
+            </motion.div>
+          </div>
+
+          {/* Mobile: cùng nội dung, bố cục dọc */}
+          <div className="inc-show-m">
+            <motion.p className="inc-eyebrow" {...reveal(0.5, 8)}>BEYOND FEAR™</motion.p>
+            <motion.h2 {...reveal(0.1)}>
+              <span className="inc-cream" style={{ whiteSpace: "nowrap" }}>Không chỉ là 7 bài học.</span> <span className="inc-cream">Là bộ công cụ để bạn</span> <span className="inc-gold shimmer">tiếp tục bước tới.</span>
+            </motion.h2>
+            <motion.p className="sub" {...reveal(0.5, 12)}>Hiểu rõ những khuôn mẫu cũ, xây dựng sự vững vàng bên trong và thực hành những lựa chọn mới — ngay cả sau khi khóa học kết thúc.</motion.p>
+            <motion.div className="inc-art-m" initial={{ opacity: 0, scale: 1.03 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1.6, delay: 0.5, ease: "easeOut" }}>
+              <img src={bundleImage} alt="Bộ công cụ Beyond Fear™" loading="lazy" decoding="async" />
             </motion.div>
           </div>
 
