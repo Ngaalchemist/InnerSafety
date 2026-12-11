@@ -47,7 +47,7 @@ const PARTICLES = Array.from({ length: 16 }, (_, i) => ({
 const css = `
   .instructor-section {
     position: relative; overflow: hidden; isolation: isolate; color: #F5EFE7;
-    padding: clamp(48px, 6vw, 96px) 0; background: transparent;
+    padding: clamp(36px, 4.5vw, 64px) 0; background: transparent;
     font-family: 'Be Vietnam Pro', sans-serif;
   }
   .instructor-section, .instructor-section * { box-sizing: border-box; }
@@ -69,11 +69,11 @@ const css = `
   }
 
   /* HERO: text left, portrait right */
-  .ins-hero { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: clamp(20px, 3.5vw, 52px); align-items: center; }
+  .ins-hero { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,.65fr); gap: clamp(20px, 3.5vw, 52px); align-items: center; }
   .ins-hero-text { order: 1; min-width: 0; text-align: center; }
   .ins-hero-photo { order: 2; min-width: 0; }
   .ins-portrait-wrap {
-    position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 28px;
+    position: relative; aspect-ratio: 4 / 4.8; overflow: hidden; border-radius: 28px;
     -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
   }
@@ -110,10 +110,10 @@ const css = `
   }
 
   /* STORY */
-  .ins-story { max-width: 1000px; margin-top: clamp(36px, 5vw, 64px); }
+  .ins-story { max-width: 1000px; margin-top: clamp(28px, 3.5vw, 48px); }
   .ins-story-title {
     position: relative; margin: 0; padding-left: clamp(18px, 2.4vw, 30px);
-    color: #F4D288; font: italic 600 clamp(26px, 3.1vw, 44px)/1.28 'Source Serif 4', Georgia, serif;
+    color: #F4D288; font: italic 600 clamp(24px, 2.7vw, 38px)/1.3 'Source Serif 4', Georgia, serif;
     text-wrap: balance;
   }
   .ins-story-line { position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; transform-origin: top; background: linear-gradient(180deg, #F5C560, rgba(245,197,96,.25)); }
@@ -128,7 +128,7 @@ const css = `
   .ins-slant .lead { display: block; margin: 0; color: #F6DA9B; font: italic 500 clamp(18px, 1.9vw, 26px)/1.45 'Source Serif 4', Georgia, serif; }
 
   /* METHOD */
-  .ins-method { margin-top: clamp(48px, 6.5vw, 88px); text-align: center; }
+  .ins-method { margin-top: clamp(40px, 5vw, 68px); text-align: center; }
   .ins-title-row { display: flex; align-items: center; gap: 24px; }
   .ins-title-row i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(245,197,96,.7)); transform-origin: right; }
   .ins-title-row i:last-child { transform: scaleX(-1); transform-origin: left; }
@@ -163,7 +163,7 @@ const css = `
   /* BOTTOM */
   .ins-bottom {
     position: relative; display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.1fr);
-    gap: clamp(24px, 4vw, 60px); align-items: center; margin-top: clamp(44px, 6vw, 84px); padding-top: clamp(30px, 4vw, 52px);
+    gap: clamp(24px, 4vw, 60px); align-items: center; margin-top: clamp(36px, 4.5vw, 64px); padding-top: clamp(26px, 3vw, 40px);
   }
   .ins-bottom::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(245,197,96,.5), transparent); }
   .ins-photo-stage { perspective: 1100px; }
@@ -176,12 +176,25 @@ const css = `
   .ins-belief { position: relative; padding-left: clamp(16px, 2.4vw, 30px); }
   .ins-belief-line { position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; transform-origin: top; background: linear-gradient(180deg, #F5C560, rgba(245,197,96,.1)); }
   .ins-kicker { margin: 0 0 10px; color: #E9BD62; font-size: 12px; letter-spacing: .24em; font-weight: 700; text-transform: uppercase; }
-  .ins-belief-lead { margin: 0; color: #F6E3BD; font: italic 600 clamp(24px, 2.9vw, 40px)/1.3 'Source Serif 4', Georgia, serif; }
+  .ins-belief-lead { margin: 0; color: #F6E3BD; font: italic 600 clamp(22px, 2.4vw, 32px)/1.35 'Source Serif 4', Georgia, serif; }
   .ins-belief-rule { height: 1px; margin: 22px 0 18px; transform-origin: left; background: linear-gradient(90deg, rgba(245,197,96,.6), transparent); }
   .ins-closing { margin: 0; color: rgba(255,240,206,.9); font: italic 400 clamp(16px, 1.5vw, 20px)/1.6 'Source Serif 4', Georgia, serif; }
   .ins-closing .l2 { display: block; }
   .ins-sign { display: block; margin-top: 16px; color: #F2CB7E; font: 400 clamp(38px, 4vw, 56px)/1.1 'Allura', cursive; }
   .ins-tagline { display: block; margin-top: 10px; color: #E9BD62; font-size: 11.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; }
+
+  /* Ép phông serif / chữ ký: trang đang ghi đè font-family toàn cục nên cần !important */
+  .instructor-section .ins-name,
+  .instructor-section .ins-hero-quote,
+  .instructor-section .ins-story-title,
+  .instructor-section .ins-slant .small,
+  .instructor-section .ins-slant .lead,
+  .instructor-section .ins-title,
+  .instructor-section .ins-chev-in,
+  .instructor-section .ins-belief-lead,
+  .instructor-section .ins-closing,
+  .instructor-section .ins-closing * { font-family: 'Source Serif 4', Georgia, serif !important; }
+  .instructor-section .ins-sign { font-family: 'Allura', cursive !important; }
 
   @keyframes ins-rise { 0% { opacity: 0; transform: translate3d(0,0,0); } 18% { opacity: .85; } 100% { opacity: 0; transform: translate3d(var(--dx), -240px, 0); } }
   @keyframes ins-breathe { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
