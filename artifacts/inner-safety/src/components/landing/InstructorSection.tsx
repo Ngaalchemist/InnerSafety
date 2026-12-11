@@ -192,6 +192,12 @@ const css = `
   .ins-belief-lead { margin: 0; color: #F6E3BD; font: italic 500 clamp(22px, 2.5vw, 34px)/1.32 'Source Serif 4', Georgia, serif; }
   .ins-belief-copy { margin: 12px 0 0; color: rgba(255,255,255,.84); font-size: clamp(14.5px, 1.1vw, 17px); line-height: 1.75; }
   .ins-belief-copy.strong { color: #F6D88F; font-weight: 600; }
+  .ins-method-before { max-width: 860px; margin: 0 auto 30px; text-align: center; }
+  .ins-method-before p { margin: 0; color: rgba(255,255,255,.85); font-size: clamp(14.5px, 1.1vw, 17px); line-height: 1.8; }
+  .ins-method-before strong { color: #F6D88F; font-weight: 600; }
+  .ins-signature { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(245,197,96,.3); }
+  .ins-signature-name { display: block; color: #F2CB7E; font: italic 600 clamp(24px, 2.4vw, 34px)/1.2 'Source Serif 4', Georgia, serif; }
+  .ins-signature-tag { display: block; margin-top: 8px; color: rgba(245,223,170,.85); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1.7; }
   .ins-closing { margin: 22px 0 0; color: #F5D282; font: italic 600 clamp(19px, 2vw, 28px)/1.42 'Source Serif 4', Georgia, serif; }
   .ins-closing .l2 { display: block; color: #FFF0CE; }
   .ins-cred-row { display: flex; flex-wrap: wrap; align-items: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(245,197,96,.3); }
@@ -363,7 +369,7 @@ export function InstructorSection() {
                   transition={{ duration: 0.8, delay: 0.5, ease: EASE }}
                   style={{ display: "inline-block" }}
                 >
-                  Beyond Fear<sup>™</sup>?
+                  Beyond Fear<sup>™</sup>
                 </motion.span>
                 <motion.span
                   className="ins-why-title-line"
@@ -445,7 +451,7 @@ export function InstructorSection() {
 
                 <Reveal delay={0.1}>
                   <p className="ins-hero-quote">
-                    “Tôi không tạo ra Beyond Fear từ lý thuyết. Nó được hình thành từ hành trình cá nhân và hơn 4 năm đồng hành 1:1.”
+                    “Tôi không tạo ra Beyond Fear từ lý thuyết. Nó được hình thành từ chính những gì tôi đã sống — và từ hàng trăm người tôi đã đồng hành.”
                   </p>
                   <div className="ins-divider" aria-hidden="true">
                     <DrawLine />
@@ -465,30 +471,25 @@ export function InstructorSection() {
                   aria-hidden="true"
                 />
                 <Reveal>
-                  <p>Tôi từng là một người hiểu rất nhiều về bản thân, nhưng vẫn liên tục quay lại những lựa chọn quen thuộc.</p>
+                  <p>Tôi cũng từng biết rất rõ mình muốn gì, và tin rằng chỉ cần hiểu bản thân đủ sâu thì mọi thứ sẽ tự thay đổi.</p>
                 </Reveal>
                 <Reveal delay={0.06}>
                   <p style={{ marginTop: 15 }}>
-                    Tôi từng trì hoãn. Tự nghi ngờ. Né tránh việc xuất hiện. Suy nghĩ rất nhiều nhưng vẫn không bước tới.
+                    Sau những đổ vỡ trong gia đình, phá sản, nợ nần và những lần phải bắt đầu lại, tôi dành nhiều năm học hỏi, thiền định và khám phá thế giới bên trong mình.
                   </p>
                 </Reveal>
                 <Reveal delay={0.06}>
                   <p style={{ marginTop: 15 }}>
-                    Sau những biến cố lớn trong cuộc sống — từ đổ vỡ gia đình, phá sản, nợ nần đến việc phải bắt đầu lại — tôi nhận ra một điều:
+                    Nhưng dù đã hiểu rất nhiều, tôi vẫn trì hoãn, tự nghi ngờ, né tránh việc xuất hiện và hết lần này đến lần khác quay về những lựa chọn mà tôi biết không còn phù hợp.
                   </p>
                 </Reveal>
                 <Reveal delay={0.06}>
                   <div className="ins-insight">
-                    <p className="lead">Hiểu vấn đề chưa chắc đã làm thay đổi cách chúng ta lựa chọn.</p>
-                    <p>
-                      Điều thực sự cần nhìn vào là những khuôn mẫu nằm phía dưới: điều gì khiến mình phản ứng như vậy, niềm tin nào đang dẫn đường, và vì sao mình cứ quay lại điều quen thuộc.
+                    <p>Tôi dần nhận ra:</p>
+                    <p className="lead">
+                      Khoảng cách giữa điều mình hiểu và cuộc sống mình thực sự sống thường nằm ở những khuôn mẫu mình vẫn đang lặp lại.
                     </p>
                   </div>
-                </Reveal>
-                <Reveal delay={0.06}>
-                  <p>
-                    Đó là nền tảng tôi phát triển thành <strong>Inner Safety Method™</strong>:
-                  </p>
                 </Reveal>
               </div>
             </div>
@@ -496,6 +497,11 @@ export function InstructorSection() {
 
           {/* ===== METHOD ===== */}
           <div className="ins-method">
+            <Reveal className="ins-method-before">
+              <p>
+                Từ chính hành trình của mình và quá trình đồng hành cùng khách hàng, tôi phát triển <strong>Inner Safety Method™</strong> — một phương pháp giúp nhìn vào những điều nằm phía sau hành vi của mình: cơ thể, cảm xúc, niềm tin và cách mình sử dụng quyền lựa chọn.
+              </p>
+            </Reveal>
             <Reveal>
               <div className="ins-method-head">
                 <DrawLine />
@@ -541,11 +547,7 @@ export function InstructorSection() {
 
             <Reveal className="ins-method-after">
               <p>
-                <strong>Beyond Fear™</strong> là cách tôi cô đọng tiến trình đó thành một hành trình 7 ngày.
-              </p>
-              <p>Không phải để giúp bạn trở thành một con người khác.</p>
-              <p className="em">
-                Mà để giúp bạn nhìn rõ hơn điều gì đang cầm lái — và từng bước lấy lại quyền lựa chọn của mình.
+                <strong>Beyond Fear™</strong> cô đọng tiến trình này thành một hành trình 7 ngày: giúp bạn nhìn ra những khuôn mẫu đang chi phối lựa chọn của mình, và từng bước tập đưa ra những lựa chọn chủ động hơn.
               </p>
             </Reveal>
           </div>
@@ -581,10 +583,9 @@ export function InstructorSection() {
                 aria-hidden="true"
               />
               <Reveal>
-                <p className="ins-kicker">Điều tôi tin</p>
-                <p className="ins-belief-lead">Bạn không cần thêm một phiên bản hoàn hảo hơn của mình.</p>
-                <p className="ins-belief-copy">
-                  Bạn cần hiểu rõ hơn những khuôn mẫu mình đang lặp lại, vì sao chúng xuất hiện, và mình muốn lựa chọn điều gì khác từ đây.
+                <p className="ins-kicker">Bởi tôi tin rằng:</p>
+                <p className="ins-belief-lead">
+                  Sự thay đổi bắt đầu khi những điều bạn hiểu về bản thân trở thành những lựa chọn bạn sống mỗi ngày.
                 </p>
                 <p className="ins-belief-copy strong">Đó là cách tôi đồng hành.</p>
               </Reveal>
@@ -597,28 +598,9 @@ export function InstructorSection() {
               </p>
 
               <Reveal delay={0.1}>
-                <div className="ins-cred-row">
-                  <div className="ins-stat">
-                    <Award size={32} aria-hidden="true" />
-                    <div className="ins-cred-text">
-                      <b>Certified Hypnotherapist</b>
-                      (CTAA Accredited)
-                    </div>
-                  </div>
-                  <div className="ins-stat">
-                    <Users size={32} aria-hidden="true" />
-                    <div>
-                      <span className="ins-stat-number"><CountUp to={500} suffix="+" /></span>
-                      <span className="ins-stat-copy">Khách hàng &amp;<br />học viên đồng hành</span>
-                    </div>
-                  </div>
-                  <div className="ins-stat">
-                    <CalendarDays size={32} aria-hidden="true" />
-                    <div>
-                      <span className="ins-stat-number"><CountUp to={4} suffix="+ năm" /></span>
-                      <span className="ins-stat-copy">Thực hành &amp;<br />đồng hành 1:1</span>
-                    </div>
-                  </div>
+                <div className="ins-signature">
+                  <span className="ins-signature-name">Nga Alchemist</span>
+                  <span className="ins-signature-tag">Tự dẫn dắt · Tự trao quyền · Tự tạo ra thực tại</span>
                 </div>
               </Reveal>
             </div>
