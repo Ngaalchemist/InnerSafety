@@ -75,9 +75,9 @@ const css = `
   }
 
   /* HERO: chữ trái, ảnh phải */
-  .ins-hero { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: clamp(20px, 3.5vw, 52px); align-items: center; }
-  .ins-hero-text { order: 1; min-width: 0; text-align: center; }
-  .ins-hero-photo { order: 2; width: min(clamp(170px, 19vw, 250px), 36vh); }
+  .ins-hero { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(240px,.65fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .ins-hero-text { order: 1; min-width: 0; text-align: left; }
+  .ins-hero-photo { order: 2; width: 100%; max-width: 300px; justify-self: end; }
   .ins-portrait-wrap {
     position: relative; aspect-ratio: 5 / 6; overflow: hidden; border-radius: 24px;
     -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
@@ -86,7 +86,7 @@ const css = `
   .ins-portrait { width: 100%; height: 108%; display: block; object-fit: cover; object-position: center 18%; will-change: transform; }
 
   .ins-eyebrow {
-    display: flex; align-items: center; justify-content: center; gap: 14px;
+    display: flex; align-items: center; justify-content: flex-start; gap: 14px;
     color: #F5C560; font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
   }
   .ins-eyebrow i { display: block; flex: none; width: clamp(30px, 6vw, 90px); height: 1px; background: linear-gradient(90deg, transparent, rgba(245,197,96,.9)); transform-origin: right; }
@@ -96,15 +96,24 @@ const css = `
     font-size: clamp(28px, min(4.2vw, 7.2vh), 58px); line-height: 1; letter-spacing: .04em; color: #F2CB7E;
     animation: ins-glow 5s ease-in-out infinite;
   }
-  .ins-midrow { display: grid; grid-template-columns: auto minmax(0,1fr); gap: clamp(14px, 2vw, 28px); align-items: center; margin-top: clamp(10px, 1.9vh, 20px); }
-  .ins-creds { display: flex; align-items: center; gap: 12px; text-align: left; }
-  .ins-creds svg { flex: none; color: #F5C560; }
-  .ins-creds div { display: grid; gap: 5px; }
-  .ins-creds span { border-left: 1px solid rgba(245,197,96,.65); padding-left: 11px; color: #F6EAD8; font-size: clamp(12.5px, min(1.05vw, 2.2vh), 16px); line-height: 1.35; }
+  .ins-midrow { margin-top: clamp(16px, 2.2vh, 24px); }
+  .ins-creds {
+    display: flex; align-items: flex-start; gap: 10px; text-align: left;
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid rgba(245,197,96,.24);
+  }
+  .ins-creds svg { flex: none; color: #F5C560; margin-top: 2px; }
+  .ins-creds div { display: grid; gap: 6px; }
+  .ins-creds span {
+    color: rgba(255,255,255,.82);
+    font-size: clamp(11.5px, .95vw, 13.5px);
+    line-height: 1.45;
+  }
   .ins-stats {
     display: grid; grid-template-columns: 1fr 1fr; padding: 3px;
-    border: 1px solid rgba(245,197,96,.34); border-radius: 14px;
-    background: linear-gradient(120deg, rgba(245,197,96,.07), rgba(245,197,96,.02));
+    max-width: 680px;
+    border: 1px solid rgba(245,197,96,.28); border-radius: 14px;
+    background: rgba(245,197,96,.035);
   }
   .ins-stat { display: flex; align-items: center; justify-content: center; gap: 12px; padding: clamp(6px, 1.2vh, 11px) 12px; text-align: left; }
   .ins-stat + .ins-stat { border-left: 1px solid rgba(245,197,96,.3); }
@@ -112,7 +121,7 @@ const css = `
   .ins-stat-number { display: block; color: #F5C560; font: 600 clamp(22px, min(2.1vw, 4vh), 30px)/1.05 'Be Vietnam Pro', sans-serif; }
   .ins-stat-copy { display: block; margin-top: 2px; color: rgba(255,255,255,.85); font-size: clamp(11.5px, 1vw, 13px); line-height: 1.35; }
   .ins-hero-quote {
-    margin: clamp(8px, 1.7vh, 16px) auto 0; max-width: 720px; color: #F3DFB8;
+    margin: clamp(14px, 2vh, 20px) 0 0; max-width: 680px; color: #F3DFB8;
     font: italic 400 clamp(14px, min(1.35vw, 2.5vh), 18px)/1.5 'Source Serif 4', Georgia, serif;
   }
 
@@ -271,14 +280,17 @@ const css = `
   @keyframes ins-sheen { 0%,55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
 
   @media (max-width: 1080px) {
-    .ins-midrow { grid-template-columns: 1fr; justify-items: center; }
     .ins-stats { width: 100%; }
   }
   @media (max-width: 960px) {
     .ins-shell { width: min(100% - 40px, 760px); }
     .ins-screen { min-height: 0; }
     .ins-hero { grid-template-columns: 1fr; }
-    .ins-hero-photo { order: -1; width: min(260px, 70%); margin-inline: auto; }
+    .ins-hero-text { text-align: center; }
+    .ins-eyebrow { justify-content: center; }
+    .ins-hero-photo { order: -1; width: min(280px, 78%); margin-inline: auto; justify-self: center; }
+    .ins-creds { text-align: left; }
+    .ins-stats { margin-inline: auto; }
     .ins-story-grid { grid-template-columns: 1fr; gap: 16px; }
     .ins-bottom { grid-template-columns: 1fr; }
     .ins-title { white-space: normal; text-align: center; }
@@ -440,14 +452,6 @@ export function InstructorSection() {
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.9, delay: 1.0, ease: EASE }}
                 >
-                  <div className="ins-creds">
-                    <Award size={28} aria-hidden="true" />
-                    <div>
-                      <span>Founder of Inner Safety Method™</span>
-                      <span>Certified Hypnotherapist (CTAA Accredited)</span>
-                    </div>
-                  </div>
-
                   <div className="ins-stats">
                     <motion.div className="ins-stat" whileHover={{ y: -3 }}>
                       <Users size={30} aria-hidden="true" />
@@ -486,6 +490,14 @@ export function InstructorSection() {
                     className="ins-portrait"
                     style={{ y: portraitY }}
                   />
+                </div>
+
+                <div className="ins-creds">
+                  <Award size={22} aria-hidden="true" />
+                  <div>
+                    <span>Founder of Inner Safety Method™</span>
+                    <span>Certified Hypnotherapist (CTAA Accredited)</span>
+                  </div>
                 </div>
               </motion.div>
             </div>
