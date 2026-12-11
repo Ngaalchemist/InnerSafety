@@ -6,7 +6,6 @@ import {
   Lock,
   Clock,
   Check,
-  Star,
   Zap,
   Scale,
   Video,
@@ -29,17 +28,17 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 
 const included = [
   { icon: Video, text: '7 buổi video thực hành hàng ngày' },
-  { icon: FileText, text: 'Healing Workbook đầy đủ' },
-  { icon: Headphones, text: 'Audio "21 Ngày Duy Trì Tần Số An Toàn" — thực hành sau khóa học' },
-  { icon: Users, text: 'Cộng đồng riêng cho học viên — miễn phí trọn đời' },
+  { icon: FileText, text: 'Sổ Thực Hành Beyond Fear™' },
+  { icon: Headphones, text: '21 Ngày Tiếp Tục Beyond Fear™ — thực hành sau khóa học' },
+  { icon: Users, text: 'Cộng đồng riêng cho học viên — truy cập bất cứ lúc nào' },
   { icon: Clock, text: 'Truy cập trọn đời — học lại bất cứ khi nào cần' },
 ];
 
 const bonuses = [
-  { title: 'Emergency Reset 5 Phút', icon: Clock },
-  { title: 'Sleep Healing Audio — "Tôi Đủ"', icon: Headphones },
+  { title: '5 Phút Trở Về Với Chính Mình', icon: Clock },
+  { title: 'Audio Buổi Tối — "Tôi Đủ"', icon: Headphones },
   { title: 'Nặng vs Nhẹ — Công Cụ Ra Quyết Định', icon: Scale },
-  { title: 'Pattern Interrupt — Công Cụ Ngắt Vòng Lặp Phản Ứng', icon: Zap },
+  { title: 'Công Cụ Ngắt Vòng Lặp', icon: Zap },
 ];
 
 const objections = [
@@ -57,7 +56,7 @@ const objections = [
   },
   {
     q: 'Tôi mới bắt đầu, chưa có nền tảng gì cả.',
-    a: 'Khóa học không yêu cầu kiến thức nền. Inner Safety Method™ được thiết kế để bất kỳ ai cũng áp dụng được, kể cả khi bạn chưa từng thiền hay trị liệu trước đây.',
+    a: 'Khóa học không yêu cầu kiến thức nền. Inner Safety Method™ được thiết kế để bất kỳ ai cũng áp dụng được, kể cả khi bạn chưa từng học hoặc thực hành các phương pháp phát triển bản thân trước đây.',
   },
   {
     q: 'Sau khi thanh toán tôi nhận được gì và ở đâu?',
@@ -150,7 +149,7 @@ export function CheckoutSection() {
           trackFbEvent('Purchase', {
             value: 444000,
             currency: 'VND',
-            content_name: 'BEYOND FEAR - 7 Ngày Từ Sợ Hãi Đến Bình An',
+            content_name: 'BEYOND FEAR™ — 7 ngày bước ra khỏi vòng lặp sinh tồn',
             content_type: 'product',
             order_id: orderId,
           });
@@ -218,7 +217,7 @@ export function CheckoutSection() {
        trackFbEvent('InitiateCheckout', {
   value: 444000,
   currency: 'VND',
-  content_name: 'BEYOND FEAR - 7 Ngày Từ Sợ Hãi Đến Bình An',
+  content_name: 'BEYOND FEAR™ — 7 ngày bước ra khỏi vòng lặp sinh tồn',
   content_type: 'product',
 });
       setStep('qr');
@@ -358,7 +357,7 @@ export function CheckoutSection() {
             Xác Nhận Đơn Hàng Của Bạn
           </h2>
           <p className="text-lg sm:text-xl text-foreground/70 max-w-2xl mx-auto">
-            Điền thông tin bên dưới để nhận quyền truy cập ngay lập tức vào BEYOND FEAR - 7 Ngày Từ Sợ Hãi Đến Bình An.
+            Điền thông tin bên dưới để nhận quyền truy cập ngay lập tức vào BEYOND FEAR™ — 7 ngày bước ra khỏi vòng lặp sinh tồn.
           </p>
         </motion.div>
 
@@ -374,19 +373,13 @@ export function CheckoutSection() {
             <div className="p-6 sm:p-8 rounded-2xl bg-card/50 backdrop-blur-sm border border-primary/30 shadow-[0_0_40px_-12px] shadow-primary/20">
               <div className="mb-4">
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-foreground mb-1">
-                  BEYOND FEAR
+                  BEYOND FEAR™
                 </h3>
-                <p className="text-sm text-muted-foreground">7 Ngày từ Sợ Hãi Đến Bình An</p>
+                <p className="text-sm text-muted-foreground">7 ngày bước ra khỏi vòng lặp sinh tồn</p>
               </div>
               <div className="flex items-baseline gap-3 py-4 border-y border-border/30">
                 <span className="text-4xl sm:text-5xl font-extrabold text-gradient-gold">444.000đ</span>
                 <span className="text-sm text-muted-foreground">Một lần thanh toán · Truy cập trọn đời</span>
-              </div>
-              <div className="flex items-center gap-1 mt-4">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="w-4 h-4 text-primary" fill="currentColor" />
-                ))}
-                <span className="text-sm text-foreground/70 ml-1">4.9/5 từ hơn 500+ khách hàng</span>
               </div>
             </div>
 
