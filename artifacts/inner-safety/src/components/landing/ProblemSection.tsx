@@ -44,7 +44,7 @@ const cards = [
   },
   {
     img: img05,
-    title: 'Thu mình và tê lặng',
+    title: 'Thu mình và mất kết nối',
     desc: 'Vẫn hoàn thành trách nhiệm mỗi ngày, nhưng ngày càng khó kết nối với cảm xúc, mong muốn hoặc niềm vui của chính mình.',
   },
   {
@@ -151,14 +151,14 @@ export function ProblemSection() {
           <div>
             <motion.h2 {...rv(0)} className="text-[2.1em] font-bold leading-[1.22] lg:text-[3.1em]">
               <span className="lg:block">
-                <span className="ps-cream">Khi chế độ sinh tồn trở thành </span>
+                <span className="ps-cream">Khi điều từng giúp bạn thích nghi </span>
               </span>
               <span className="lg:block">
-                <span className="ps-gold">một cách sống</span>
+                <span className="ps-gold">bắt đầu giới hạn cách bạn lựa chọn</span>
               </span>
             </motion.h2>
             <motion.p {...rv(0.5)} className="mt-[1.1em] text-[1.1em] leading-[1.5] text-white/90 lg:text-justify [text-align-last:left] [text-wrap:pretty]">
-              Không phải lúc nào sự mắc kẹt cũng trông giống một cuộc khủng hoảng. Đôi khi, nó xuất hiện ngay trong những cách rất quen thuộc mà ta làm việc, kết nối và đưa ra lựa chọn mỗi ngày.
+              Những khuôn mẫu cũ không phải lúc nào cũng dễ nhận ra. Đôi khi, chúng xuất hiện ngay trong những cách rất quen thuộc mà chúng ta làm việc, kết nối và đưa ra lựa chọn mỗi ngày.
             </motion.p>
           </div>
 
