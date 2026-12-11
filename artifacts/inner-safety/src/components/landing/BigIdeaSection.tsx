@@ -249,12 +249,12 @@ export function BigIdeaSection() {
             {/* Nghịch lý: body rộng tối đa ~1050px, 1 dòng mỗi câu trên desktop */}
             <motion.div variants={k.fadeUp} className="mx-auto max-w-[40em] lg:max-w-[1100px]">
               <p className="bi-body bi-copy bi-b1 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
-                Bạn đã đọc. Đã thiền. Đã chữa lành. Đã hiểu rất nhiều về bản thân.
+                Bạn đã đọc. Đã thiền. Đã học hỏi. Đã hiểu rất nhiều về bản thân.
               </p>
               <p className="bi-body bi-copy bi-b2 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
-                Nhưng đến lúc thật sự phải bước tới,{" "}
+                Nhưng khi đến lúc phải hành động,{" "}
                 <span className="bi-serif" style={{ color: "#F3D98F" }}>
-                  bạn vẫn có thể trì hoãn, tự nghi ngờ, kiểm soát, thu mình hoặc quay về điều quen thuộc.
+                  những khuôn mẫu quen thuộc vẫn có thể xuất hiện dưới dạng trì hoãn, tự nghi ngờ, kiểm soát, thu mình hoặc quay về điều quen thuộc.
                 </span>
               </p>
             </motion.div>
