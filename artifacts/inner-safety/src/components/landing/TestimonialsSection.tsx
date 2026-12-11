@@ -68,29 +68,29 @@ function ReviewCard({
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
       className="
-        rounded-2xl overflow-hidden
-        border border-primary/35
-        bg-[#160F1C]/70
-        p-4 sm:p-5
+        rounded-xl overflow-hidden
+        border border-primary/30
+        bg-[#160F1C]/60
+        p-3 sm:p-4
         transition-colors duration-300
-        hover:border-primary/55
+        hover:border-primary/50
       "
       data-testid="testimonial-card"
     >
-      <div className="flex items-center justify-center min-h-[220px] sm:min-h-[250px] lg:min-h-[290px]">
+      <div className="flex items-center justify-center min-h-[160px] sm:min-h-[185px] lg:min-h-[205px]">
         <img
           src={src}
           alt={alt}
           loading="lazy"
-          className="block w-auto max-w-full h-auto max-h-[430px] rounded-xl"
+          className="block w-auto max-w-full h-auto max-h-[290px] rounded-lg"
         />
       </div>
 
-      <div className="border-t border-primary/25 mt-4 pt-4">
-        <p className="font-serif font-semibold text-xl sm:text-2xl text-primary leading-tight">
+      <div className="border-t border-primary/20 mt-3 pt-3">
+        <p className="font-serif font-semibold text-lg sm:text-xl text-primary leading-tight">
           {name}
         </p>
-        <p className="mt-1.5 text-sm sm:text-base text-foreground/72 leading-relaxed">
+        <p className="mt-1 text-xs sm:text-sm text-foreground/68 leading-relaxed">
           {caption}
         </p>
       </div>
@@ -120,7 +120,7 @@ export function TestimonialsSection() {
           initial={{ opacity: 0, y: 28 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center max-w-4xl mx-auto mb-10 sm:mb-14"
+          className="text-center max-w-4xl mx-auto mb-8 sm:mb-10"
         >
           <div className="flex items-center justify-center gap-4 sm:gap-6 mb-5">
             <span className="h-px w-14 sm:w-24 bg-gradient-to-r from-transparent to-primary/70" />
@@ -141,7 +141,7 @@ export function TestimonialsSection() {
           </p>
         </motion.header>
 
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-5 sm:gap-6">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-4 sm:gap-5">
           {reviews.map((item, idx) => (
             <ReviewCard
               key={item.src}
@@ -159,7 +159,7 @@ export function TestimonialsSection() {
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl mx-auto text-center mt-14 sm:mt-18 lg:mt-20"
+          className="max-w-4xl mx-auto text-center mt-10 sm:mt-12 lg:mt-14"
         >
           <div className="flex items-center justify-center gap-5 sm:gap-8">
             <span className="h-px flex-1 max-w-28 bg-gradient-to-r from-transparent to-primary/60" />
