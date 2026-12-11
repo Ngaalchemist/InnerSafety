@@ -88,6 +88,7 @@ function At({ pos, custom, className, as = "div", children }: { pos: React.CSSPr
 
 const css = `
   .sol-root { font-family: 'Be Vietnam Pro', sans-serif; }
+  @media (min-width: 1024px) { .sol-root { padding-top: clamp(24px, 4vw, 72px); padding-bottom: clamp(56px, 8vw, 150px); } }
   .sol-root .sol-sans, .sol-root .sol-sans span { font-family: 'Be Vietnam Pro', sans-serif !important; }
   .sol-root .sol-serif, .sol-root .sol-serif span { font-family: 'Source Serif 4', Georgia, serif !important; }
   .sol-cream, .sol-gold {
@@ -102,8 +103,8 @@ const css = `
   .sol-poster { position: relative; width: 100%; aspect-ratio: 1672 / 941; container-type: inline-size; overflow: hidden; }
   .sol-poster img.sol-bg {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 87%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 87%, transparent 100%);
   }
   .sol-poster .abs { position: absolute; white-space: nowrap; text-align: center; }
   .sol-p-eyebrow { font-size: 1.02cqw; font-weight: 500 !important; letter-spacing: 0.3em; color: rgba(245,197,96,.92); }
