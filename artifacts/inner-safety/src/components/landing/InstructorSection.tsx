@@ -73,8 +73,8 @@ const css = `
   }
 
   /* TOP COMPOSITION */
-  .ins-top { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.9fr); gap: clamp(22px, 4vw, 64px); align-items: start; }
-  .ins-left { position: sticky; top: 64px; order: 2; }
+  .ins-top { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,.8fr); gap: clamp(22px, 4vw, 56px); align-items: start; }
+  .ins-left { position: sticky; top: 64px; order: 2; width: 100%; max-width: 380px; margin-left: auto; }
   .ins-right { order: 1; }
   .ins-portrait-wrap {
     position: relative; aspect-ratio: 4 / 5.3; overflow: hidden; border-radius: 26px;
@@ -83,10 +83,10 @@ const css = `
     mask-image: linear-gradient(to bottom, #000 58%, transparent 100%), linear-gradient(to left, #000 74%, transparent 100%);
     mask-composite: intersect;
   }
-  .ins-portrait { width: 100%; height: 118%; display: block; object-fit: cover; object-position: center 20%; will-change: transform; }
+  .ins-portrait { width: 100%; height: 110%; display: block; object-fit: cover; object-position: center 20%; will-change: transform; }
   .ins-why-title {
     position: absolute; left: 4px; right: 12%; bottom: 3%; margin: 0; padding-bottom: 16px;
-    color: #F6E3BD; font: 500 clamp(30px, 3.6vw, 52px)/1.1 'Source Serif 4', Georgia, serif;
+    color: #F6E3BD; font: 500 clamp(24px, 2.5vw, 36px)/1.15 'Source Serif 4', Georgia, serif;
     text-shadow: 0 4px 24px rgba(0,0,0,.6);
   }
   .ins-why-title sup { font-size: .4em; vertical-align: super; }
@@ -216,7 +216,7 @@ const css = `
   @media (max-width: 960px) {
     .ins-shell { width: min(100% - 40px, 760px); }
     .ins-top { grid-template-columns: 1fr; }
-    .ins-left { position: relative; top: 0; max-width: 460px; margin-inline: auto; width: 100%; order: -1; }
+    .ins-left { position: relative; top: 0; max-width: 340px; margin-inline: auto; width: 100%; order: -1; }
     .ins-steps { flex-direction: column; }
     .ins-arrow { transform: rotate(90deg); }
     .ins-bottom { grid-template-columns: 1fr; }
@@ -315,7 +315,7 @@ export function InstructorSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, margin: "-80px" });
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  const portraitY = useTransform(scrollYProgress, [0, 1], ["-6%", "4%"]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], ["-8%", "0%"]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -354,9 +354,6 @@ export function InstructorSection() {
                   alt="Nga Alchemist, người sáng lập Inner Safety Method"
                   className="ins-portrait"
                   style={{ y: portraitY }}
-                  initial={{ scale: 1.08 }}
-                  animate={inView ? { scale: [1.04, 1.09, 1.04] } : {}}
-                  transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
                 />
               </div>
               <h2 className="ins-why-title">
