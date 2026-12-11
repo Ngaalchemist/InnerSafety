@@ -70,6 +70,7 @@ const css = `
   @media (min-width: 1024px) {
     .rc-root { margin-top: clamp(-72px, -4vw, -48px); }
   }
+  @media (min-width: 1024px) { .rc-root { padding-bottom: clamp(40px, 6vw, 110px); } }
   .rc-root .rc-sans { font-family: 'Be Vietnam Pro', sans-serif !important; }
   .rc-root .rc-serif, .rc-root .rc-serif span { font-family: 'Source Serif 4', Georgia, serif !important; }
   .rc-cream, .rc-gold {
