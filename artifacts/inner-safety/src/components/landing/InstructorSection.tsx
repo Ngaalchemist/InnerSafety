@@ -470,6 +470,16 @@ export function InstructorSection() {
                   </div>
                 </div>
               </Reveal>
+
+              <Reveal delay={0.08}>
+                <p className="ins-method-intro">
+                  <strong>Có một thời điểm, học thêm không còn là câu trả lời.</strong>
+                  <br />
+                  Điều cần thiết có thể chỉ đơn giản là nhìn rõ điều gì vẫn đang kéo mình về lựa chọn quen thuộc.
+                  <br />
+                  <strong>Beyond Fear bắt đầu từ chính nơi đó.</strong>
+                </p>
+              </Reveal>
             </div>
           </div>
 
