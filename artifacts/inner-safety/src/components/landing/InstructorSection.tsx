@@ -66,6 +66,8 @@ const css = `
       radial-gradient(ellipse 44% 36% at 86% 30%, rgba(221,146,65,.15), transparent 76%),
       radial-gradient(ellipse 50% 30% at 50% 92%, rgba(221,146,65,.1), transparent 76%);
     animation: ins-breathe 12s ease-in-out infinite;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 160px, #000 calc(100% - 160px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 160px, #000 calc(100% - 160px), transparent);
   }
   .ins-particle {
     position: absolute; border-radius: 50%; background: #FFDC96; opacity: 0;
@@ -73,19 +75,20 @@ const css = `
   }
 
   /* TOP COMPOSITION */
-  .ins-top { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,.8fr); gap: clamp(22px, 4vw, 56px); align-items: start; }
-  .ins-left { position: sticky; top: 64px; order: 2; width: 100%; max-width: 380px; margin-left: auto; }
+  .ins-top { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.95fr); gap: clamp(22px, 4vw, 56px); align-items: start; }
+  .ins-left { position: sticky; top: 64px; order: 2; width: 100%; }
   .ins-right { order: 1; }
   .ins-portrait-wrap {
-    position: relative; aspect-ratio: 4 / 5.3; overflow: hidden; border-radius: 26px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%), linear-gradient(to left, #000 74%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to bottom, #000 58%, transparent 100%), linear-gradient(to left, #000 74%, transparent 100%);
-    mask-composite: intersect;
+    position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 26px;
+    border: 1px solid rgba(245,197,96,.5); box-shadow: 0 22px 60px rgba(0,0,0,.45), 0 0 30px rgba(245,197,96,.1);
+  }
+  .ins-portrait-wrap::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 52%, rgba(14,9,20,.88) 100%);
   }
   .ins-portrait { width: 100%; height: 110%; display: block; object-fit: cover; object-position: center 20%; will-change: transform; }
   .ins-why-title {
-    position: absolute; left: 4px; right: 12%; bottom: 3%; margin: 0; padding-bottom: 16px;
+    position: absolute; z-index: 2; left: 24px; right: 24px; bottom: 22px; margin: 0; padding-bottom: 16px;
     color: #F6E3BD; font: 500 clamp(24px, 2.5vw, 36px)/1.15 'Source Serif 4', Georgia, serif;
     text-shadow: 0 4px 24px rgba(0,0,0,.6);
   }
@@ -134,6 +137,7 @@ const css = `
   .ins-story p { margin: 0; color: rgba(255,255,255,.85); font-size: clamp(14.5px, 1.1vw, 16.5px); line-height: 1.8; }
   .ins-story p + p, .ins-story .ins-insight + p { margin-top: 15px; }
   .ins-story strong { color: #F6D88F; font-weight: 600; }
+  .ins-story-title { margin: 0; color: #F6DA9B; font: italic 500 clamp(21px, 2.1vw, 29px)/1.4 'Source Serif 4', Georgia, serif; }
   .ins-insight { margin: 20px 0; padding: 16px 18px; border-left: 2px solid #F5C560; background: linear-gradient(90deg, rgba(245,197,96,.12), transparent 90%); }
   .ins-insight .lead { color: #F6DA9B; font: italic 500 clamp(18px, 1.7vw, 24px)/1.45 'Source Serif 4', Georgia, serif; }
   .ins-insight p + p { margin-top: 8px; }
@@ -448,7 +452,7 @@ export function InstructorSection() {
 
                 <Reveal delay={0.1}>
                   <p className="ins-hero-quote">
-                    “Tôi không tạo ra Beyond Fear từ lý thuyết. Nó được hình thành từ chính những gì tôi đã sống — và từ hàng trăm người tôi đã đồng hành.”
+                    “Tôi không tạo ra Beyond Fear từ lý thuyết. Nó được hình thành từ hành trình cá nhân và hơn 4 năm đồng hành 1:1.”
                   </p>
                   <div className="ins-divider" aria-hidden="true">
                     <DrawLine />
@@ -468,16 +472,18 @@ export function InstructorSection() {
                   aria-hidden="true"
                 />
                 <Reveal>
-                  <p>Tôi cũng từng biết rất rõ mình muốn gì, và tin rằng chỉ cần hiểu bản thân đủ sâu thì mọi thứ sẽ tự thay đổi.</p>
+                  <h3 className="ins-story-title">
+                    Tôi cũng từng biết rất rõ mình muốn gì, nhưng vẫn trì hoãn, tự nghi ngờ và hết lần này đến lần khác quay về những lựa chọn cũ.
+                  </h3>
                 </Reveal>
                 <Reveal delay={0.06}>
                   <p style={{ marginTop: 15 }}>
-                    Sau những đổ vỡ trong gia đình, phá sản, nợ nần và những lần phải bắt đầu lại, tôi dành nhiều năm học hỏi, thiền định và khám phá thế giới bên trong mình.
+                    Sau những đổ vỡ trong gia đình, phá sản, nợ nần và những lần phải bắt đầu lại, tôi dành nhiều năm để tìm hiểu về bản thân và cách những khuôn mẫu bên trong ảnh hưởng đến lựa chọn của mình.
                   </p>
                 </Reveal>
                 <Reveal delay={0.06}>
                   <p style={{ marginTop: 15 }}>
-                    Nhưng dù đã hiểu rất nhiều, tôi vẫn trì hoãn, tự nghi ngờ, né tránh việc xuất hiện và hết lần này đến lần khác quay về những lựa chọn mà tôi biết không còn phù hợp.
+                    Nhưng ngay cả khi đã hiểu rất nhiều, tôi vẫn trì hoãn, tự nghi ngờ, né tránh việc xuất hiện và quay lại những lựa chọn mà tôi biết không còn phù hợp.
                   </p>
                 </Reveal>
                 <Reveal delay={0.06}>
@@ -496,7 +502,7 @@ export function InstructorSection() {
           <div className="ins-method">
             <Reveal className="ins-method-before">
               <p>
-                Từ chính hành trình của mình và quá trình đồng hành cùng khách hàng, tôi phát triển <strong>Inner Safety Method™</strong> — một phương pháp giúp nhìn vào những điều nằm phía sau hành vi của mình: cơ thể, cảm xúc, niềm tin và cách mình sử dụng quyền lựa chọn.
+                Từ hành trình của chính mình và hơn 4 năm đồng hành cùng khách hàng, tôi phát triển <strong>Inner Safety Method™</strong> — một phương pháp giúp nhìn vào những lớp nền phía sau hành vi: từ cơ thể, cảm xúc, niềm tin đến cách chúng ta sử dụng quyền lựa chọn của mình.
               </p>
             </Reveal>
             <Reveal>
@@ -544,7 +550,7 @@ export function InstructorSection() {
 
             <Reveal className="ins-method-after">
               <p>
-                <strong>Beyond Fear™</strong> cô đọng tiến trình này thành một hành trình 7 ngày: giúp bạn nhìn ra những khuôn mẫu đang chi phối lựa chọn của mình, và từng bước tập đưa ra những lựa chọn chủ động hơn.
+                <strong>Beyond Fear™</strong> là sự cô đọng của tiến trình này thành một hành trình 7 ngày, giúp bạn nhận diện những khuôn mẫu đang ảnh hưởng đến cách mình lựa chọn và từng bước xây dựng khả năng tự dẫn dắt.
               </p>
             </Reveal>
           </div>
@@ -582,7 +588,7 @@ export function InstructorSection() {
               <Reveal>
                 <p className="ins-kicker">Bởi tôi tin rằng:</p>
                 <p className="ins-belief-lead">
-                  Sự thay đổi bắt đầu khi những điều bạn hiểu về bản thân trở thành những lựa chọn bạn sống mỗi ngày.
+                  Sự thay đổi thực sự bắt đầu khi những điều bạn hiểu về bản thân trở thành những lựa chọn bạn thực sự sống mỗi ngày.
                 </p>
                 <p className="ins-belief-copy strong">Đó là cách tôi đồng hành.</p>
               </Reveal>
