@@ -191,6 +191,25 @@ export function TestimonialsSection() {
             TÔI MUỐN THAM GIA NGAY
             <span aria-hidden="true">→</span>
           </a>
+
+          <div className="mt-8 sm:mt-10 grid grid-cols-2 md:grid-cols-5 gap-x-4 gap-y-6 max-w-4xl mx-auto">
+            {[
+              ['Học online', 'mọi lúc, mọi nơi'],
+              ['Truy cập ngay', 'sau khi đăng ký'],
+              ['Hoàn tiền 7 ngày', 'nếu không phù hợp'],
+              ['Cộng đồng riêng', 'hỗ trợ 24/7'],
+              ['Bài học ngắn gọn', 'dễ hiểu, dễ áp dụng'],
+            ].map(([title, sub]) => (
+              <div key={title} className="text-center">
+                <p className="text-sm sm:text-base font-semibold text-foreground">
+                  {title}
+                </p>
+                <p className="mt-1 text-xs sm:text-sm text-foreground/55 leading-relaxed">
+                  {sub}
+                </p>
+              </div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>
