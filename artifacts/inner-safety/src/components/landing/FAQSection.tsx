@@ -4,30 +4,34 @@ import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
+    question: '“Vòng lặp sinh tồn” trong Beyond Fear có nghĩa là gì?',
+    answer: 'Trong Beyond Fear, “vòng lặp sinh tồn” là cách gọi cho những khuôn mẫu suy nghĩ, phản ứng và lựa chọn có xu hướng lặp lại, đặc biệt khi chúng ta đối diện với điều chưa chắc chắn hoặc không quen thuộc. Đây không phải thuật ngữ chẩn đoán tâm lý. Beyond Fear là chương trình giáo dục phát triển cá nhân giúp bạn quan sát những khuôn mẫu này và thực hành những lựa chọn có ý thức hơn.'
+  },
+  {
     question: 'Khóa học này phù hợp với ai?',
-    answer: 'Người đã đi một chặng đường phát triển bản thân nhưng vẫn cảm thấy bị kéo lại bởi những nỗi sợ vô hình — dân văn phòng, freelancer, content creator, coach, healer, hoặc ai đó đang muốn chuyển hướng cuộc sống nhưng chưa dám bước ra.'
+    answer: 'Khóa học phù hợp với những người đã dành thời gian phát triển bản thân nhưng vẫn nhận thấy mình thường quay lại những lựa chọn quen thuộc — như trì hoãn, tự nghi ngờ, làm hài lòng người khác hoặc khó quyết định trước những thay đổi quan trọng. Beyond Fear được thiết kế như một hành trình giáo dục giúp bạn hiểu rõ hơn các khuôn mẫu đó và thực hành cách lựa chọn khác.'
   },
   {
     question: 'Tôi không có nhiều kinh nghiệm thiền hay tâm linh, có học được không?',
-    answer: 'Hoàn toàn được. Khóa học này không yêu cầu kiến thức nền. Inner Safety Method™ được thiết kế để ai cũng có thể áp dụng được, dù bạn đang bắt đầu hay đã có hành trình dài.'
+    answer: 'Hoàn toàn được. Khóa học không yêu cầu kiến thức nền về thiền hay tâm linh. Nội dung được trình bày theo từng bước và tập trung vào quan sát, tự phản tư và thực hành trong đời sống hằng ngày.'
   },
   {
     question: 'Sau 7 ngày, tôi sẽ nhận được gì?',
-    answer: 'Bạn sẽ hiểu nỗi sợ của mình đến từ đâu, có công cụ để làm dịu hệ thần kinh ngay khi bị trigger, và bắt đầu ra quyết định từ sự rõ ràng thay vì sự hoảng loạn. Không phải hết sợ — mà sợ không còn điều khiển bạn nữa.'
+    answer: 'Bạn sẽ hiểu rõ hơn những tình huống thường khiến mình chần chừ, nhận ra cách suy nghĩ, cảm xúc và niềm tin ảnh hưởng đến lựa chọn, đồng thời có một số công cụ đơn giản để tạo khoảng dừng, nhìn lại và lựa chọn có ý thức hơn.'
   },
   {
     question: 'Tôi có bao lâu để hoàn thành khóa học?',
-    answer: 'Khóa học được thiết kế để hoàn thành trong 7 ngày, mỗi ngày khoảng 30–45 phút. Bạn sẽ có quyền truy cập trọn đời sau khi đăng ký.'
+    answer: 'Khóa học được thiết kế để hoàn thành trong 7 ngày, mỗi ngày khoảng 30–45 phút. Bạn có quyền truy cập trọn đời nên có thể học theo nhịp độ riêng và xem lại bất cứ khi nào cần.'
   },
   {
     question: 'Nếu không phù hợp, tôi có được hoàn tiền không?',
-    answer: 'Có. Chúng tôi cam kết hoàn tiền 100% trong vòng 7 ngày nếu bạn cảm thấy khóa học không phù hợp.'
+    answer: 'Có. Bạn có thể yêu cầu hoàn tiền 100% trong vòng 7 ngày nếu cảm thấy khóa học không phù hợp.'
   },
   {
     question: 'Giá 444.000đ có đúng không? Sao rẻ vậy?',
-    answer: 'Đúng vậy. Đây là giá ra mắt đặc biệt — Nga muốn nhiều người nhất có thể tiếp cận được phương pháp này. Giá gốc sẽ là 1.480.000 VNĐ sau đợt ra mắt.'
+    answer: 'Đúng. Đây là mức giá hiện tại của Beyond Fear™. Bạn thanh toán một lần và nhận quyền truy cập trọn đời vào chương trình cùng các tài liệu đi kèm.'
   }
-];
+]
 
 function FAQItem({ question, answer, index }: typeof faqs[0] & { index: number }) {
   const [isOpen, setIsOpen] = useState(false);
