@@ -70,14 +70,15 @@ const css = `
 
   /* ===== MỘT MÀN HÌNH: hero + câu chuyện ===== */
   .ins-screen {
-    display: flex; flex-direction: column; justify-content: center;
-    gap: clamp(14px, 2.6vh, 28px); min-height: min(calc(100svh - 64px), 760px);
+    display: flex; flex-direction: column; justify-content: flex-start;
+    gap: clamp(12px, 2vh, 22px); min-height: min(calc(100svh - 64px), 760px);
+    padding-top: clamp(8px, 1.5vh, 14px);
   }
 
   /* HERO: chữ trái, ảnh phải */
-  .ins-hero { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(240px,.65fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .ins-hero { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(280px,.75fr); gap: clamp(24px, 3.2vw, 48px); align-items: start; }
   .ins-hero-text { order: 1; min-width: 0; text-align: left; }
-  .ins-hero-photo { order: 2; width: 100%; max-width: 300px; justify-self: end; }
+  .ins-hero-photo { order: 2; width: 100%; max-width: 350px; justify-self: end; }
   .ins-portrait-wrap {
     position: relative; aspect-ratio: 5 / 6; overflow: hidden; border-radius: 24px;
     -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
@@ -121,14 +122,17 @@ const css = `
   .ins-stat-number { display: block; color: #F5C560; font: 600 clamp(22px, min(2.1vw, 4vh), 30px)/1.05 'Be Vietnam Pro', sans-serif; }
   .ins-stat-copy { display: block; margin-top: 2px; color: rgba(255,255,255,.85); font-size: clamp(11.5px, 1vw, 13px); line-height: 1.35; }
   .ins-hero-quote {
-    margin: clamp(14px, 2vh, 20px) 0 0; max-width: 680px; color: #F3DFB8;
-    font: italic 400 clamp(14px, min(1.35vw, 2.5vh), 18px)/1.5 'Source Serif 4', Georgia, serif;
+    margin: clamp(16px, 2.2vh, 22px) 0 0;
+    max-width: 720px;
+    color: #F6E0B6;
+    font: italic 500 clamp(15px, min(1.45vw, 2.6vh), 19px)/1.55 'Source Serif 4', Georgia, serif;
+    text-shadow: 0 0 14px rgba(245,197,96,.08);
   }
 
   /* STORY — simple premium editorial */
   .ins-story {
     max-width: 980px;
-    margin: clamp(26px, 4vh, 44px) auto 0;
+    margin: clamp(12px, 2.2vh, 24px) auto 0;
   }
   .ins-story-grid {
     display: block;
