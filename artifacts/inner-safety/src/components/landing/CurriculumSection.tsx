@@ -135,7 +135,8 @@ const css = `
     isolation: isolate;
     overflow: hidden;
     color: #F6EFE6;
-    background: var(--curriculum-bg);
+    /* Không tô nền riêng: dùng nền chung của trang để không lộ đường ngăn với section trên và dưới */
+    background: transparent;
     font-family: 'Be Vietnam Pro', sans-serif;
   }
   .curriculum-section, .curriculum-section * { box-sizing: border-box; }
@@ -150,11 +151,12 @@ const css = `
   .cur-sky {
     position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
     background:
-      linear-gradient(0deg, #130c19 0%, transparent 16%),
-      radial-gradient(ellipse 35% 18% at 5% 12%, rgba(147,74,145,.27), transparent 72%),
-      radial-gradient(ellipse 34% 20% at 96% 9%, rgba(120,61,143,.28), transparent 72%),
-      radial-gradient(ellipse 50% 36% at 50% 100%, rgba(170,87,46,.16), transparent 75%),
-      linear-gradient(180deg, #100a18 0%, #0D0916 58%, #100a18 100%);
+      radial-gradient(ellipse 35% 20% at 5% 30%, rgba(147,74,145,.27), transparent 72%),
+      radial-gradient(ellipse 34% 22% at 96% 26%, rgba(120,61,143,.28), transparent 72%),
+      radial-gradient(ellipse 50% 30% at 50% 80%, rgba(170,87,46,.14), transparent 75%);
+    /* Mờ dần ở mép trên và dưới để hoà vào nền chung, không còn đường cắt ngang */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
   }
   .cur-cloud {
     position: absolute; width: 32vw; height: 14vw; border-radius: 50%;
@@ -351,7 +353,7 @@ export function CurriculumSection() {
   useCurriculumFonts();
   return (
     <MotionConfig reducedMotion="user">
-      <section id="curriculum" className="curriculum-section relative w-full py-14 sm:py-20 lg:py-24">
+      <section id="curriculum" className="curriculum-section relative w-full py-20 sm:py-28 lg:py-40">
         <style>{css}</style>
         <div className="cur-sky" aria-hidden="true">
           <span className="cur-cloud cur-cloud-a" />
