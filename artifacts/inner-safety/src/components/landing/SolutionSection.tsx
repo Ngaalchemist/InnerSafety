@@ -221,7 +221,7 @@ function Mobile() {
           </motion.li>
         ))}
       </ol>
-      <p className="sol-serif sol-close [text-wrap:balance]">Nỗi sợ có thể vẫn xuất hiện. Nhưng bạn vẫn là người cầm lái.</p>
+      <p className="sol-serif sol-close [text-wrap:balance]">Nỗi sợ có thể vẫn xuất hiện. Nhưng bạn mới là người cầm lái.</p>
     </div>
   );
 }
