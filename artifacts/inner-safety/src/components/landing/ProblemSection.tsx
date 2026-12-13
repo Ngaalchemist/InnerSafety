@@ -158,7 +158,7 @@ export function ProblemSection() {
               </span>
             </motion.h2>
             <motion.p {...rv(0.5)} className="mt-[1.1em] text-[1.1em] leading-[1.5] text-white/90 lg:text-justify [text-align-last:left] [text-wrap:pretty]">
-              Những khuôn mẫu cũ không phải lúc nào cũng dễ nhận ra. Đôi khi, chúng xuất hiện ngay trong những cách rất quen thuộc mà chúng ta làm việc, kết nối và đưa ra lựa chọn mỗi ngày.
+              Những cách cũ không phải lúc nào cũng dễ nhận ra. Đôi khi, chúng xuất hiện ngay trong những việc rất bình thường: cách chúng ta làm việc, kết nối với người khác và đưa ra quyết định mỗi ngày.
             </motion.p>
           </div>
 
@@ -207,7 +207,7 @@ export function ProblemSection() {
               onViewportEnter={() => setSwept(true)}
               className="mx-auto max-w-[44em] text-[1.35em] font-bold leading-[1.35] tracking-[0.01em] lg:text-center lg:text-[1.55em] [text-wrap:balance]"
             >
-              <span className={swept && !reduce ? 'ps-gold ps-sweep' : 'ps-gold'}>CHỌN ĐIỀU QUEN THUỘC THAY VÌ ĐIỀU BẠN THẬT SỰ MUỐN.</span>
+              <span className={swept && !reduce ? 'ps-gold ps-sweep' : 'ps-gold'}>CHỌN ĐIỀU QUEN THUỘC THAY VÌ ĐIỀU MÌNH THỰC SỰ MUỐN.</span>
             </motion.p>
             </motion.div>
             <motion.p {...rv(0.2)} className="mt-[2em] text-[1.1em] italic leading-[1.6] text-[#F3CB8E] lg:text-center">
