@@ -140,7 +140,7 @@ function Mobile() {
             </React.Fragment>
           ))}
         </div>
-        <p className="rc-sans rc-p">Không phải vì đó nhất thiết là điều mình muốn — mà vì điều từng quen thuộc thường tạo cảm giác dễ kiểm soát hơn điều chưa biết.</p>
+        <p className="rc-sans rc-p">Không phải vì đó nhất thiết là điều mình muốn. <br /> Mà vì điều từng quen thuộc thường tạo cảm giác dễ kiểm soát hơn điều chưa biết.</p>
         <p className="rc-serif rc-quote">Điều từng giúp bạn thích nghi trong quá khứ có thể đang giới hạn cách bạn sống hôm nay.</p>
       </motion.div>
       <motion.div {...rv} className="rc-crop" role="img" aria-label="Rễ sợ hãi và rễ an toàn" />
