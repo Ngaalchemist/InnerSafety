@@ -5,7 +5,7 @@ import {
   useInView,
   useReducedMotion,
 } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import ngaPortrait from "@assets/nga-portrait.jpg";
 import ngaEvent from "@assets/nga-event.jpg";
@@ -23,7 +23,7 @@ function useInstructorFonts() {
     link.id = FONT_ID;
     link.rel = "stylesheet";
     link.href =
-      "https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500;1,8..60,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap";
+      "https://fonts.googleapis.com/css2?family=Allura&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500;1,8..60,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap";
     document.head.appendChild(link);
   }, []);
 }
@@ -73,20 +73,20 @@ const css = `
   }
 
   /* PHẦN ĐẦU: dựng theo đúng tỉ lệ ảnh mẫu */
-  .hx-band { position: relative; z-index: 1; background: #0d0804; }
+  .hx-band { position: relative; z-index: 1; background: radial-gradient(ellipse 26% 70% at 18% 30%, rgba(150,88,30,.16), transparent 70%), #0d0804; }
   .hx { position: relative; width: min(100% - clamp(32px, 8vw, 150px), 1240px); margin-inline: auto; aspect-ratio: 1240 / 423; container-type: inline-size; color: #F3E6CF; }
   .hx p, .hx h1 { margin: 0; }
   .hx-photo { position: absolute; top: 0; bottom: 0; right: 0; width: 39.6%; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 22%, #000 94%, transparent); }
   .hx-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-  .hx-logo { position: absolute; left: 0.000cqw; top: 5.136cqw; width: 11.984cqw; height: 11.984cqw; filter: drop-shadow(0 0 0.77cqw rgba(240,190,100,.75)); }
+  .hx-logo { position: absolute; left: 0.000cqw; top: 5.136cqw; width: 11.984cqw; height: 11.984cqw; filter: drop-shadow(0 0 0.35cqw rgba(232,160,70,.55)); }
   .hx-vline { position: absolute; left: 14.124cqw; top: 6.706cqw; width: 0.072cqw; height: 10.129cqw; background: linear-gradient(transparent, rgba(232,184,100,.55), transparent); }
-  .hx-eyebrow { position: absolute; left: 16.692cqw; top: 3.281cqw; width: 37.093cqw; height: 2.283cqw; display: flex; align-items: center; white-space: nowrap; font-size: 1.640cqw; letter-spacing: .02em; font-weight: 600; }
-  .hx-name { position: absolute; left: 16.692cqw; top: 5.849cqw; width: 40.659cqw; height: 5.136cqw; display: flex; align-items: center; white-space: nowrap; font-size: 4.851cqw; font-weight: 600; line-height: 1; color: #F6DFB0; background: linear-gradient(90deg, #FBEFD2, #E9C07A); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .hx-cred { position: absolute; left: 16.834cqw; top: 11.270cqw; width: 39.946cqw; height: 3.851cqw; font-size: 1.462cqw; line-height: 1.28; white-space: nowrap; }
+  .hx-eyebrow { position: absolute; left: 16.692cqw; top: 3.281cqw; width: 37.093cqw; height: 2.283cqw; display: flex; align-items: center; white-space: nowrap; font-size: 1.956cqw; letter-spacing: .02em; font-weight: 600; }
+  .hx-name { position: absolute; left: 16.692cqw; top: 5.849cqw; width: 40.659cqw; height: 5.136cqw; display: flex; align-items: center; white-space: nowrap; font-size: 5.549cqw; font-weight: 600; line-height: 1; color: #F6DFB0; background: linear-gradient(100deg, #FFF1D0 15%, #F3D59C 55%, #D9A766); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hx-cred { position: absolute; left: 16.834cqw; top: 11.270cqw; width: 39.946cqw; height: 3.851cqw; font-size: 1.350cqw; line-height: 1.28; white-space: nowrap; }
   .hx-s1 { position: absolute; left: 18.974cqw; top: 16.407cqw; width: 15.122cqw; height: 4.993cqw; text-align: center; white-space: nowrap; }
   .hx-s2 { position: absolute; left: 37.520cqw; top: 16.407cqw; width: 15.122cqw; height: 6.563cqw; text-align: center; white-space: nowrap; }
   .hx-num { display: block; font-size: 2.853cqw; font-weight: 700; line-height: 1.1; color: #F8E3B8; }
-  .hx-sub { display: block; font-size: 1.249cqw; line-height: 1.3; }
+  .hx-sub { display: block; font-size: 1.192cqw; line-height: 1.3; }
   .hx-mid { position: absolute; left: 36.379cqw; top: 16.692cqw; width: 0.072cqw; height: 4.851cqw; background: rgba(232,184,100,.65); }
   .hx-l1 { position: absolute; left: 16.121cqw; top: 16.835cqw; width: 1.712cqw; height: 4.708cqw; }
   .hx-l2 { position: absolute; left: 52.785cqw; top: 16.835cqw; width: 1.712cqw; height: 4.708cqw; }
@@ -94,11 +94,14 @@ const css = `
   .hx .ins-laurel.flip { transform: scaleX(-1); }
   .hx-qbar { position: absolute; left: 6.063cqw; top: 24.467cqw; width: 0.143cqw; height: 6.706cqw; background: linear-gradient(transparent, #C99A4C, transparent); }
   .hx-qmark { position: absolute; left: 8.060cqw; top: 24.111cqw; width: 2.140cqw; height: 4.280cqw; font-size: 4.138cqw; line-height: 1; color: #E8B864; }
-  .hx-quote { position: absolute; left: 10.699cqw; top: 24.111cqw; width: 45.652cqw; height: 7.419cqw; font-style: italic; font-size: 1.783cqw; line-height: 1.38; white-space: nowrap; }
+  .hx-quote { position: absolute; left: 10.699cqw; top: 24.111cqw; width: 45.652cqw; height: 7.419cqw; font-style: italic; font-size: 2.198cqw; line-height: 1.27; white-space: nowrap; }
   .ins-divider { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; height: 1px; background: linear-gradient(90deg, transparent 4%, rgba(240,190,100,.8), transparent 96%); }
   .ins-divider svg { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: #0d0804; }
-  .instructor-section .hx-eyebrow, .instructor-section .hx-name, .instructor-section .hx-num, .instructor-section .hx-num * { font-family: 'Cormorant Garamond', 'Source Serif 4', Georgia, serif !important; }
-  .instructor-section .hx-quote, .instructor-section .hx-qmark { font-family: 'Source Serif 4', Georgia, serif !important; }
+  .instructor-section .hx-eyebrow, .instructor-section .hx-name, .instructor-section .hx-num, .instructor-section .hx-num *,
+  .instructor-section .hx-quote, .instructor-section .hx-qmark { font-family: 'Crimson Pro', 'Source Serif 4', Georgia, serif !important; font-variant-numeric: lining-nums; }
+  .instructor-section .hx-cred, .instructor-section .hx-sub { font-family: 'Inter', 'Be Vietnam Pro', sans-serif !important; font-weight: 400 !important; }
+  .instructor-section .hx-eyebrow, .instructor-section .hx-quote { font-weight: 400 !important; }
+  .instructor-section .hx-name, .instructor-section .hx-num, .instructor-section .hx-num * { font-weight: 500 !important; }
 
   /* STORY — dense two-column editorial block */
   .ins-story {
@@ -365,14 +368,39 @@ function DrawLine() {
   );
 }
 
-/** Biểu tượng giả kim: vòng tròn, tam giác, hình vuông, vòng tròn. */
-function Sigil({ className }: { className?: string }) {
+/** Biểu tượng giả kim: nét mảnh ánh kim. `glow` thêm hai điểm sáng cho logo lớn. */
+function Sigil({ className, glow = false }: { className?: string; glow?: boolean }) {
+  const id = useId().replace(/:/g, "");
   return (
-    <svg className={className} viewBox="0 0 100 100" fill="none" stroke="#E8B864" strokeWidth="1.8" aria-hidden="true">
-      <circle cx="50" cy="50" r="47" />
-      <path d="M50 3 L90.7 73.5 H9.3 Z" />
-      <rect x="31" y="39.5" width="38" height="34" />
-      <circle cx="50" cy="56.5" r="17" />
+    <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true" overflow="visible">
+      <defs>
+        <linearGradient id={`g${id}`} x1="10" y1="0" x2="90" y2="100" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFE9BC" />
+          <stop offset=".3" stopColor="#D9A352" />
+          <stop offset=".55" stopColor="#FFDD9C" />
+          <stop offset=".8" stopColor="#B9813A" />
+          <stop offset="1" stopColor="#F6CD85" />
+        </linearGradient>
+        <radialGradient id={`f${id}`}>
+          <stop offset="0" stopColor="#FFF3D2" />
+          <stop offset=".25" stopColor="#FFC76B" stopOpacity=".75" />
+          <stop offset="1" stopColor="#E8912F" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g stroke={`url(#g${id})`} strokeWidth={glow ? 0.95 : 2.2} strokeLinejoin="miter">
+        <circle cx="50" cy="50" r="47" />
+        <path d="M50 5.5 L88.5 74.5 H11.5 Z" />
+        <rect x="32.5" y="40" width="35" height="34.5" strokeWidth={glow ? 0.7 : 1.8} />
+        <circle cx="50" cy="57.3" r="16.6" strokeWidth={glow ? 0.6 : 1.6} />
+      </g>
+      {glow && (
+        <g fill={`url(#f${id})`}>
+          <ellipse cx="43" cy="3.6" rx="13" ry="3.4" transform="rotate(-9 43 3.6)" />
+          <ellipse cx="52" cy="97" rx="17" ry="4" />
+          <circle cx="52" cy="97" r="5" />
+          <circle cx="26" cy="47" r="2.6" />
+        </g>
+      )}
     </svg>
   );
 }
@@ -422,7 +450,7 @@ export function InstructorSection() {
             <div className="hx-photo">
               <img src={HERO_IMAGE} alt="Nga Alchemist, người sáng lập Inner Safety Method" />
             </div>
-            <div className="hx-logo"><Sigil /></div>
+            <div className="hx-logo"><Sigil glow /></div>
             <i className="hx-vline" />
             <p className="hx-eyebrow">NGƯỜI ĐỒNG HÀNH CÙNG BẠN</p>
             <h1 className="hx-name">NGA ALCHEMIST</h1>
