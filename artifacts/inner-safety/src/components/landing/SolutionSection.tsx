@@ -25,10 +25,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 // Copy theo bản thiết kế.
 const steps = [
   { n: "01", title: "NHẬN BIẾT", desc: ["Nhìn thấy phản ứng cũ."], icon: Eye, x: 316.5 },
-  { n: "02", title: "THẤU HIỂU", desc: ["Hiểu điều đang bảo vệ bạn."], icon: Heart, x: 581 },
-  { n: "03", title: "TRỞ VỀ GỐC RỄ", desc: ["Chạm vào niềm tin cũ."], icon: Sprout, x: 839.5 },
-  { n: "04", title: "LỰA CHỌN LẠI", desc: ["Tạo một cách đáp lại mới."], icon: Split, x: 1098.5 },
-  { n: "05", title: "BƯỚC TỚI", desc: ["Biến lựa chọn", "thành hành động."], icon: LogIn, x: 1359.5 },
+  { n: "02", title: "THẤU HIỂU", desc: ["Hiểu điều phản ứng đó đang cố bảo vệ bạn."], icon: Heart, x: 581 },
+  { n: "03", title: "TRỞ VỀ GỐC RỄ", desc: ["Chạm vào niềm tin cũ và nhu cầu nằm phía dưới."], icon: Sprout, x: 839.5 },
+  { n: "04", title: "LỰA CHỌN LẠI", desc: ["Đáp ứng nhu cầu theo cách mới và lựa chọn lại niềm tin mình muốn sống theo."], icon: Split, x: 1098.5 },
+  { n: "05", title: "BƯỚC TỚI", desc: ["Đưa điều mới vào hành động."], icon: LogIn, x: 1359.5 },
 ];
 // Khung thẻ trong ảnh nền (px trên ảnh gốc 1672x941)
 const FRAMES = [
@@ -195,12 +195,12 @@ function Mobile() {
       <motion.div {...{ initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.15 }, transition: { duration: 0.9, ease: EASE } }}>
         <p className="sol-sans sol-eyebrow">INNER SAFETY METHOD™</p>
         <h2 className="sol-sans sol-h2">
-          <span className="block"><span className="sol-cream">5 BƯỚC TỪ PHẢN ỨNG SINH TỒN</span></span>
+          <span className="block"><span className="sol-cream">5 BƯỚC TỪ PHẢN ỨNG TỰ ĐỘNG</span></span>
           <span className="block"><span className="sol-gold">ĐẾN LỰA CHỌN CÓ Ý THỨC</span></span>
         </h2>
         <p className="sol-serif sol-tag [text-wrap:balance]">Bạn không cần đợi đến khi hết sợ mới bắt đầu sống.</p>
         <p className="sol-sans sol-lead mx-auto max-w-[34em] [text-wrap:balance]">
-          Trong 7 ngày, Beyond Fear đưa bạn đi qua một tiến trình giúp bạn nhận ra vòng lặp khi nó bắt đầu, hiểu điều nằm phía dưới và tạo ra một lựa chọn mới.
+          INNER SAFETY METHOD™ là một tiến trình 5 bước giúp bạn nhận ra vòng lặp khi nó bắt đầu, hiểu điều nằm phía dưới và tạo ra một cách đáp lại khác.
         </p>
       </motion.div>
       <ol className="sol-grid" aria-label="5 bước từ phản ứng sinh tồn đến lựa chọn có ý thức">
