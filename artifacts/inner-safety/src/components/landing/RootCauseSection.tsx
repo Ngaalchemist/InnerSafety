@@ -132,7 +132,7 @@ function Mobile() {
           <span className="rc-gold">khuôn mẫu cũ?</span>
         </h2>
         <div aria-hidden="true" className="mt-5 h-px w-full" style={{ background: `linear-gradient(90deg, ${GOLD}, transparent)` }} />
-        <p className="rc-sans rc-p">Khi đối diện với điều chưa chắc chắn, chúng ta thường quay về những cách quen thuộc từng giúp mình cảm thấy dễ kiểm soát hơn.</p>
+        <p className="rc-sans rc-p">Khi đối diện với điều chưa chắc chắn, chúng ta thường quay về những gì quen thuộc - đơn giản vì chúng dễ dự đoán hơn điều mới.</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-3 rc-serif">
           {pills.map((p, i) => (
             <React.Fragment key={p}>
@@ -140,8 +140,8 @@ function Mobile() {
             </React.Fragment>
           ))}
         </div>
-        <p className="rc-sans rc-p">Không phải vì đó là điều bạn thật sự muốn — mà vì điều quen thuộc thường dễ dự đoán hơn điều mới.</p>
-        <p className="rc-serif rc-quote">Điều từng bảo vệ bạn trong quá khứ có thể đang giới hạn những lựa chọn của bạn hôm nay.</p>
+        <p className="rc-sans rc-p">Không phải vì đó nhất thiết là điều mình muốn — mà vì điều từng quen thuộc thường tạo cảm giác dễ kiểm soát hơn điều chưa biết.</p>
+        <p className="rc-serif rc-quote">Điều từng giúp bạn thích nghi trong quá khứ có thể đang giới hạn cách bạn sống hôm nay.</p>
       </motion.div>
       <motion.div {...rv} className="rc-crop" role="img" aria-label="Rễ sợ hãi và rễ an toàn" />
       <div className="mt-6 grid grid-cols-2 gap-4 text-center">
