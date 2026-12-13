@@ -13,6 +13,9 @@ import ngaEvent from "@assets/nga-event.jpg";
 /** Ảnh phần đầu (bên phải): dùng file gốc, không phóng to hay chỉnh sửa. */
 const HERO_IMAGE = ngaPortrait;
 
+/** Hình trang trí đầu tượng (cắt từ ảnh mẫu). */
+const PHARAOH = "data:image/webp;base64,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";
+
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const FONT_ID = "font-beyond-fear-instructor";
@@ -36,47 +39,48 @@ const STEPS = [
   ["Bước tới", "Biến lựa chọn mới thành hành động."],
 ];
 
-const PARTICLES = Array.from({ length: 16 }, (_, i) => ({
-  left: (i * 37 + 11) % 100,
-  top: (i * 53 + 17) % 92,
-  size: 2 + (i % 3),
-  dur: 9 + (i % 5) * 2.2,
-  delay: -((i * 1.7) % 9),
-  dx: (i % 2 ? 1 : -1) * (10 + (i % 4) * 8),
-}));
-
 const css = `
-  .instructor-section {
-    position: relative; overflow: hidden; isolation: isolate; color: #F5EFE7;
-    padding: 0 0 clamp(40px, 5vw, 64px); background: transparent;
-    font-family: 'Be Vietnam Pro', sans-serif;
-  }
-  .instructor-section, .instructor-section * { box-sizing: border-box; }
-  .ins-shell { width: min(100% - clamp(32px, 8vw, 150px), 1240px); margin-inline: auto; position: relative; z-index: 1; }
+  .instructor-section { position: relative; overflow: hidden; isolation: isolate; color: #F1E6D4; padding-bottom: 64px; background: linear-gradient(to bottom, #0d0804 calc(100% - 160px), rgba(13,8,4,0)); }
+  .instructor-section *, .instructor-section *::before, .instructor-section *::after { box-sizing: border-box; }
+  .instructor-section p, .instructor-section h2, .instructor-section h3, .instructor-section h4 { margin: 0; }
+  .instructor-section, .instructor-section p, .instructor-section li, .instructor-section strong { font-family: 'Inter', 'Be Vietnam Pro', sans-serif !important; }
+  .instructor-section .serif, .instructor-section .serif * { font-family: 'Crimson Pro', Georgia, serif !important; font-variant-numeric: lining-nums; }
+  .ins-wrap { width: min(100% - 48px, 1040px); margin-inline: auto; position: relative; z-index: 1; }
+  .ins-block { position: relative; padding: 44px 0; text-align: center; }
+  .ins-h { max-width: 880px; margin-inline: auto !important; color: #F6E7C8; font-weight: 500; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.3; text-wrap: balance; }
+  .ins-h em { color: #F0C977; font-style: italic; }
+  .ins-body { max-width: 780px; margin: 20px auto 0 !important; font-size: 15.5px; line-height: 1.85; color: rgba(241,230,212,.9); text-wrap: balance; }
+  .ins-body strong { color: #F0C977; font-weight: 600; }
+  .ins-kicker { color: #E8B864; font-size: 12px; font-weight: 600; letter-spacing: .24em; line-height: 1.8; text-transform: uppercase; }
 
-  /* ambient */
-  .ins-ambient {
-    position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse 46% 34% at 18% 12%, rgba(125,65,126,.2), transparent 74%),
-      radial-gradient(ellipse 44% 36% at 86% 30%, rgba(221,146,65,.15), transparent 76%),
-      radial-gradient(ellipse 50% 30% at 50% 92%, rgba(221,146,65,.1), transparent 76%);
-    animation: ins-breathe 12s ease-in-out infinite;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 160px, #000 calc(100% - 160px), transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 160px, #000 calc(100% - 160px), transparent);
-  }
-  .ins-particle {
-    position: absolute; border-radius: 50%; background: #FFDC96; opacity: 0;
-    box-shadow: 0 0 8px rgba(255,220,150,.8); animation: ins-rise linear infinite; will-change: transform, opacity;
-  }
+  .ins-feel { position: relative; }
+  .ins-pharaoh { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: clamp(120px, 12vw, 200px); pointer-events: none; opacity: .8;
+    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+  .ins-cols { display: grid; grid-template-columns: 1fr 1fr; max-width: 880px; margin: 26px auto 0; text-align: left; }
+  .ins-cols p { padding: 0 32px; font-size: 15px; line-height: 1.8; color: rgba(241,230,212,.9); }
+  .ins-cols p + p { border-left: 1px solid rgba(232,184,100,.35); }
+  .instructor-section .ins-ask { max-width: 820px; margin: 16px auto 0; padding: 20px 40px; border: 1px solid rgba(232,184,100,.6); border-radius: 60px; background: rgba(232,184,100,.05); color: #F0C977; font-style: italic; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.45; text-wrap: balance; }
 
-  /* ===== MỘT MÀN HÌNH: hero + câu chuyện ===== */
-  .ins-screen {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    min-height: 0;
-    padding-top: 0;
-  }
+  .instructor-section .ins-inner { margin-top: 44px; color: #EFC67C; font-weight: 500; font-size: clamp(26px, 4vw, 50px); letter-spacing: .24em; padding-left: .24em; line-height: 1.25; text-transform: uppercase; }
+  .instructor-section .ins-sub { margin-top: 8px; font-size: 20px; font-style: italic; color: #F4E2C0; }
+  .ins-steps { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin: 0; padding: 0; list-style: none; text-align: center; }
+  .ins-steps li { position: relative; margin-top: 22px; padding: 36px 12px 20px; border: 1px solid rgba(232,184,100,.4); border-radius: 12px; background: rgba(28,17,7,.82); }
+  .ins-num { position: absolute; top: -23px; left: calc(50% - 23px); width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #E8B864; background: #171006; color: #F4DCAE; font-size: 24px; }
+  .ins-steps li:not(:last-child)::after { content: "▸"; position: absolute; top: -12px; right: -15px; color: #E8B864; font-size: 17px; }
+  .ins-steps h4 { margin-bottom: 8px; color: #F4DCAE; font-weight: 500; font-size: 18px; text-transform: uppercase; }
+  .ins-steps p { font-size: 13.5px; line-height: 1.6; text-wrap: balance; }
+
+  .ins-bottom { display: grid; grid-template-columns: 1fr 1.1fr; gap: 52px; align-items: center; padding-top: 52px; }
+  .ins-talk { margin: 0; overflow: hidden; aspect-ratio: 16 / 11; border: 1px solid rgba(232,184,100,.7); border-radius: 14px; box-shadow: 0 0 36px rgba(232,160,70,.18); }
+  .ins-talk img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.35) saturate(1.1) brightness(.92); }
+  .ins-belief { border-left: 1px solid rgba(232,184,100,.55); padding-left: 32px; }
+  .instructor-section .ins-lead { margin-top: 14px; color: #F6E7C8; font-style: italic; font-size: clamp(22px, 2.4vw, 33px); line-height: 1.4; text-wrap: balance; }
+  .instructor-section .ins-end { margin-top: 8px; color: #EFC67C; font-style: italic; font-weight: 500; font-size: clamp(21px, 2.3vw, 32px); line-height: 1.5; }
+  .ins-end span { display: block; text-wrap: balance; }
+  .instructor-section .ins-sign { margin: 24px 0 8px; color: #F2CB7E; font: 400 clamp(40px, 4vw, 56px)/1.2 'Allura', cursive !important; }
+  .ins-rule { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; height: 1px; background: linear-gradient(90deg, transparent 8%, rgba(240,190,100,.75), transparent 92%); }
+  .ins-rule svg { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: #0d0804; }
+  .ins-dune { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100vw; height: 150px; z-index: -1; opacity: .5; pointer-events: none; }
 
   /* PHẦN ĐẦU: dựng theo đúng tỉ lệ ảnh mẫu */
   .hx-band { position: relative; z-index: 1; background: radial-gradient(ellipse 26% 70% at 18% 30%, rgba(150,88,30,.16), transparent 70%), #0d0804; }
@@ -101,161 +105,15 @@ const css = `
   .hx-qbar { position: absolute; left: 6.063cqw; top: 24.467cqw; width: 0.143cqw; height: 6.706cqw; background: linear-gradient(transparent, #C99A4C, transparent); }
   .hx-qmark { position: absolute; left: 8.060cqw; top: 24.111cqw; width: 2.140cqw; height: 4.280cqw; font-size: 4.138cqw; line-height: 1; color: #E8B864; }
   .hx-quote { position: absolute; left: 10.699cqw; top: 24.111cqw; width: 45.652cqw; height: 7.419cqw; font-style: italic; font-size: 2.198cqw; line-height: 1.27; white-space: nowrap; }
-  .ins-divider { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; height: 1px; background: linear-gradient(90deg, transparent 4%, rgba(240,190,100,.8), transparent 96%); }
-  .ins-divider svg { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: #0d0804; }
-  .instructor-section .hx-eyebrow, .instructor-section .hx-name, .instructor-section .hx-num, .instructor-section .hx-num *,
-  .instructor-section .hx-quote, .instructor-section .hx-qmark { font-family: 'Crimson Pro', 'Source Serif 4', Georgia, serif !important; font-variant-numeric: lining-nums; }
-  .instructor-section .hx-cred, .instructor-section .hx-sub { font-family: 'Inter', 'Be Vietnam Pro', sans-serif !important; font-weight: 400 !important; }
-  .instructor-section .hx-eyebrow, .instructor-section .hx-quote { font-weight: 400 !important; }
-  .instructor-section .hx-name, .instructor-section .hx-num, .instructor-section .hx-num * { font-weight: 500 !important; }
-
-  /* STORY — dense two-column editorial block */
-  .ins-story {
-    max-width: none;
-    margin: 0;
-    padding-top: 40px;
-  }
-  .ins-story-grid {
-    display: block;
-  }
-  .ins-story-title {
-    position: relative;
-    margin: 0;
-    padding-left: 22px;
-    max-width: 900px;
-    color: #F4D288;
-    font: italic 600 clamp(24px, min(2.4vw, 4vh), 34px)/1.32 'Source Serif 4', Georgia, serif;
-    text-wrap: balance;
-  }
-  .ins-story-line {
-    display: block;
-    position: absolute;
-    left: 0;
-    top: 4px;
-    bottom: 4px;
-    width: 2px;
-    transform-origin: top;
-    background: linear-gradient(180deg, #F5C560, rgba(245,197,96,.18));
-  }
-  .ins-story-paras {
-    max-width: 900px;
-    margin-top: 18px;
-    padding-left: 22px;
-    border-left: 1px solid rgba(245,197,96,.22);
-  }
-  .ins-story-paras p {
-    margin: 0;
-    color: rgba(255,255,255,.84);
-    font-size: clamp(13.5px, min(1vw, 2vh), 15.5px);
-    line-height: 1.68;
-  }
-  .ins-story-paras p + p { margin-top: 10px; }
-  .ins-slant {
-    display: block;
-    width: 100%;
-    margin-top: 20px;
-    padding: 15px 22px;
-    transform: none;
-    border: 1px solid rgba(245,197,96,.25);
-    border-left: 3px solid #E9BD62;
-    border-radius: 10px;
-    background: rgba(245,197,96,.035);
-    box-shadow: none;
-  }
-  .ins-slant > div { transform: none; }
-  .ins-slant .small {
-    display: block;
-    margin: 0 0 5px;
-    color: rgba(246,218,155,.7);
-    font: 500 11px/1.4 'Be Vietnam Pro', sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-  .ins-slant .lead {
-    display: block;
-    margin: 0;
-    color: #F6DA9B;
-    font: italic 500 clamp(17px, min(1.5vw, 2.8vh), 21px)/1.45 'Source Serif 4', Georgia, serif;
-  }
-  .ins-story-bridge {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(245,197,96,.16);
-    max-width: 860px;
-  }
-  .ins-story-bridge p {
-    margin: 0;
-    color: rgba(255,255,255,.78);
-    font-size: clamp(13.5px, 1vw, 15px);
-    line-height: 1.7;
-  }
-  .ins-story-bridge p + p { margin-top: 6px; }
-  .ins-story-bridge strong { color: #F3D28C; font-weight: 600; }
-
-  /* METHOD */
-  .ins-method { margin-top: clamp(40px, 5vw, 68px); text-align: center; }
-  .ins-title-row { display: flex; align-items: center; gap: 24px; }
-  .ins-title-row i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(245,197,96,.7)); transform-origin: right; }
-  .ins-title-row i:last-child { transform: scaleX(-1); transform-origin: left; }
-  .ins-title { margin: 0; color: #F4D9A0; font: 600 clamp(24px, 2.8vw, 38px)/1.2 'Source Serif 4', Georgia, serif; white-space: nowrap; }
-  .ins-title sup { font-size: .45em; vertical-align: super; }
-  .ins-method-intro, .ins-method-after { max-width: 860px; margin: 22px auto 0; color: rgba(255,255,255,.86); font-size: clamp(14.5px, 1.1vw, 17px); line-height: 1.8; }
-  .ins-method-after strong, .ins-method-intro strong { color: #F6D88F; font-weight: 600; }
-  .ins-flow-title { margin: 40px 0 0; color: #F4D9A0; font: 600 clamp(19px, 2vw, 26px)/1.3 'Source Serif 4', Georgia, serif; letter-spacing: .14em; text-transform: uppercase; }
-  .ins-flow-sub { margin: 6px 0 0; color: rgba(255,255,255,.72); font-size: clamp(13.5px, 1.1vw, 16px); }
-  .ins-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 26px 0 0; padding: 0; list-style: none; }
-  .ins-steps li { position: relative; padding: 20px 16px 22px; border: 1px solid rgba(245,197,96,.30); border-radius: 14px; background: linear-gradient(180deg, rgba(58,36,42,.55), rgba(22,14,27,.6)); }
-  .ins-steps li.is-last { border-color: rgba(245,197,96,.85); box-shadow: 0 0 28px rgba(245,197,96,.16); }
-  .ins-steps li:not(:last-child)::after { content: "›"; position: absolute; top: 50%; right: -13px; transform: translateY(-50%); color: #E9BD62; font-size: 20px; }
-  .ins-steps .num { display: block; color: #E9BD62; font-size: 12px; font-weight: 700; letter-spacing: .18em; }
-  .ins-steps h4 { margin: 6px 0 8px; color: #F5C560; font: 600 clamp(15px, 1.35vw, 18px)/1.3 'Source Serif 4', Georgia, serif; text-transform: uppercase; }
-  .ins-steps p { margin: 0; color: rgba(255,255,255,.82); font-size: 13.5px; line-height: 1.6; text-wrap: balance; }
-
-  /* BOTTOM */
-  .ins-bottom {
-    position: relative; display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.1fr);
-    gap: clamp(24px, 4vw, 60px); align-items: center; margin-top: clamp(36px, 4.5vw, 64px); padding-top: clamp(26px, 3vw, 40px);
-  }
-  .ins-bottom::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(245,197,96,.5), transparent); }
-  .ins-photo-stage { perspective: 1100px; }
-  .ins-photo {
-    margin: 0; position: relative; overflow: hidden; aspect-ratio: 16 / 11; border-radius: 16px;
-    border: 2px solid rgba(245,197,96,.75); box-shadow: 0 22px 60px rgba(0,0,0,.5), 0 0 34px rgba(245,197,96,.16);
-  }
-  .ins-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 45%; }
-  .ins-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 65%, rgba(12,8,17,.4)); }
-  .ins-belief { position: relative; padding-left: clamp(16px, 2.4vw, 30px); }
-  .ins-belief-line { position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; transform-origin: top; background: linear-gradient(180deg, #F5C560, rgba(245,197,96,.1)); }
-  .ins-kicker { margin: 0 0 10px; color: #E9BD62; font-size: 12px; letter-spacing: .24em; font-weight: 700; text-transform: uppercase; }
-  .ins-belief-lead { text-wrap: balance; margin: 0; color: #F6E3BD; font: italic 600 clamp(22px, 2.4vw, 32px)/1.35 'Source Serif 4', Georgia, serif; }
-  .ins-belief-rule { height: 1px; margin: 22px 0 18px; transform-origin: left; background: linear-gradient(90deg, rgba(245,197,96,.6), transparent); }
-  .ins-closing { text-wrap: balance; margin: 0; color: rgba(255,240,206,.9); font: italic 400 clamp(16px, 1.5vw, 20px)/1.6 'Source Serif 4', Georgia, serif; }
-  .ins-closing .l2 { display: block; text-wrap: balance; }
-  .ins-sign { display: block; margin-top: 16px; color: #F2CB7E; font: 400 clamp(38px, 4vw, 56px)/1.1 'Allura', cursive; }
-  .ins-tagline { display: block; margin-top: 10px; color: #E9BD62; font-size: 11.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; }
-
-  /* Ép phông serif / chữ ký: trang đang ghi đè font-family toàn cục nên cần !important */
-  .instructor-section .ins-story-title,
-  .instructor-section .ins-story-title *,
-  .instructor-section .ins-slant .small,
-  .instructor-section .ins-slant .lead,
-  .instructor-section .ins-title,
-  .instructor-section .ins-flow-title,
-  .instructor-section .ins-steps h4,
-  .instructor-section .ins-belief-lead,
-  .instructor-section .ins-closing,
-  .instructor-section .ins-closing * { font-family: 'Source Serif 4', Georgia, serif !important; }
-  .instructor-section .ins-sign { font-family: 'Allura', cursive !important; }
+  .instructor-section .hx .hx-eyebrow, .instructor-section .hx .hx-name, .instructor-section .hx .hx-num, .instructor-section .hx .hx-num *,
+  .instructor-section .hx .hx-quote, .instructor-section .hx .hx-qmark { font-family: 'Crimson Pro', 'Source Serif 4', Georgia, serif !important; font-variant-numeric: lining-nums; }
+  .instructor-section .hx .hx-cred, .instructor-section .hx .hx-sub { font-family: 'Inter', 'Be Vietnam Pro', sans-serif !important; font-weight: 400 !important; }
+  .instructor-section .hx .hx-eyebrow, .instructor-section .hx .hx-quote { font-weight: 400 !important; }
+  .instructor-section .hx .hx-name, .instructor-section .hx .hx-num, .instructor-section .hx .hx-num * { font-weight: 500 !important; }
 
   @keyframes hx-shine { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0% 0; } }
-  @keyframes ins-rise { 0% { opacity: 0; transform: translate3d(0,0,0); } 18% { opacity: .85; } 100% { opacity: 0; transform: translate3d(var(--dx), -240px, 0); } }
-  @keyframes ins-breathe { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
-  @keyframes ins-glow { 0%,100% { text-shadow: 0 0 16px rgba(245,197,96,.2); } 50% { text-shadow: 0 0 36px rgba(245,197,96,.55); } }
-  @keyframes ins-sheen { 0%,55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
 
   @media (max-width: 960px) {
-    .ins-shell { width: min(100% - 40px, 760px); }
-    .ins-screen { min-height: 0; }
     .hx { width: 100%; aspect-ratio: auto; container-type: normal; display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 28px; }
     .hx > * { position: static; width: auto; height: auto; }
     .hx-photo { order: -1; position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
@@ -270,25 +128,17 @@ const css = `
     .hx-quote { font-size: 16.5px; line-height: 1.55; white-space: normal; padding: 18px 22px 0; }
     .hx-quote br, .hx-cred br { display: none; }
     .hx-quote::before { content: "“"; }
-    .ins-story-paras { padding-left: 0; border-left: 0; margin-top: 14px; }
-    .ins-bottom { grid-template-columns: 1fr; }
-    .ins-title { white-space: normal; text-align: center; }
-  }
-  @media (max-width: 700px) {
-    .ins-steps { grid-template-columns: 1fr; gap: 12px; max-width: 420px; margin-inline: auto; }
+    .ins-cols, .ins-bottom { grid-template-columns: 1fr; gap: 18px; }
+    .ins-cols { text-align: center; }
+    .ins-cols p { padding: 0; }
+    .ins-cols p + p { border: 0; }
+    .ins-steps { grid-template-columns: 1fr; gap: 10px; max-width: 420px; margin-inline: auto; }
     .ins-steps li:not(:last-child)::after { display: none; }
-    .ins-title-row i { display: none; }
-  }
-  @media (max-width: 600px) {
-    .instructor-section { padding: 0 0 44px; }
-    .ins-shell { width: calc(100% - 28px); }
-    .ins-slant { padding: 16px 18px; }
+    .ins-pharaoh { display: none; }
+    .instructor-section .ins-ask { padding: 18px 22px; border-radius: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .instructor-section *, .instructor-section *::before, .instructor-section *::after {
-      animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important;
-    }
-    .ins-particle { display: none; }
+    .instructor-section * { animation: none !important; }
   }
 `;
 
@@ -317,31 +167,6 @@ function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; 
   );
 }
 
-/** Hiện từng từ một, mờ → nét. */
-function Words({ text }: { text: string }) {
-  return (
-    <motion.span
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.6 }}
-      variants={{ visible: { transition: { staggerChildren: 0.07 } } }}
-    >
-      {text.split(" ").map((w, i) => (
-        <motion.span
-          key={i}
-          variants={{
-            hidden: { opacity: 0, y: 10, filter: "blur(6px)" },
-            visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease: EASE } },
-          }}
-          style={{ display: "inline-block", marginRight: "0.28em" }}
-        >
-          {w}
-        </motion.span>
-      ))}
-    </motion.span>
-  );
-}
-
 function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
@@ -357,17 +182,6 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
       {v}
       {suffix}
     </span>
-  );
-}
-
-function DrawLine() {
-  return (
-    <motion.i
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 1.2, ease: EASE }}
-    />
   );
 }
 
@@ -420,33 +234,31 @@ function Laurel({ flip = false }: { flip?: boolean }) {
   );
 }
 
+function Dune() {
+  return (
+    <svg className="ins-dune" style={{ bottom: 0 }} viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ins-sand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#8a551c" stopOpacity=".7" />
+          <stop offset="1" stopColor="#0d0804" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#ins-sand)" d="M0 70 C120 20 190 60 300 95 C420 135 520 130 640 138 C800 140 900 80 1010 45 C1080 25 1140 55 1200 40 V140 H0 Z" />
+    </svg>
+  );
+}
+
+function Rule({ mark = false }: { mark?: boolean }) {
+  return <div className="ins-rule">{mark && <Sigil />}</div>;
+}
+
 export function InstructorSection() {
   useInstructorFonts();
-  const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, margin: "-80px" });
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="instructor" ref={sectionRef} className="instructor-section">
+      <section id="instructor" className="instructor-section">
         <style>{css}</style>
-        <div className="ins-ambient" aria-hidden="true">
-          {PARTICLES.map((p, i) => (
-            <span
-              key={i}
-              className="ins-particle"
-              style={{
-                left: `${p.left}%`,
-                top: `${p.top}%`,
-                width: p.size,
-                height: p.size,
-                animationDuration: `${p.dur}s`,
-                animationDelay: `${p.delay}s`,
-                ["--dx" as string]: `${p.dx}px`,
-              }}
-            />
-          ))}
-        </div>
-
         {/* ===== PHẦN ĐẦU ===== */}
         <div className="hx-band">
           <motion.div className="hx" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.35 }}>
@@ -478,167 +290,84 @@ export function InstructorSection() {
             </motion.p>
           </motion.div>
         </div>
-        <div className="ins-divider"><Sigil /></div>
+        <Rule mark />
 
-        <div className="ins-shell">
-          {/* ===== MỘT MÀN HÌNH: hero + câu chuyện ===== */}
-          <div className="ins-screen">
-            <div className="ins-story">
-              <div className="ins-story-grid">
-                <Reveal>
-                  <h3 className="ins-story-title">
-                    <motion.span
-                      className="ins-story-line"
-                      initial={{ scaleY: 0 }}
-                      whileInView={{ scaleY: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1.4, ease: EASE }}
-                      aria-hidden="true"
-                    />
-                    <Words text="Tôi cũng từng biết rất rõ mình muốn gì — nhưng vẫn trì hoãn, tự nghi ngờ và quay về những lựa chọn cũ." />
-                  </h3>
-                </Reveal>
-                <div className="ins-story-paras">
-                  <Reveal delay={0.05}>
-                    <p>
-                      Sau những đổ vỡ trong gia đình, phá sản, nợ nần và những lần phải bắt đầu lại, tôi dành nhiều năm để tìm hiểu về bản thân và cách những khuôn mẫu bên trong ảnh hưởng đến lựa chọn của mình.
-                    </p>
-                  </Reveal>
-                  <Reveal delay={0.1}>
-                    <p>
-                      Nhưng hiểu rất nhiều vẫn chưa đủ. Tôi vẫn né tránh việc xuất hiện và quay lại những điều mình biết không còn phù hợp.
-                    </p>
-                  </Reveal>
-                </div>
-              </div>
-
-              <Reveal delay={0.05}>
-                <div className="ins-slant">
-                  <div>
-                    <span className="small">Tôi dần nhận ra:</span>
-                    <span className="lead">
-                      Khoảng cách giữa điều mình hiểu và cuộc sống mình thực sự sống thường nằm ở những khuôn mẫu mình vẫn đang lặp lại.
-                    </span>
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.08}>
-                <div className="ins-story-bridge">
-                  <p><strong>Có một thời điểm, học thêm không còn là câu trả lời.</strong></p>
-                  <p>Điều cần làm là nhìn rõ điều gì vẫn đang kéo mình về lối cũ.</p>
-                  <p><strong>Beyond Fear bắt đầu từ chính nơi đó.</strong></p>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-
-          {/* ===== METHOD ===== */}
-          <div className="ins-method">
-            <Reveal>
-              <div className="ins-title-row">
-                <DrawLine />
-                <h2 className="ins-title">
-                  Vì sao tôi tạo ra Beyond Fear<sup>™</sup>
-                </h2>
-                <DrawLine />
+        <div className="ins-feel">
+          <img className="ins-pharaoh" src={PHARAOH} alt="" />
+          <div className="ins-wrap">
+            <Reveal className="ins-block">
+              <h3 className="ins-h serif">Tôi cũng từng biết rất rõ mình muốn gì — nhưng vẫn trì hoãn, tự nghi ngờ và quay về những lựa chọn cũ.</h3>
+              <div className="ins-cols">
+                <p>Sau những đổ vỡ trong gia đình, phá sản, nợ nần và những lần phải bắt đầu lại, tôi dành nhiều năm để tìm hiểu về bản thân và cách những khuôn mẫu bên trong ảnh hưởng đến lựa chọn của mình.</p>
+                <p>Nhưng hiểu rất nhiều vẫn chưa đủ. Tôi vẫn né tránh việc xuất hiện và quay lại những điều mình biết không còn phù hợp.</p>
               </div>
             </Reveal>
-
-            <Reveal delay={0.05}>
-              <p className="ins-method-intro">
-                Từ hành trình của chính mình và hơn 4 năm đồng hành cùng khách hàng, tôi phát triển <strong>Inner Safety Method™</strong>, tiến trình 5 bước giúp chuyển nhận thức thành lựa chọn mới.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.05}>
-              <h3 className="ins-flow-title">Inner Safety Method™</h3>
-              <p className="ins-flow-sub">Từ phản ứng tự động đến lựa chọn có ý thức.</p>
-            </Reveal>
-
-            <ol className="ins-steps">
-              {STEPS.map(([title, text], i) => (
-                <motion.li
-                  key={title}
-                  className={i === STEPS.length - 1 ? "is-last" : ""}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.8, delay: i * 0.12, ease: EASE }}
-                >
-                  <span className="num">0{i + 1}</span>
-                  <h4>{title}</h4>
-                  <p>{text}</p>
-                </motion.li>
-              ))}
-            </ol>
-
-            <Reveal delay={0.05}>
-              <p className="ins-method-after">
-                <strong>Beyond Fear™</strong> là sự cô đọng của tiến trình này thành một hành trình 7 ngày, giúp bạn nhận diện những khuôn mẫu đang ảnh hưởng đến cách mình lựa chọn và từng bước xây dựng khả năng tự dẫn dắt.
-              </p>
-            </Reveal>
           </div>
+        </div>
 
-          {/* ===== BOTTOM: ảnh talk + niềm tin ===== */}
-          <div className="ins-bottom">
-            <div className="ins-photo-stage">
-              <motion.div
-                initial={{ opacity: 0, x: -50, rotateY: 28 }}
-                whileInView={{ opacity: 1, x: 0, rotateY: 9 }}
-                whileHover={{ rotateY: 0, scale: 1.02 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 1.1, ease: EASE }}
-                style={{ transformPerspective: 1100 }}
+        <Rule />
+
+        <div className="ins-wrap">
+          <Reveal className="ins-block">
+            <p className="ins-kicker">Tôi dần nhận ra</p>
+            <p className="ins-ask serif">Khoảng cách giữa điều mình hiểu và cuộc sống mình thực sự sống thường nằm ở những khuôn mẫu mình vẫn đang lặp lại.</p>
+            <p className="ins-body">Có một thời điểm, học thêm không còn là câu trả lời.<br />Điều cần làm là nhìn rõ điều gì vẫn đang kéo mình về lối cũ.<br /><strong>Beyond Fear bắt đầu từ chính nơi đó.</strong></p>
+          </Reveal>
+        </div>
+
+        <Rule mark />
+
+        <div className="ins-wrap">
+          <Reveal className="ins-block">
+            <Dune />
+            <h2 className="ins-h serif">Vì sao tôi tạo ra <em>Beyond Fear™</em></h2>
+            <p className="ins-body">Từ hành trình của chính mình và hơn 4 năm đồng hành cùng khách hàng, tôi phát triển <strong>Inner Safety Method™</strong>, tiến trình 5 bước giúp chuyển nhận thức thành lựa chọn mới.</p>
+            <h3 className="ins-inner serif">Inner Safety Method™</h3>
+            <p className="ins-sub serif">Từ phản ứng tự động đến lựa chọn có ý thức.</p>
+          </Reveal>
+          <ol className="ins-steps">
+            {STEPS.map(([title, text], i) => (
+              <motion.li
+                key={title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.8, delay: i * 0.12, ease: EASE }}
               >
-                <motion.figure
-                  className="ins-photo"
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <img src={ngaEvent} alt="Nga Alchemist chia sẻ trực tiếp với học viên tại một buổi talk" loading="lazy" />
-                </motion.figure>
-              </motion.div>
-            </div>
+                <span className="ins-num serif">{i + 1}</span>
+                <h4 className="serif">{title}</h4>
+                <p>{text}</p>
+              </motion.li>
+            ))}
+          </ol>
+          <Reveal className="ins-block">
+            <p className="ins-body"><strong>Beyond Fear™</strong> là sự cô đọng của tiến trình này thành một hành trình 7 ngày, giúp bạn nhận diện những khuôn mẫu đang ảnh hưởng đến cách mình lựa chọn và từng bước xây dựng khả năng tự dẫn dắt.</p>
+          </Reveal>
+        </div>
 
-            <div className="ins-belief">
-              <motion.span
-                className="ins-belief-line"
-                initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.4, ease: EASE }}
-                aria-hidden="true"
-              />
-              <Reveal>
-                <p className="ins-kicker">Bởi tôi tin rằng:</p>
-                <p className="ins-belief-lead">
-                  Sự thay đổi thực sự bắt đầu khi những điều bạn hiểu về bản thân trở thành những lựa chọn bạn thực sự sống mỗi ngày.
-                </p>
-              </Reveal>
+        <Rule mark />
 
-              <motion.div
-                className="ins-belief-rule"
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.2, ease: EASE }}
-                aria-hidden="true"
-              />
-
-              <p className="ins-closing">
-                <Words text="Bạn không cần trở thành một phiên bản không còn sợ." />
-                <span className="l2">
-                  <Words text="Bạn chỉ cần trở thành người có thể lựa chọn ngay cả khi nỗi sợ vẫn còn." />
-                </span>
-              </p>
-
-              <Reveal delay={0.1}>
-                <span className="ins-sign">Nga Alchemist</span>
-                <span className="ins-tagline">Tự dẫn dắt · Tự trao quyền · Tự tạo ra thực tại</span>
-              </Reveal>
-            </div>
+        <div className="ins-wrap">
+          <div className="ins-bottom">
+            <Reveal>
+              <figure className="ins-talk">
+                <img src={ngaEvent} alt="Nga Alchemist chia sẻ trực tiếp với học viên tại một buổi talk" loading="lazy" />
+              </figure>
+            </Reveal>
+            <Reveal className="ins-belief">
+              <p className="ins-kicker">Bởi tôi tin rằng:</p>
+              <p className="ins-lead serif">Sự thay đổi thực sự bắt đầu khi những điều bạn hiểu về bản thân trở thành những lựa chọn bạn thực sự sống mỗi ngày.</p>
+            </Reveal>
           </div>
+          <Reveal className="ins-block">
+            <Dune />
+            <p className="ins-end serif">
+              <span>Bạn không cần trở thành một phiên bản không còn sợ.</span>
+              <span>Bạn chỉ cần trở thành người có thể lựa chọn ngay cả khi nỗi sợ vẫn còn.</span>
+            </p>
+            <p className="ins-sign">Nga Alchemist</p>
+            <p className="ins-kicker">Tự dẫn dắt · Tự trao quyền · Tự tạo ra thực tại</p>
+          </Reveal>
         </div>
       </section>
     </MotionConfig>
