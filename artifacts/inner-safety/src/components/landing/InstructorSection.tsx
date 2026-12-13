@@ -345,7 +345,7 @@ export function InstructorSection() {
             ))}
           </ol>
           <Reveal className="ins-block">
-            <p className="ins-body"><strong>Beyond Fear™</strong> là sự cô đọng của tiến trình này thành một hành trình 7 ngày, giúp bạn nhận diện những khuôn mẫu đang ảnh hưởng đến cách mình sống và từng bước lấy lại quyền tự chủ trong những lựa chọn của chính mình.</p>
+            <p className="ins-body"><strong>Beyond Fear™</strong> là sự cô đọng của tiến trình này thành một hành trình 7 ngày để bạn có thể tự quan sát, tự hiểu mình và từng bước lấy lại quyền tự chủ trong cuộc sống.</p>
           </Reveal>
         </div>
 
