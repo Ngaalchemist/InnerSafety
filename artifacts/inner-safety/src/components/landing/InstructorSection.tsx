@@ -81,7 +81,7 @@ const css = `
   .hx-logo { position: absolute; left: 0.000cqw; top: 5.136cqw; width: 11.984cqw; height: 11.984cqw; filter: drop-shadow(0 0 0.35cqw rgba(232,160,70,.55)); }
   .hx-vline { position: absolute; left: 14.124cqw; top: 6.706cqw; width: 0.072cqw; height: 10.129cqw; background: linear-gradient(transparent, rgba(232,184,100,.55), transparent); }
   .hx-eyebrow { position: absolute; left: 16.692cqw; top: 3.281cqw; width: 37.093cqw; height: 2.283cqw; display: flex; align-items: center; white-space: nowrap; font-size: 1.956cqw; letter-spacing: .02em; font-weight: 600; }
-  .hx-name { position: absolute; left: 16.692cqw; top: 5.849cqw; width: 40.659cqw; height: 5.136cqw; display: flex; align-items: center; white-space: nowrap; font-size: 5.549cqw; font-weight: 600; line-height: 1; color: #F6DFB0; background: linear-gradient(100deg, #FFF1D0 15%, #F3D59C 55%, #D9A766); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hx-name { position: absolute; left: 16.692cqw; top: 5.849cqw; width: 40.659cqw; height: 5.136cqw; display: flex; align-items: center; white-space: nowrap; font-size: 5.549cqw; font-weight: 600; line-height: 1; color: #F6DFB0; background: linear-gradient(100deg, #F3D59C 0%, #E6BC7A 30%, #FFF8E4 50%, #E6BC7A 70%, #F3D59C 100%); background-size: 250% 100%; animation: hx-shine 7s ease-in-out 2.4s infinite; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .hx-cred { position: absolute; left: 16.834cqw; top: 11.270cqw; width: 39.946cqw; height: 3.851cqw; font-size: 1.350cqw; line-height: 1.28; white-space: nowrap; }
   .hx-s1 { position: absolute; left: 18.974cqw; top: 16.407cqw; width: 15.122cqw; height: 4.993cqw; text-align: center; white-space: nowrap; }
   .hx-s2 { position: absolute; left: 37.520cqw; top: 16.407cqw; width: 15.122cqw; height: 6.563cqw; text-align: center; white-space: nowrap; }
@@ -254,6 +254,7 @@ const css = `
   .instructor-section .ins-closing * { font-family: 'Source Serif 4', Georgia, serif !important; }
   .instructor-section .ins-sign { font-family: 'Allura', cursive !important; }
 
+  @keyframes hx-shine { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0% 0; } }
   @keyframes ins-rise { 0% { opacity: 0; transform: translate3d(0,0,0); } 18% { opacity: .85; } 100% { opacity: 0; transform: translate3d(var(--dx), -240px, 0); } }
   @keyframes ins-breathe { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
   @keyframes ins-glow { 0%,100% { text-shadow: 0 0 16px rgba(245,197,96,.2); } 50% { text-shadow: 0 0 36px rgba(245,197,96,.55); } }
@@ -299,6 +300,17 @@ const css = `
     .ins-particle { display: none; }
   }
 `;
+
+/** Hiện lần lượt: mờ → nét, trôi nhẹ lên. */
+const rise = (delay: number) => ({
+  hidden: { opacity: 0, y: 14, filter: "blur(8px)" },
+  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 1.2, delay, ease: EASE } },
+});
+/** Tên: tan từ mờ sang rõ, chữ khép lại nhẹ. */
+const nameReveal = {
+  hidden: { opacity: 0, y: 16, filter: "blur(14px)", letterSpacing: "0.09em" },
+  show: { opacity: 1, y: 0, filter: "blur(0px)", letterSpacing: "0em", transition: { duration: 2, delay: 0.35, ease: EASE } },
+};
 
 function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
@@ -446,34 +458,34 @@ export function InstructorSection() {
 
         {/* ===== PHẦN ĐẦU ===== */}
         <div className="hx-band">
-          <div className="hx">
-            <div className="hx-photo">
+          <motion.div className="hx" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.35 }}>
+            <motion.div className="hx-photo" variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 1.6, ease: EASE } } }}>
               <img src={HERO_IMAGE} alt="Nga Alchemist, người sáng lập Inner Safety Method" />
-            </div>
-            <div className="hx-logo"><Sigil glow /></div>
+            </motion.div>
+            <motion.div className="hx-logo" variants={rise(0)}><Sigil glow /></motion.div>
             <i className="hx-vline" />
-            <p className="hx-eyebrow">NGƯỜI ĐỒNG HÀNH CÙNG BẠN</p>
-            <h1 className="hx-name">NGA ALCHEMIST</h1>
-            <p className="hx-cred">Founder of Inner Safety Method™ | Certified Hypnotherapist{" "}<br />(CTAA Accredited)</p>
+            <motion.p className="hx-eyebrow" variants={rise(0.15)}>NGƯỜI ĐỒNG HÀNH CÙNG BẠN</motion.p>
+            <motion.h1 className="hx-name" variants={nameReveal}>NGA ALCHEMIST</motion.h1>
+            <motion.p className="hx-cred" variants={rise(1.0)}>Founder of Inner Safety Method™ | Certified Hypnotherapist{" "}<br />(CTAA Accredited)</motion.p>
             <div className="hx-l1"><Laurel /></div>
-            <p className="hx-s1">
+            <motion.p className="hx-s1" variants={rise(1.25)}>
               <span className="hx-num"><CountUp to={4} suffix="+ năm" /></span>
               <span className="hx-sub">thực hành &amp; đồng hành 1:1</span>
-            </p>
+            </motion.p>
             <i className="hx-mid" />
-            <p className="hx-s2">
+            <motion.p className="hx-s2" variants={rise(1.4)}>
               <span className="hx-num"><CountUp to={500} suffix="+" /></span>
               <span className="hx-sub">khách hàng &amp; học viên<br />đã đồng hành</span>
-            </p>
+            </motion.p>
             <div className="hx-l2"><Laurel flip /></div>
             <i className="hx-qbar" />
             <span className="hx-qmark" aria-hidden="true">“</span>
-            <p className="hx-quote">
+            <motion.p className="hx-quote" variants={rise(1.7)}>
               Tôi không tạo ra Beyond Fear để giúp bạn hết sợ.{" "}<br />
               Tôi tạo ra nó để nỗi sợ không còn tự động quyết định{" "}<br />
               thay bạn.”
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
         </div>
         <div className="ins-divider"><Sigil /></div>
 
