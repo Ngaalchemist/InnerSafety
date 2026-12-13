@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react';
 const faqs = [
   {
     question: '“Vòng lặp sinh tồn” trong Beyond Fear có nghĩa là gì?',
-    answer: 'Trong Beyond Fear, “vòng lặp sinh tồn” là cách gọi cho những khuôn mẫu suy nghĩ, phản ứng và lựa chọn có xu hướng lặp lại, đặc biệt khi chúng ta đối diện với điều chưa chắc chắn hoặc không quen thuộc. Đây không phải thuật ngữ chẩn đoán tâm lý. Beyond Fear là chương trình giáo dục phát triển cá nhân giúp bạn quan sát những khuôn mẫu này và thực hành những lựa chọn có ý thức hơn.'
+    answer: 'Trong Beyond Fear, “vòng lặp sinh tồn” là cách gọi cho những kiểu suy nghĩ, phản ứng và quyết định có xu hướng lặp lại, đặc biệt khi chúng ta đối diện với điều chưa chắc chắn hoặc không quen thuộc. Đây không phải thuật ngữ chẩn đoán tâm lý. Beyond Fear là chương trình giáo dục phát triển cá nhân giúp bạn quan sát những điều này và thực hành cách phản hồi có ý thức hơn.'
   },
   {
     question: 'Khóa học này phù hợp với ai?',
