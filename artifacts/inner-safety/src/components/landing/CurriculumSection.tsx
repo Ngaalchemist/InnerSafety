@@ -26,7 +26,7 @@ function useCurriculumFonts() {
 const GOLD = "#F5C560";
 const cards = [
   {
-    day: 1,
+    Ngày: 1,
     Icon: Eye,
     title: "Nhận diện phản ứng quen thuộc",
     milestone: "Nhận biết",
@@ -38,7 +38,7 @@ const cards = [
     note: ["→ Cơ thể trước, câu chuyện sau."],
   },
   {
-    day: 2,
+    Ngày: 2,
     Icon: Shield,
     title: "Xây điểm tựa bên trong",
     milestone: "Vững vàng",
@@ -47,10 +47,10 @@ const cards = [
       "Nhận ra điều gì khiến bạn dễ quay về lựa chọn quen thuộc",
       "Bắt đầu xây điểm tựa từ bên trong",
     ],
-    note: ["Xác định điều giúp mình vững vàng hơn khi lựa chọn."],
+    note: ["Xác định điều giúp mình vững vàng hơn khi đưa ra quyết định."],
   },
   {
-    day: 3,
+    Ngày: 3,
     Icon: Heart,
     title: "Cho phép mình cảm nhận",
     milestone: "Cảm nhận",
@@ -62,31 +62,31 @@ const cards = [
     note: ["Tôi được phép cảm.", "Tôi được phép muốn.", "Tôi được phép đón nhận."],
   },
   {
-    day: 4,
+    Ngày: 4,
     Icon: Compass,
     title: "Lấy lại quyền lựa chọn",
     milestone: "Lựa chọn",
     points: [
       "Nhận ra nơi bạn đang trao quyền quyết định cho người khác",
       "Thấy cách nỗi sợ bị phán xét ảnh hưởng đến lựa chọn của mình",
-      "Thực hành ranh giới và một lựa chọn nhỏ thực sự thuộc về bạn",
+      "Thực hành đặt ranh giới và một lựa chọn nhỏ thực sự thuộc về bạn",
     ],
   },
   {
-    day: 5,
+    Ngày: 5,
     Icon: TreeDeciduous,
     title: "Hiểu gốc của vòng lặp",
     milestone: "Thấu hiểu",
     points: [
-      "Theo dấu một phản ứng từ tình huống → phản ứng → cảm xúc → câu chuyện → niềm tin",
+      "Theo dấu một tình huống qua phản ứng → cảm xúc → câu chuyện → niềm tin",
       "Nhận ra phần nào trong bạn đang cố bảo vệ mình",
-      "Khám phá nhu cầu chưa được đáp ứng phía sau vòng lặp",
+      "Khám phá nhu cầu chưa được đáp ứng phía sau",
       "Tìm một cách trưởng thành hơn để đáp ứng nhu cầu đó",
     ],
     note: ["Ứng dụng sâu: mối quan hệ với tiền"],
   },
   {
-    day: 6,
+    Ngày: 6,
     Icon: PencilLine,
     title: "Viết lại luật cũ",
     milestone: "Thay đổi",
@@ -98,15 +98,15 @@ const cards = [
     ],
   },
   {
-    day: 7,
+    Ngày: 7,
     Icon: DoorOpen,
     title: "Bước tới",
     milestone: "Hành động",
     points: [
       "Tổng hợp những gì bạn nhận ra trong 6 ngày trước",
-      "Chuyển insight thành một lựa chọn và hành động thật",
+      "Chuyển điều bạn nhận ra thành một quyết định và hành động thực tế",
       "Cam kết một bước cụ thể trong 72 giờ",
-      "Tiếp tục bước tới ngay cả khi nỗi sợ vẫn còn",
+      "Tiếp tục hành động ngay cả khi nỗi sợ vẫn còn",
     ],
     note: ["Bắt đầu dù còn sợ."],
   },
@@ -375,10 +375,10 @@ export function CurriculumSection() {
               <span className="cur-gold">VÒNG LẶP SINH TỒN</span>
             </h2>
             <p className="cur-tagline cur-serif">
-              Mỗi ngày một bước để nhận ra điều đang cầm lái — và lựa chọn lại cách bạn muốn sống.
+              Mỗi ngày một bước để nhìn rõ điều đang cầm lái — và thực hành một cách đáp lại khác.
             </p>
             <p className="cur-intro">
-              Bạn không cần thay đổi mọi thứ trong một ngày. Trong khoảng 40–50 phút mỗi ngày, bạn sẽ học một khái niệm, quan sát một khuôn mẫu quen thuộc và thực hành một cách đáp lại khác. Sau 7 ngày, mục tiêu không phải là “không còn sợ”. Mà là nhận ra vòng lặp sớm hơn, tạo được khoảng dừng và có thêm khả năng lựa chọn điều phù hợp với mình thay vì tự động quay về điều quen thuộc.
+              Bạn không cần thay đổi mọi thứ trong một ngày. Trong khoảng 40–50 phút mỗi ngày, bạn sẽ học một khái niệm, quan sát một khuôn mẫu quen thuộc và thực hành một cách tiếp cận mới. Sau 7 ngày, mục tiêu không phải là “không còn sợ”. Mà là nhận ra vòng lặp sớm hơn, tạo được khoảng dừng và hành động theo điều thực sự phù hợp với mình.
             </p>
           </motion.header>
 
