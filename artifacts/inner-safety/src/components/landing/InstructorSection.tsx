@@ -325,7 +325,7 @@ export function InstructorSection() {
           <Reveal className="ins-block">
             <Dune />
             <h2 className="ins-h serif">Vì sao tôi tạo ra <em>Beyond Fear™</em></h2>
-            <p className="ins-body">Từ hành trình của chính mình và hơn 4 năm đồng hành cùng khách hàng, tôi phát triển <strong>Inner Safety Method™</strong>, tiến trình 5 bước giúp chuyển điều chúng ta hiểu về bản thân thành cách chúng ta thực sự sống.</p>
+            <p className="ins-body">Từ hành trình của chính mình và hơn 4 năm đồng hành cùng khách hàng, tôi phát triển <strong>Inner Safety Method™</strong> - tiến trình 5 bước giúp chuyển điều chúng ta hiểu về bản thân thành cách chúng ta thực sự sống.</p>
             <h3 className="ins-inner serif">Inner Safety Method™</h3>
             <p className="ins-sub serif">Từ phản ứng tự động đến lựa chọn có ý thức.</p>
           </Reveal>
