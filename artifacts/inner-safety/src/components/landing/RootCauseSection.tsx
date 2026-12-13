@@ -116,8 +116,8 @@ const css = `
 `;
 
 const labels = [
-  { Icon: InfinityIcon, title: "Rễ Sợ Hãi", lines: ["Chọn để tránh bất an,", "thất bại hoặc bị từ chối."], gold: false, x: 970, ix: 964, d: T.left },
-  { Icon: Flower2, title: "Rễ An Toàn", lines: ["Chọn từ sự vững vàng, giá trị", "cá nhân và điều mình thật sự", "mong muốn."], gold: true, x: 1383, ix: 1380, d: T.right },
+  { Icon: InfinityIcon, title: "Rễ Sợ Hãi", lines: ["Hành động chủ yếu để tránh bất an,", "thất bại hoặc bị từ chối."], gold: false, x: 970, ix: 964, d: T.left },
+  { Icon: Flower2, title: "Rễ Vững Vàng", lines: ["Hành động dựa trên giá trị cá nhân", "điều mình mong muốn", "và hướng đi mình muốn xây dựng."], gold: true, x: 1383, ix: 1380, d: T.right },
 ];
 
 function Mobile() {
