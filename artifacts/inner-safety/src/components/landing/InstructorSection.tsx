@@ -298,8 +298,7 @@ export function InstructorSection() {
             <Reveal className="ins-block">
               <h3 className="ins-h serif">Tôi cũng từng biết rất rõ mình muốn gì - nhưng vẫn trì hoãn, tự nghi ngờ và quay về những lựa chọn cũ.</h3>
               <div className="ins-cols">
-                <p>Sau những đổ vỡ trong gia đình, phá sản, nợ nần và những lần phải bắt đầu lại, tôi bắt đầu một hành trình rất sâu để hiểu và chữa lành chính mình .</p>
-                <b /> Tôi học, thực hành, trải nghiệm nhiều phương pháp khác nhau - rồi dần bước vào công việc đồng hành cùng người khác trên hành trình chữa lành của họ.
+                <p>Sau những đổ vỡ trong gia đình, phá sản, nợ nần và những lần phải bắt đầu lại, tôi bắt đầu một hành trình rất sâu để hiểu và chữa lành chính mình .</p> <br />Tôi học, thực hành, trải nghiệm nhiều phương pháp khác nhau - rồi dần bước vào công việc đồng hành cùng người khác trên hành trình chữa lành của họ.
         
                 <p>Nhưng ngay cả khi đã hiểu rất nhiều về bản thân và đã giúp nhiều người đi qua những thay đổi sâu sắc, tôi vẫn nhận ra có những lúc chính mình vẫn quay lại những cách sống và lựa chọn mà tôi biết đã không còn phù hợp.</p>
               </div>
