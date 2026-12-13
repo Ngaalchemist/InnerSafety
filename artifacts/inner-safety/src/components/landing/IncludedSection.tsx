@@ -304,7 +304,7 @@ export function IncludedSection({ ctaHref = "#final-cta", onCtaClick }: { ctaHre
               </div>
 
               {/* Chữ: headline đầu tiên, rồi chữ nhỏ, rồi câu mô tả */}
-              <h2 id="inc-show-title" aria-label="Không chỉ là 7 bài học. Là bộ công cụ để bạn tiếp tục áp dụng sau khóa học.">
+              <h2 id="inc-show-title" aria-label="Không chỉ là 7 bài học. <br />Là bộ công cụ để bạn tiếp tục áp dụng sau khóa học.">
                 <PAt pos={centerAt(836, 108)} custom={0.1} className="inc-p-h"><span className="inc-cream">Không chỉ là 7 bài học.</span></PAt>
                 <PAt pos={centerAt(836, 166)} custom={0.35} className="inc-p-h"><span className="inc-cream">Là bộ công cụ để bạn</span> <span className="inc-gold shimmer">tiếp tục bước tới.</span></PAt>
               </h2>
