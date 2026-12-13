@@ -28,15 +28,15 @@ const before: ComparisonRow[] = [
   { Icon: Brain, text: "Suy nghĩ rất lâu nhưng khó quyết định" },
   { Icon: UsersRound, text: "Dễ ưu tiên mong muốn của người khác" },
   { Icon: MessageCircle, text: "Khó nói rõ điều mình thật sự muốn" },
-  { Icon: CircleHelp, text: "Thường nghi ngờ lựa chọn của mình" },
+  { Icon: CircleHelp, text: "Thường nghi ngờ chính mình" },
 ];
 const after: ComparisonRow[] = [
   { Icon: PauseCircle, text: "Có thêm không gian để nhìn lại trước khi quyết định" },
-  { Icon: GitBranch, text: "Có thể thử một lựa chọn khác thay vì tự động quay về điều cũ" },
-  { Icon: Target, text: "Phân biệt rõ hơn điều mình sợ và điều mình thật sự muốn" },
-  { Icon: Heart, text: "Dễ nhận ra khi mình đang làm hài lòng người khác" },
-  { Icon: MessageCircle, text: "Thực hành nói rõ nhu cầu và giới hạn của mình" },
-  { Icon: TrendingUp, text: "Chuyển nhận thức thành những bước hành động cụ thể hơn" },
+  { Icon: GitBranch, text: "Có thể thử một hướng đi khác" },
+  { Icon: Target, text: "Phân biệt rõ hơn điều mình sợ và điều mình muốn" },
+  { Icon: Heart, text: "Nhận ra khi đang chiều theo mong muốn của người khác" },
+  { Icon: MessageCircle, text: "Nói rõ hơn nhu cầu và giới hạn của mình" },
+  { Icon: TrendingUp, text: "Chuyển điều đã hiểu thành hành động cụ thể" },
 ];
 
 const listVariants = { hidden: {}, visible: { transition: { staggerChildren: 0.12, delayChildren: 0.16 } } };
