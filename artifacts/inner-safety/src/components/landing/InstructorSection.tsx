@@ -296,10 +296,12 @@ export function InstructorSection() {
           <img className="ins-pharaoh" src={PHARAOH} alt="" />
           <div className="ins-wrap">
             <Reveal className="ins-block">
-              <h3 className="ins-h serif">Tôi cũng từng biết rất rõ mình muốn gì — nhưng vẫn trì hoãn, tự nghi ngờ và quay về những lựa chọn cũ.</h3>
+              <h3 className="ins-h serif">Tôi cũng từng biết rất rõ mình muốn gì - nhưng vẫn trì hoãn, tự nghi ngờ và quay về những lựa chọn cũ.</h3>
               <div className="ins-cols">
-                <p>Sau những đổ vỡ trong gia đình, phá sản, nợ nần và những lần phải bắt đầu lại, tôi dành nhiều năm để tìm hiểu về bản thân và cách những khuôn mẫu bên trong ảnh hưởng đến lựa chọn của mình.</p>
-                <p>Nhưng hiểu rất nhiều vẫn chưa đủ. Tôi vẫn né tránh việc xuất hiện và quay lại những điều mình biết không còn phù hợp.</p>
+                <p>Sau những đổ vỡ trong gia đình, phá sản, nợ nần và những lần phải bắt đầu lại, tôi bắt đầu một hành trình rất sâu để hiểu và chữa lành chính mình .</p>
+                <b /> Tôi học, thực hành, trải nghiệm nhiều phương pháp khác nhau - rồi dần bước vào công việc đồng hành cùng người khác trên hành trình chữa lành của họ.
+        
+                <p>Nhưng ngay cả khi đã hiểu rất nhiều về bản thân và đã giúp nhiều người đi qua những thay đổi sâu sắc, tôi vẫn nhận ra có những lúc chính mình vẫn quay lại những cách sống và lựa chọn mà tôi biết đã không còn phù hợp.</p>
               </div>
             </Reveal>
           </div>
