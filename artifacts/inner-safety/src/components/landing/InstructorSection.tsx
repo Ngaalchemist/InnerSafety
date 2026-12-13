@@ -28,7 +28,13 @@ function useInstructorFonts() {
   }, []);
 }
 
-const STEPS = ["Nhận biết", "Thấu hiểu", "Trở về gốc rễ", "Lựa chọn lại", "Bước tới"];
+const STEPS = [
+  ["Nhận biết", "Nhìn thấy phản ứng cũ."],
+  ["Thấu hiểu", "Hiểu điều phản ứng đó đang cố bảo vệ."],
+  ["Trở về gốc rễ", "Nhìn vào niềm tin và nhu cầu nằm phía dưới."],
+  ["Lựa chọn lại", "Tạo một cách đáp lại mới."],
+  ["Bước tới", "Biến lựa chọn mới thành hành động."],
+];
 
 const PARTICLES = Array.from({ length: 16 }, (_, i) => ({
   left: (i * 37 + 11) % 100,
@@ -195,29 +201,15 @@ const css = `
   .ins-title sup { font-size: .45em; vertical-align: super; }
   .ins-method-intro, .ins-method-after { max-width: 860px; margin: 22px auto 0; color: rgba(255,255,255,.86); font-size: clamp(14.5px, 1.1vw, 17px); line-height: 1.8; }
   .ins-method-after strong, .ins-method-intro strong { color: #F6D88F; font-weight: 600; }
-  .ins-chevrons { display: flex; align-items: stretch; margin: 30px 0 0; padding-left: 14px; filter: drop-shadow(0 8px 22px rgba(0,0,0,.35)); }
-  .ins-chev {
-    position: relative; flex: 1 1 0; min-width: 0; margin-left: -14px; min-height: 58px; cursor: default;
-    background: linear-gradient(180deg, #E9BE62, #B9822E);
-    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%);
-    transition: filter .35s ease;
-  }
-  .ins-chev:first-child { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); border-radius: 30px 0 0 30px; margin-left: -14px; }
-  .ins-chev-in {
-    position: absolute; inset: 1.5px; display: grid; place-items: center; padding: 0 30px;
-    background: linear-gradient(180deg, rgba(58,36,42,.97), rgba(22,14,27,.98));
-    clip-path: inherit; border-radius: inherit;
-    color: #F5C560; font: 600 clamp(14px, 1.45vw, 19px)/1.2 'Source Serif 4', Georgia, serif;
-    transition: background .35s ease;
-  }
-  .ins-chev:hover { filter: brightness(1.25); }
-  .ins-chev.is-last { background: linear-gradient(180deg, #FFE7A8, #E2A94A); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%); }
-  .ins-chev.is-last .ins-chev-in { background: linear-gradient(180deg, #F7D589, #DDA549); color: #2A1A0E; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%); }
-  .ins-chev.is-last::after {
-    content: ""; position: absolute; inset: 0; transform: translateX(-120%); pointer-events: none;
-    background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.6) 50%, transparent 70%);
-    animation: ins-sheen 5s ease-in-out infinite;
-  }
+  .ins-flow-title { margin: 40px 0 0; color: #F4D9A0; font: 600 clamp(19px, 2vw, 26px)/1.3 'Source Serif 4', Georgia, serif; letter-spacing: .14em; text-transform: uppercase; }
+  .ins-flow-sub { margin: 6px 0 0; color: rgba(255,255,255,.72); font-size: clamp(13.5px, 1.1vw, 16px); }
+  .ins-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .ins-steps li { position: relative; padding: 20px 16px 22px; border: 1px solid rgba(245,197,96,.30); border-radius: 14px; background: linear-gradient(180deg, rgba(58,36,42,.55), rgba(22,14,27,.6)); }
+  .ins-steps li.is-last { border-color: rgba(245,197,96,.85); box-shadow: 0 0 28px rgba(245,197,96,.16); }
+  .ins-steps li:not(:last-child)::after { content: "›"; position: absolute; top: 50%; right: -13px; transform: translateY(-50%); color: #E9BD62; font-size: 20px; }
+  .ins-steps .num { display: block; color: #E9BD62; font-size: 12px; font-weight: 700; letter-spacing: .18em; }
+  .ins-steps h4 { margin: 6px 0 8px; color: #F5C560; font: 600 clamp(15px, 1.35vw, 18px)/1.3 'Source Serif 4', Georgia, serif; text-transform: uppercase; }
+  .ins-steps p { margin: 0; color: rgba(255,255,255,.82); font-size: 13.5px; line-height: 1.6; text-wrap: balance; }
 
   /* BOTTOM */
   .ins-bottom {
@@ -235,10 +227,10 @@ const css = `
   .ins-belief { position: relative; padding-left: clamp(16px, 2.4vw, 30px); }
   .ins-belief-line { position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; transform-origin: top; background: linear-gradient(180deg, #F5C560, rgba(245,197,96,.1)); }
   .ins-kicker { margin: 0 0 10px; color: #E9BD62; font-size: 12px; letter-spacing: .24em; font-weight: 700; text-transform: uppercase; }
-  .ins-belief-lead { margin: 0; color: #F6E3BD; font: italic 600 clamp(22px, 2.4vw, 32px)/1.35 'Source Serif 4', Georgia, serif; }
+  .ins-belief-lead { text-wrap: balance; margin: 0; color: #F6E3BD; font: italic 600 clamp(22px, 2.4vw, 32px)/1.35 'Source Serif 4', Georgia, serif; }
   .ins-belief-rule { height: 1px; margin: 22px 0 18px; transform-origin: left; background: linear-gradient(90deg, rgba(245,197,96,.6), transparent); }
-  .ins-closing { margin: 0; color: rgba(255,240,206,.9); font: italic 400 clamp(16px, 1.5vw, 20px)/1.6 'Source Serif 4', Georgia, serif; }
-  .ins-closing .l2 { display: block; }
+  .ins-closing { text-wrap: balance; margin: 0; color: rgba(255,240,206,.9); font: italic 400 clamp(16px, 1.5vw, 20px)/1.6 'Source Serif 4', Georgia, serif; }
+  .ins-closing .l2 { display: block; text-wrap: balance; }
   .ins-sign { display: block; margin-top: 16px; color: #F2CB7E; font: 400 clamp(38px, 4vw, 56px)/1.1 'Allura', cursive; }
   .ins-tagline { display: block; margin-top: 10px; color: #E9BD62; font-size: 11.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; }
 
@@ -248,7 +240,8 @@ const css = `
   .instructor-section .ins-slant .small,
   .instructor-section .ins-slant .lead,
   .instructor-section .ins-title,
-  .instructor-section .ins-chev-in,
+  .instructor-section .ins-flow-title,
+  .instructor-section .ins-steps h4,
   .instructor-section .ins-belief-lead,
   .instructor-section .ins-closing,
   .instructor-section .ins-closing * { font-family: 'Source Serif 4', Georgia, serif !important; }
@@ -282,10 +275,8 @@ const css = `
     .ins-title { white-space: normal; text-align: center; }
   }
   @media (max-width: 700px) {
-    .ins-chevrons { flex-direction: column; padding-left: 0; gap: 8px; filter: none; }
-    .ins-chev, .ins-chev:first-child { margin-left: 0; clip-path: none; border-radius: 16px; min-height: 52px; }
-    .ins-chev.is-last { clip-path: none; }
-    .ins-chev-in, .ins-chev.is-last .ins-chev-in { clip-path: none; border-radius: 15px; }
+    .ins-steps { grid-template-columns: 1fr; gap: 12px; max-width: 420px; margin-inline: auto; }
+    .ins-steps li:not(:last-child)::after { display: none; }
     .ins-title-row i { display: none; }
   }
   @media (max-width: 600px) {
@@ -504,7 +495,7 @@ export function InstructorSection() {
                       transition={{ duration: 1.4, ease: EASE }}
                       aria-hidden="true"
                     />
-                    <Words text="Tôi cũng từng biết rất rõ mình muốn gì, nhưng vẫn chưa thể bước tới." />
+                    <Words text="Tôi cũng từng biết rất rõ mình muốn gì — nhưng vẫn trì hoãn, tự nghi ngờ và quay về những lựa chọn cũ." />
                   </h3>
                 </Reveal>
                 <div className="ins-story-paras">
@@ -515,7 +506,7 @@ export function InstructorSection() {
                   </Reveal>
                   <Reveal delay={0.1}>
                     <p>
-                      Nhưng ngay cả khi đã hiểu rất nhiều, tôi vẫn trì hoãn, tự nghi ngờ, né tránh việc xuất hiện và quay lại những lựa chọn mà tôi biết không còn phù hợp.
+                      Nhưng hiểu rất nhiều vẫn chưa đủ. Tôi vẫn né tránh việc xuất hiện và quay lại những điều mình biết không còn phù hợp.
                     </p>
                   </Reveal>
                 </div>
@@ -535,7 +526,7 @@ export function InstructorSection() {
               <Reveal delay={0.08}>
                 <div className="ins-story-bridge">
                   <p><strong>Có một thời điểm, học thêm không còn là câu trả lời.</strong></p>
-                  <p>Điều cần thiết có thể chỉ đơn giản là nhìn rõ điều gì vẫn đang kéo mình về lựa chọn quen thuộc.</p>
+                  <p>Điều cần làm là nhìn rõ điều gì vẫn đang kéo mình về lối cũ.</p>
                   <p><strong>Beyond Fear bắt đầu từ chính nơi đó.</strong></p>
                 </div>
               </Reveal>
@@ -556,25 +547,31 @@ export function InstructorSection() {
 
             <Reveal delay={0.05}>
               <p className="ins-method-intro">
-                Từ hành trình của chính mình và hơn 4 năm đồng hành cùng khách hàng, tôi phát triển <strong>Inner Safety Method™</strong> — một phương pháp giúp nhìn vào những lớp nền phía sau hành vi: từ cơ thể, cảm xúc, niềm tin đến cách chúng ta sử dụng quyền lựa chọn của mình.
+                Từ hành trình của chính mình và hơn 4 năm đồng hành cùng khách hàng, tôi phát triển <strong>Inner Safety Method™</strong>, tiến trình 5 bước giúp chuyển nhận thức thành lựa chọn mới.
               </p>
             </Reveal>
 
-            <div className="ins-chevrons">
-              {STEPS.map((label, i) => (
-                <motion.div
-                  key={label}
-                  className={`ins-chev${i === STEPS.length - 1 ? " is-last" : ""}`}
-                  initial={{ opacity: 0, x: -30, scale: 0.96 }}
-                  whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            <Reveal delay={0.05}>
+              <h3 className="ins-flow-title">Inner Safety Method™</h3>
+              <p className="ins-flow-sub">Từ phản ứng tự động đến lựa chọn có ý thức.</p>
+            </Reveal>
+
+            <ol className="ins-steps">
+              {STEPS.map(([title, text], i) => (
+                <motion.li
+                  key={title}
+                  className={i === STEPS.length - 1 ? "is-last" : ""}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.4 }}
-                  transition={{ type: "spring", stiffness: 90, damping: 16, delay: i * 0.12 }}
-                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.8, delay: i * 0.12, ease: EASE }}
                 >
-                  <div className="ins-chev-in">{label}</div>
-                </motion.div>
+                  <span className="num">0{i + 1}</span>
+                  <h4>{title}</h4>
+                  <p>{text}</p>
+                </motion.li>
               ))}
-            </div>
+            </ol>
 
             <Reveal delay={0.05}>
               <p className="ins-method-after">
@@ -630,9 +627,9 @@ export function InstructorSection() {
               />
 
               <p className="ins-closing">
-                <Words text="“Nỗi sợ có thể vẫn xuất hiện." />
+                <Words text="Bạn không cần trở thành một phiên bản không còn sợ." />
                 <span className="l2">
-                  <Words text="Nhưng bạn không cần để nó tự động quyết định thay mình.”" />
+                  <Words text="Bạn chỉ cần trở thành người có thể lựa chọn ngay cả khi nỗi sợ vẫn còn." />
                 </span>
               </p>
 
