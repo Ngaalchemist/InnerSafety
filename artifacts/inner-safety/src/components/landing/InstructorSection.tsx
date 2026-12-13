@@ -323,7 +323,7 @@ export function InstructorSection() {
           <Reveal className="ins-block">
             <Dune />
             <h2 className="ins-h serif">Vì sao tôi tạo ra <em>Beyond Fear™</em></h2>
-            <p className="ins-body">Từ hành trình của chính mình và hơn 4 năm đồng hành cùng khách hàng, tôi phát triển <strong>Inner Safety Method™</strong>, tiến trình 5 bước giúp chuyển nhận thức thành lựa chọn mới.</p>
+            <p className="ins-body">Từ hành trình của chính mình và hơn 4 năm đồng hành cùng khách hàng, tôi phát triển <strong>Inner Safety Method™</strong>, tiến trình 5 bước giúp chuyển điều chúng ta hiểu về bản thân thành cách chúng ta thực sự sống.</p>
             <h3 className="ins-inner serif">Inner Safety Method™</h3>
             <p className="ins-sub serif">Từ phản ứng tự động đến lựa chọn có ý thức.</p>
           </Reveal>
@@ -343,7 +343,7 @@ export function InstructorSection() {
             ))}
           </ol>
           <Reveal className="ins-block">
-            <p className="ins-body"><strong>Beyond Fear™</strong> là sự cô đọng của tiến trình này thành một hành trình 7 ngày, giúp bạn nhận diện những khuôn mẫu đang ảnh hưởng đến cách mình lựa chọn và từng bước xây dựng khả năng tự dẫn dắt.</p>
+            <p className="ins-body"><strong>Beyond Fear™</strong> là sự cô đọng của tiến trình này thành một hành trình 7 ngày, giúp bạn nhận diện những khuôn mẫu đang ảnh hưởng đến cách mình sống và từng bước lấy lại quyền tự chủ trong những lựa chọn của chính mình.</p>
           </Reveal>
         </div>
 
@@ -358,14 +358,14 @@ export function InstructorSection() {
             </Reveal>
             <Reveal className="ins-belief">
               <p className="ins-kicker">Bởi tôi tin rằng:</p>
-              <p className="ins-lead serif">Sự thay đổi thực sự bắt đầu khi những điều bạn hiểu về bản thân trở thành những lựa chọn bạn thực sự sống mỗi ngày.</p>
+              <p className="ins-lead serif">Sự thay đổi thực sự bắt đầu khi những điều bạn hiểu về bản thân trở thành những điều bạn thực sự sống mỗi ngày.</p>
             </Reveal>
           </div>
           <Reveal className="ins-block">
             <Dune />
             <p className="ins-end serif">
               <span>Bạn không cần trở thành một phiên bản không còn sợ.</span>
-              <span>Bạn chỉ cần trở thành người có thể lựa chọn ngay cả khi nỗi sợ vẫn còn.</span>
+              <span>Bạn chỉ cần trở thành người vẫn có thể hành động khi nỗi sợ xuất hiện.</span>
             </p>
             <p className="ins-sign">Nga Alchemist</p>
             <p className="ins-kicker">Tự dẫn dắt · Tự trao quyền · Tự tạo ra thực tại</p>
