@@ -196,7 +196,7 @@ export function ProblemSection() {
 
           <div className="mt-[5em]">
             <motion.p {...rv(0)} className="mx-auto max-w-[60em] text-[1.3em] italic leading-[1.5] text-[#F3CB8E] lg:text-center lg:text-[1.45em] [text-wrap:pretty]">
-              Bạn có thể muốn một cuộc sống khác — nhưng những phản ứng cũ<br className="hidden lg:block" />{' '}vẫn kéo bạn về điều quen thuộc.
+              Bạn có thể muốn một cuộc sống khác - nhưng những phản ứng cũ<br className="hidden lg:block" />{' '}vẫn kéo bạn về điều quen thuộc.
             </motion.p>
             <motion.p {...rv(0.35)} className="mx-auto mt-[1.7em] max-w-[60em] leading-[1.7] text-white/90 lg:text-center [text-wrap:pretty]">
               Trì hoãn, kiểm soát, làm hài lòng người khác hay thu mình có thể trông rất khác nhau.<br className="hidden lg:block" />{' '}Nhưng đôi khi, phía sau chúng là cùng một xu hướng:
