@@ -73,6 +73,7 @@ const css = `
   .ins-bottom { display: grid; grid-template-columns: 1fr 1.1fr; gap: 52px; align-items: center; padding-top: 52px; }
   .ins-talk { margin: 0; overflow: hidden; aspect-ratio: 16 / 11; border: 1px solid rgba(232,184,100,.7); border-radius: 14px; box-shadow: 0 0 36px rgba(232,160,70,.18); }
   .ins-talk img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.35) saturate(1.1) brightness(.92); }
+  .instructor-section .ins-caption { margin-top: 14px; text-align: center; font-style: italic; font-size: 16px; line-height: 1.5; color: rgba(241,230,212,.72); }
   .ins-belief { border-left: 1px solid rgba(232,184,100,.55); padding-left: 32px; }
   .instructor-section .ins-lead { margin-top: 14px; color: #F6E7C8; font-style: italic; font-size: clamp(22px, 2.4vw, 33px); line-height: 1.4; text-wrap: balance; }
   .instructor-section .ins-end { margin-top: 8px; color: #EFC67C; font-style: italic; font-weight: 500; font-size: clamp(21px, 2.3vw, 32px); line-height: 1.5; }
@@ -357,6 +358,7 @@ export function InstructorSection() {
               <figure className="ins-talk">
                 <img src={ngaEvent} alt="Nga Alchemist chia sẻ trực tiếp với học viên tại một buổi talk" loading="lazy" />
               </figure>
+              <p className="ins-caption serif">Nga Alchemist chia sẻ tại một sự kiện</p>
             </Reveal>
             <Reveal className="ins-belief">
               <p className="ins-kicker">Bởi tôi tin rằng:</p>
