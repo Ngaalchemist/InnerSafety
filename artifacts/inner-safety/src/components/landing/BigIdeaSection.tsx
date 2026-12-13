@@ -254,7 +254,7 @@ export function BigIdeaSection() {
               <p className="bi-body bi-copy bi-b2 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
                 Nhưng khi đến lúc phải hành động,{" "}
                 <span className="bi-serif" style={{ color: "#F3D98F" }}>
-                  những khuôn mẫu quen thuộc vẫn có thể xuất hiện dưới dạng trì hoãn, tự nghi ngờ, kiểm soát, thu mình hoặc quay về điều quen thuộc.
+                  những phản ứng quen thuộc vẫn có thể quay trở lại.
                 </span>
               </p>
             </motion.div>
@@ -322,7 +322,7 @@ export function BigIdeaSection() {
 
             <motion.div variants={k.fadeUp} className="bi-close-wrap mx-auto">
               <p className="bi-body bi-copy text-white/75 [text-wrap:pretty]">
-                Có thể vấn đề không phải bạn cần học thêm.
+                Có thể vấn đề không phải là bạn cần học thêm.
               </p>
               <p className="bi-body bi-copy mt-[0.3em] text-white/75 [text-wrap:pretty]">
                 Có thể bạn cần nhìn rõ điều gì vẫn đang âm thầm quyết định thay mình.
