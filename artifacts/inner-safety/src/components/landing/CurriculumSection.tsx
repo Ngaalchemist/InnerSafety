@@ -378,7 +378,7 @@ export function CurriculumSection() {
               Mỗi ngày một bước để nhìn rõ điều đang cầm lái — và thực hành một cách đáp lại khác.
             </p>
             <p className="cur-intro">
-              Bạn không cần thay đổi mọi thứ trong một ngày. Trong khoảng 40–50 phút mỗi ngày, bạn sẽ học một khái niệm, quan sát một khuôn mẫu quen thuộc và thực hành một cách tiếp cận mới. Sau 7 ngày, mục tiêu không phải là “không còn sợ”. Mà là nhận ra vòng lặp sớm hơn, tạo được khoảng dừng và hành động theo điều thực sự phù hợp với mình.
+              Bạn không cần thay đổi mọi thứ trong một ngày. <br /> Trong khoảng 40–50 phút mỗi ngày, bạn sẽ học một khái niệm, quan sát một khuôn mẫu quen thuộc và thực hành một cách tiếp cận mới. <br /> Sau 7 ngày, mục tiêu không phải là “không còn sợ”. <br /> Mà là nhận ra vòng lặp sớm hơn, tạo được khoảng dừng và hành động theo điều thực sự phù hợp với mình.
             </p>
           </motion.header>
 
