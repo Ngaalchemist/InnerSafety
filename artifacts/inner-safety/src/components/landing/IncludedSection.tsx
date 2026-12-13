@@ -23,10 +23,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 // Nội dung đúng theo poster.
 const core = [
-  { Icon: CalendarDays, title: "7 Buổi Học & Thực Hành Có Hướng Dẫn", desc: "Hành trình 7 ngày giúp bạn nhận diện khuôn mẫu, hiểu điều phía sau và thực hành lựa chọn mới." },
-  { Icon: BookOpen, title: "Sổ Thực Hành Beyond Fear™", desc: "Bộ câu hỏi và bài tập để nhìn rõ vòng lặp và tạo phản ứng khác." },
+  { Icon: CalendarDays, title: "7 Buổi Học & Thực Hành Có Hướng Dẫn", desc: "Hành trình 7 ngày giúp bạn quan sát điều đang diễn ra, hiểu điều phía sau và thực hành cách đáp lại mới." },
+  { Icon: BookOpen, title: "Sổ Thực Hành Beyond Fear™", desc: "Bộ câu hỏi và bài tập để nhìn rõ vòng lặp và đưa những gì bạn nhận ra vào đời sống." },
   { Icon: Users, title: "Cộng Đồng Học Viên", desc: "Không gian riêng để chia sẻ, trao đổi và đồng hành cùng nhau." },
-  { Icon: Sprout, title: "21 Ngày Tiếp Tục Beyond Fear™", desc: "Các bài thực hành ngắn giúp bạn củng cố và biến kiến thức thành thói quen." },
+  { Icon: Sprout, title: "21 Ngày Tiếp Tục Beyond Fear™", desc: "Các bài thực hành ngắn giúp bạn củng cố và biến kiến thức thành thói quen và duy trì tần số." },
 ];
 const gifts = [
   { Icon: Gift, title: "5 Phút Trở Về Với Chính Mình" },
@@ -304,13 +304,13 @@ export function IncludedSection({ ctaHref = "#final-cta", onCtaClick }: { ctaHre
               </div>
 
               {/* Chữ: headline đầu tiên, rồi chữ nhỏ, rồi câu mô tả */}
-              <h2 id="inc-show-title" aria-label="Không chỉ là 7 bài học. Là bộ công cụ để bạn tiếp tục bước tới.">
+              <h2 id="inc-show-title" aria-label="Không chỉ là 7 bài học. Là bộ công cụ để bạn tiếp tục áp dụng sau khóa học.">
                 <PAt pos={centerAt(836, 108)} custom={0.1} className="inc-p-h"><span className="inc-cream">Không chỉ là 7 bài học.</span></PAt>
                 <PAt pos={centerAt(836, 166)} custom={0.35} className="inc-p-h"><span className="inc-cream">Là bộ công cụ để bạn</span> <span className="inc-gold shimmer">tiếp tục bước tới.</span></PAt>
               </h2>
               <PAt as="p" pos={centerAt(836, 48)} custom={0.75} className="inc-p-eye">BEYOND FEAR™</PAt>
               <PAt as="p" pos={centerAt(836, 217)} custom={1.0} className="inc-p-sub">
-                Hiểu rõ những khuôn mẫu cũ, xây dựng sự vững vàng bên trong và thực hành những lựa chọn mới — ngay cả sau khi khóa học kết thúc.
+                Hiểu rõ những khuôn mẫu cũ, xây dựng sự vững vàng bên trong và tiếp tục thực hành trong đời sống thực tế.
               </PAt>
             </motion.div>
           </div>
