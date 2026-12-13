@@ -189,7 +189,7 @@ export function Hero() {
               className="bf-lead italic text-white/85 max-w-[700px] mt-[clamp(1.25rem,3vh,2rem)]"
               style={{ fontSize: 'clamp(1.05rem, min(1.8vw, 3.2vh), 1.65rem)', lineHeight: 1.45 }}
             >
-              Nhận diện những khuôn mẫu đang âm thầm giữ bạn lại, xây dựng sự vững vàng bên trong và học cách lựa chọn cuộc sống của chính mình. {' '}
+              Nhận diện những điều đang âm thầm giữ bạn lại - và học cách tạo khoảng dừng để hành động theo điều mình thật sự muốn. {' '}
               
             </motion.p>
 
