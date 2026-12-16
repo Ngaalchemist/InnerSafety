@@ -26,7 +26,7 @@ function useCurriculumFonts() {
 const GOLD = "#F5C560";
 const cards = [
   {
-    Ngày: 1,
+    day: 1,
     Icon: Eye,
     title: "Nhận diện phản ứng quen thuộc",
     milestone: "Nhận biết",
@@ -38,7 +38,7 @@ const cards = [
     note: ["→ Cơ thể trước, câu chuyện sau."],
   },
   {
-    Ngày: 2,
+    day: 2,
     Icon: Shield,
     title: "Xây điểm tựa bên trong",
     milestone: "Vững vàng",
@@ -50,7 +50,7 @@ const cards = [
     note: ["Xác định điều giúp mình vững vàng hơn khi đưa ra quyết định."],
   },
   {
-    Ngày: 3,
+    day: 3,
     Icon: Heart,
     title: "Cho phép mình cảm nhận",
     milestone: "Cảm nhận",
@@ -62,7 +62,7 @@ const cards = [
     note: ["Tôi được phép cảm.", "Tôi được phép muốn.", "Tôi được phép đón nhận."],
   },
   {
-    Ngày: 4,
+    day: 4,
     Icon: Compass,
     title: "Lấy lại quyền lựa chọn",
     milestone: "Lựa chọn",
@@ -73,7 +73,7 @@ const cards = [
     ],
   },
   {
-    Ngày: 5,
+    day: 5,
     Icon: TreeDeciduous,
     title: "Hiểu gốc của vòng lặp",
     milestone: "Thấu hiểu",
@@ -86,7 +86,7 @@ const cards = [
     note: ["Ứng dụng sâu: mối quan hệ với tiền"],
   },
   {
-    Ngày: 6,
+    day: 6,
     Icon: PencilLine,
     title: "Viết lại luật cũ",
     milestone: "Thay đổi",
@@ -98,7 +98,7 @@ const cards = [
     ],
   },
   {
-    Ngày: 7,
+    day: 7,
     Icon: DoorOpen,
     title: "Bước tới",
     milestone: "Hành động",
