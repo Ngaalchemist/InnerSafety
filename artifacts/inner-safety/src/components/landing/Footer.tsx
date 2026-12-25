@@ -14,7 +14,7 @@ export function Footer() {
           BEYOND FEAR™
         </p>
         <p className="font-serif italic font-medium text-foreground text-base sm:text-lg mb-5">
-          7 ngày bước ra khỏi vùng an toàn · Nga Alchemist
+          7 ngày bước ra khỏi vòng lặp sinh tồn · Nga Alchemist
         </p>
 
         {/* Divider */}

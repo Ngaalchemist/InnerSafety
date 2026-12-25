@@ -158,7 +158,7 @@ export function ProblemSection() {
               </span>
             </motion.h2>
             <motion.p {...rv(0.5)} className="mt-[1.1em] text-[1.1em] leading-[1.5] text-white/90 lg:text-justify [text-align-last:left] [text-wrap:pretty]">
-              Những khuôn mẫu cũ thường kéo ta về điều quen thuộc đúng lúc ta muốn thử một lựa chọn mới. Bạn có thể nhận ra chúng trong cách mình làm việc, kết nối với người khác và ra quyết định mỗi ngày.
+              Những cách cũ không phải lúc nào cũng dễ nhận ra. <br /> Đôi khi, chúng xuất hiện ngay trong những việc rất bình thường: cách chúng ta làm việc, kết nối với người khác và đưa ra quyết định mỗi ngày.
             </motion.p>
           </div>
 

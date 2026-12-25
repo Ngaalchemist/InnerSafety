@@ -138,7 +138,7 @@ function useMotionKit() {
       hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 10, scale: 0.96 },
       show: { opacity: 1, y: 0, scale: 1, transition: { duration: reduce ? 0 : 0.6, ease: EASE } },
     };
-    // "VÒNG LẶP SINH TỒN": hiện từ hơi mờ, phóng nhẹ về đúng cỡ
+    // "SINH TỒN CHẠY NGẦM": hiện từ hơi mờ, phóng nhẹ về đúng cỡ
     const reveal: Variants = {
       hidden: reduce ? { opacity: 1 } : { opacity: 0, scale: 0.96, filter: "blur(4px)" },
       show: {
@@ -242,17 +242,20 @@ export function BigIdeaSection() {
 
             {/* Hook */}
             <motion.h2 variants={k.fadeUp} className="bi-display bi-hook">
-              <span className="bi-cream">Bước ra khỏi vùng an toàn không có nghĩa là bỏ lại sự an toàn.</span>{' '}
-              <span className="bi-gold italic">Đó là học cách mang sự an toàn đi cùng mình.</span>
+              <span className="bi-cream">Bạn không </span>
+              <span className="bi-gold italic">thiếu kiến thức.</span>
             </motion.h2>
 
             {/* Nghịch lý: body rộng tối đa ~1050px, 1 dòng mỗi câu trên desktop */}
             <motion.div variants={k.fadeUp} className="mx-auto max-w-[40em] lg:max-w-[1100px]">
-              <p className="bi-body bi-copy bi-b1 text-white/75 [text-wrap:pretty]">
-                Hãy hình dung bạn chuẩn bị bước ra ngoài trời mưa. Nga trao cho bạn áo mưa, đôi ủng và những công cụ để đi qua cơn mưa.
+              <p className="bi-body bi-copy bi-b1 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
+                Bạn đã đọc. Đã thiền. Đã học hỏi. Đã hiểu rất nhiều về bản thân.
               </p>
-              <p className="bi-body bi-copy bi-b2 text-white/75 [text-wrap:pretty]">
-                Đó là cách <strong className="text-[#F3D98F]">Inner Safety Method™</strong> giúp bạn xây dựng sự vững vàng từ bên trong để can đảm bước tới.
+              <p className="bi-body bi-copy bi-b2 text-white/75 [text-wrap:pretty] lg:whitespace-nowrap">
+                Nhưng khi đến lúc phải hành động,{" "}
+                <span className="bi-serif" style={{ color: "#F3D98F" }}>
+                  những phản ứng quen thuộc vẫn có thể quay trở lại.
+                </span>
               </p>
             </motion.div>
 
@@ -305,7 +308,7 @@ export function BigIdeaSection() {
             </motion.div>
 
             <motion.p variants={k.reveal} className="bi-reveal">
-              <span className="bi-gold">VÒNG LẶP SINH TỒN</span>
+              <span className="bi-gold">SINH TỒN CHẠY NGẦM</span>
             </motion.p>
             <motion.div
               variants={k.rule}
@@ -319,10 +322,10 @@ export function BigIdeaSection() {
 
             <motion.div variants={k.fadeUp} className="bi-close-wrap mx-auto">
               <p className="bi-body bi-copy text-white/75 [text-wrap:pretty]">
-                Khi đối diện với điều chưa biết, ta dễ quay về những cách phản ứng từng giúp mình thích nghi.
+                Có thể vấn đề không phải là bạn cần học thêm.
               </p>
               <p className="bi-body bi-copy mt-[0.3em] text-white/75 [text-wrap:pretty]">
-                Lặp lại đủ lâu, những cách phản ứng ấy trở thành khuôn mẫu kéo ta về điều quen thuộc, kể cả khi ta muốn chọn khác.
+                Có thể bạn cần nhìn rõ điều gì vẫn đang âm thầm quyết định thay mình.
               </p>
             </motion.div>
           </motion.div>

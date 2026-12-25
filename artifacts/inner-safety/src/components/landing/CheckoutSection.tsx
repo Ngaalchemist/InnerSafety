@@ -149,7 +149,7 @@ export function CheckoutSection() {
           trackFbEvent('Purchase', {
             value: 444000,
             currency: 'VND',
-            content_name: 'BEYOND FEAR™ — 7 ngày bước ra khỏi vùng an toàn',
+            content_name: 'BEYOND FEAR™ — 7 ngày bước ra khỏi vòng lặp sinh tồn',
             content_type: 'product',
             order_id: orderId,
           });
@@ -214,12 +214,12 @@ export function CheckoutSection() {
 
       const data = await res.json() as { orderId: string; qrUrl: string };
       setOrderData({ orderId: data.orderId, qrUrl: data.qrUrl });
-      trackFbEvent('InitiateCheckout', {
-        value: 444000,
-        currency: 'VND',
-        content_name: 'BEYOND FEAR™ — 7 ngày bước ra khỏi vùng an toàn',
-        content_type: 'product',
-      });
+       trackFbEvent('InitiateCheckout', {
+  value: 444000,
+  currency: 'VND',
+  content_name: 'BEYOND FEAR™ — 7 ngày bước ra khỏi vòng lặp sinh tồn',
+  content_type: 'product',
+});
       setStep('qr');
     } catch (err) {
       setApiError(err instanceof Error ? err.message : 'Có lỗi xảy ra, vui lòng thử lại.');
@@ -296,8 +296,9 @@ export function CheckoutSection() {
         </div>
         <h4 className="text-xl font-bold mb-2 text-green-400">Thanh toán thành công!</h4>
         <p className="text-sm leading-relaxed text-foreground/80">
-          Chào mừng <strong className="text-foreground">{formData.name}</strong> đến với Beyond Fear™ — 7 ngày bước ra khỏi vùng an toàn.<br />
-          Trong vài phút tới, hãy kiểm tra email <strong className="text-foreground">{formData.email}</strong> để nhận đường dẫn vào khóa học.
+          Cảm ơn <strong className="text-foreground">{formData.name}</strong>!<br />
+          Kiểm tra email <strong className="text-foreground">{formData.email}</strong> trong vài phút<br />
+          để nhận link truy cập khóa học ngay lập tức.
         </p>
 
         {hasInvites && (
@@ -322,7 +323,7 @@ export function CheckoutSection() {
                 className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full font-semibold text-sm text-white bg-[#1b1918] hover:brightness-125 transition-all"
                 data-testid="link-join-skool"
               >
-                <Users2 className="w-4 h-4" /> Tham gia Beyond Fear™ trên Skool
+                <Users2 className="w-4 h-4" /> Tham gia cộng đồng Skool
               </a>
             )}
           </div>
@@ -356,7 +357,7 @@ export function CheckoutSection() {
             Xác Nhận Đơn Hàng Của Bạn
           </h2>
           <p className="text-lg sm:text-xl text-foreground/70 max-w-2xl mx-auto">
-            Điền thông tin bên dưới để nhận quyền truy cập ngay lập tức vào BEYOND FEAR™ — 7 ngày bước ra khỏi vùng an toàn.
+            Điền thông tin bên dưới để nhận quyền truy cập ngay lập tức vào BEYOND FEAR™ — 7 ngày bước ra khỏi vòng lặp sinh tồn.
           </p>
         </motion.div>
 
@@ -374,7 +375,7 @@ export function CheckoutSection() {
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-foreground mb-1">
                   BEYOND FEAR™
                 </h3>
-                <p className="text-sm text-muted-foreground">7 ngày bước ra khỏi vùng an toàn</p>
+                <p className="text-sm text-muted-foreground">7 ngày bước ra khỏi vòng lặp sinh tồn</p>
               </div>
               <div className="flex items-baseline gap-3 py-4 border-y border-border/30">
                 <span className="text-4xl sm:text-5xl font-extrabold text-gradient-gold">444.000đ</span>
