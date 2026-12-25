@@ -90,7 +90,7 @@ export function Hero() {
   useHeroFonts();
 
   const scrollToCTA = () => {
-    document.getElementById('final-cta')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('final-cta')?.scrollIntoView();
   };
 
   return (
@@ -115,9 +115,9 @@ export function Hero() {
       >
         <div className="max-w-[1320px] mx-auto flex items-center justify-between gap-3">
           <span className="flex items-center gap-3 min-w-0 text-xs sm:text-sm uppercase tracking-[0.16em] whitespace-nowrap">
-            <span className="font-bold shrink-0" style={{ color: GOLD }}>Beyond Fear</span>
+            <span className="font-bold shrink-0" style={{ color: GOLD }}>Beyond Fear™</span>
             <span className="hidden md:inline text-white/60">|</span>
-            <span className="hidden md:inline text-white/90 truncate">7 ngày bước ra khỏi vòng lặp sinh tồn</span>
+            <span className="hidden md:inline text-white/90 truncate">7 ngày bước ra khỏi vùng an toàn</span>
           </span>
           <button
             onClick={scrollToCTA}
@@ -145,7 +145,7 @@ export function Hero() {
                 className="font-semibold uppercase text-sm sm:text-lg tracking-[0.38em]"
                 style={{ color: GOLD, fontFamily: SANS }}
               >
-                Beyond Fear™
+                BEYOND FEAR™
               </span>
               <span
                 aria-hidden="true"
@@ -159,16 +159,16 @@ export function Hero() {
               variants={fadeInUp}
               className="bf-title"
               style={{
-                fontSize: 'clamp(2.25rem, min(5.4vw, 10.5vh), 5.5rem)',
+                fontSize: 'clamp(1.8rem, min(4.8vw, 9.4vh), 4.8rem)',
                 lineHeight: 1.14,
                 letterSpacing: '-0.015em',
               }}
             >
               <span className="block lg:whitespace-nowrap">
-                <span style={gradientText('linear-gradient(180deg, #FFFDF8 0%, #F3E3CF 100%)')}>7 ngày bước ra khỏi</span>
-              </span>
+                <span style={gradientText('linear-gradient(180deg, #FFFDF8 0%, #F3E3CF 100%)')}>7 NGÀY BƯỚC RA KHỎI</span>
+              </span>{' '}
               <span className="block lg:whitespace-nowrap">
-                <span style={gradientText('linear-gradient(180deg, #FFE08A 0%, #E9A93A 100%)')}>vòng lặp sinh tồn</span>
+                <span style={gradientText('linear-gradient(180deg, #FFE08A 0%, #E9A93A 100%)')}>VÙNG AN TOÀN</span>
               </span>
             </motion.h1>
 
@@ -189,8 +189,13 @@ export function Hero() {
               className="bf-lead italic text-white/85 max-w-[700px] mt-[clamp(1.25rem,3vh,2rem)]"
               style={{ fontSize: 'clamp(1.05rem, min(1.8vw, 3.2vh), 1.65rem)', lineHeight: 1.45 }}
             >
-              Nhận diện những điều đang âm thầm giữ bạn lại - và học cách tạo khoảng dừng để hành động theo điều mình thật sự muốn. {' '}
-              
+              Nhận diện những khuôn mẫu đang âm thầm giữ bạn lại, xây dựng sự vững vàng bên trong và can đảm bước tới cuộc sống mình thực sự mong muốn.
+
+            </motion.p>
+
+            <motion.p variants={fadeInUp} className="mt-4 max-w-[700px] space-y-1 text-sm leading-relaxed text-white/85 sm:text-base" style={{ fontFamily: SANS }}>
+              <span className="block">Không cần trở thành một người không còn biết sợ.</span>
+              <span className="block">Chỉ cần học cách để nỗi sợ không còn quyết định thay mình.</span>
             </motion.p>
 
             {/* Nút đăng ký + giá */}
@@ -201,11 +206,11 @@ export function Hero() {
             >
               <button
                 onClick={scrollToCTA}
-                className="bf-shine group inline-flex items-center justify-center gap-3 rounded-full px-12 py-4 text-base sm:text-lg font-bold transition-transform hover:scale-[1.03]"
+                className="bf-shine group inline-flex items-center justify-center gap-3 rounded-full px-5 py-4 text-base sm:px-9 sm:text-lg font-bold transition-transform hover:scale-[1.03]"
                 style={{ background: BUTTON_BG, color: INK, boxShadow: '0 0 28px rgba(245,197,96,0.4)' }}
                 data-testid="button-hero-cta"
               >
-                Đăng ký ngay
+                BẮT ĐẦU DÙ CÒN SỢ.
                 <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
               </button>
               <span aria-hidden="true" className="hidden sm:block w-px h-12" style={{ backgroundColor: BORDER }} />

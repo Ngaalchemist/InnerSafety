@@ -372,7 +372,7 @@ export function CurriculumSection() {
             <div className="cur-eyebrow">BEYOND FEAR™</div>
             <h2 className="cur-title">
               <span className="cur-cream">7 NGÀY BƯỚC RA KHỎI </span>
-              <span className="cur-gold">VÒNG LẶP SINH TỒN</span>
+              <span className="cur-gold">VÙNG AN TOÀN</span>
             </h2>
             <p className="cur-tagline cur-serif">
               Mỗi ngày một bước để nhìn rõ điều đang cầm lái — và thực hành một cách đáp lại khác.

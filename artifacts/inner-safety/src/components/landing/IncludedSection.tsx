@@ -304,9 +304,9 @@ export function IncludedSection({ ctaHref = "#final-cta", onCtaClick }: { ctaHre
               </div>
 
               {/* Chữ: headline đầu tiên, rồi chữ nhỏ, rồi câu mô tả */}
-              <h2 id="inc-show-title" aria-label="Không chỉ là 7 bài học. <br />Là bộ công cụ để bạn tiếp tục áp dụng sau khóa học.">
-                <PAt pos={centerAt(836, 108)} custom={0.1} className="inc-p-h"><span className="inc-cream">Không chỉ là 7 bài học.</span></PAt>
-                <PAt pos={centerAt(836, 166)} custom={0.35} className="inc-p-h"><span className="inc-cream">Là bộ công cụ để bạn</span> <span className="inc-gold shimmer">tiếp tục bước tới.</span></PAt>
+              <h2 id="inc-show-title" aria-label="7 ngày bước ra khỏi vùng an toàn. Bộ công cụ để tiếp tục bước tới.">
+                <PAt pos={centerAt(836, 108)} custom={0.1} className="inc-p-h"><span className="inc-cream">7 ngày bước ra khỏi vùng an toàn</span></PAt>
+                <PAt pos={centerAt(836, 166)} custom={0.35} className="inc-p-h"><span className="inc-cream">Bộ công cụ để</span> <span className="inc-gold shimmer">tiếp tục bước tới.</span></PAt>
               </h2>
               <PAt as="p" pos={centerAt(836, 48)} custom={0.75} className="inc-p-eye">BEYOND FEAR™</PAt>
               <PAt as="p" pos={centerAt(836, 217)} custom={1.0} className="inc-p-sub">
@@ -319,11 +319,12 @@ export function IncludedSection({ ctaHref = "#final-cta", onCtaClick }: { ctaHre
           <div className="inc-show-m">
             <motion.p className="inc-eyebrow" {...reveal(0.5, 8)}>BEYOND FEAR™</motion.p>
             <motion.h2 {...reveal(0.1)}>
-              <span className="inc-cream" style={{ whiteSpace: "nowrap" }}>Không chỉ là 7 bài học.</span> <span className="inc-cream">Là bộ công cụ để bạn</span> <span className="inc-gold shimmer">tiếp tục bước tới.</span>
+              <span className="inc-cream">7 ngày bước ra khỏi vùng an toàn</span><br />
+              <span className="inc-cream">Bộ công cụ để</span> <span className="inc-gold shimmer">tiếp tục bước tới.</span>
             </motion.h2>
             <motion.p className="sub" {...reveal(0.5, 12)}>Hiểu rõ những khuôn mẫu cũ, xây dựng sự vững vàng bên trong và thực hành những lựa chọn mới — ngay cả sau khi khóa học kết thúc.</motion.p>
             <motion.div className="inc-art-m" initial={{ opacity: 0, scale: 1.03 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1.6, delay: 0.5, ease: "easeOut" }}>
-              <img src={bundleImage} alt="Bộ công cụ Beyond Fear™" loading="lazy" decoding="async" />
+              <img src={bundleImage} alt="Bộ công cụ Beyond Fear™" width={1672} height={941} loading="lazy" decoding="async" />
             </motion.div>
           </div>
 

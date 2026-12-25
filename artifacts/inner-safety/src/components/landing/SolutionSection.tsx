@@ -198,9 +198,9 @@ function Mobile() {
           <span className="block"><span className="sol-cream">5 BƯỚC TỪ PHẢN ỨNG TỰ ĐỘNG</span></span>
           <span className="block"><span className="sol-gold">ĐẾN LỰA CHỌN CÓ Ý THỨC</span></span>
         </h2>
-        <p className="sol-serif sol-tag [text-wrap:balance]">Bạn không cần đợi đến khi hết sợ mới bắt đầu sống.</p>
+        <p className="sol-serif sol-tag [text-wrap:balance]">Mang sự vững vàng bên trong vào những lựa chọn mới.</p>
         <p className="sol-sans sol-lead mx-auto max-w-[34em] [text-wrap:balance]">
-          INNER SAFETY METHOD™ là một tiến trình 5 bước giúp bạn nhận ra vòng lặp khi nó bắt đầu, hiểu điều nằm phía dưới và tạo ra một cách đáp lại khác.
+          Trong 7 ngày, bạn thực hành 5 bước để nhận ra vòng lặp sinh tồn, tạo khoảng dừng và tự tin chọn cách đáp lại phù hợp với mình.
         </p>
       </motion.div>
       <ol className="sol-grid" aria-label="5 bước từ phản ứng sinh tồn đến lựa chọn có ý thức">
@@ -309,13 +309,13 @@ export function SolutionSection() {
           </h2>
 
           <At as="p" pos={centerAt(838, 285)} custom={T.tag} className="sol-serif sol-p-tag">
-            Bạn không cần đợi đến khi hết sợ mới bắt đầu sống.
+            Mang sự vững vàng bên trong vào những lựa chọn mới.
           </At>
 
           <At as="p" pos={centerAt(838, 347)} custom={T.lead} className="sol-sans sol-p-lead">
-            Trong 7 ngày, Beyond Fear đưa bạn đi qua một tiến trình giúp bạn nhận ra
+            Trong 7 ngày, bạn thực hành 5 bước để nhận ra vòng lặp sinh tồn,
             <br />
-            vòng lặp khi nó bắt đầu, hiểu điều nằm phía dưới và tạo ra một lựa chọn mới.
+            tạo khoảng dừng và tự tin chọn cách đáp lại phù hợp với mình.
           </At>
 
           {/* Năm thẻ: nội dung hiện lần lượt 01 → 05, mỗi thẻ bừng sáng một nhịp, chùm sáng dưới thẻ chớp theo */}

@@ -57,7 +57,7 @@ export function StickyCTA() {
             <span className="hidden min-w-0 items-center gap-3 text-xs uppercase tracking-[0.16em] whitespace-nowrap md:flex lg:text-sm">
               <span className="shrink-0 font-bold" style={{ color: GOLD }}>Beyond Fear</span>
               <span className="text-white/60">|</span>
-              <span className="truncate text-white/90">7 ngày bước ra khỏi vòng lặp sinh tồn</span>
+              <span className="truncate text-white/90">7 ngày bước ra khỏi vùng an toàn</span>
             </span>
 
             <div className="flex w-full items-center justify-between gap-4 md:w-auto md:justify-end md:gap-6">
